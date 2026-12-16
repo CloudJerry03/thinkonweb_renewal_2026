@@ -44,9 +44,7 @@ title: 씽크온웹 — 학회 운영 통합 솔루션
 .mod b{display:block;font-size:18px;letter-spacing:-.02em}
 .mod span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .core{position:relative;z-index:1;background:var(--ink);color:#fff;border-radius:32px;padding:34px 28px;text-align:center;box-shadow:0 40px 80px -40px rgba(11,20,48,.6)}
-.core svg{width:72px;height:72px;margin:0 auto}
-.core .name{font:800 22px/1.15 var(--en);letter-spacing:-.02em;margin-top:16px}
-.core .name em{font-style:normal;color:var(--sky)}
+.core-logo{width:100%;max-width:240px;height:auto;margin:0 auto}
 .core p{color:#B8C4E4;font-size:14px;margin-top:8px}
 .core .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .core .chips span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#1A2654;color:#CFE0FF}
@@ -101,13 +99,8 @@ title: 씽크온웹 — 학회 운영 통합 솔루션
 
 /* ---------- MANUSCRIPT LINK ---------- */
 .ml{background:var(--ink);color:#fff;padding:clamp(90px,10vw,140px) 0}
-.ml-mark{display:flex;align-items:center;gap:22px}
-.ml-mark svg{width:clamp(64px,7vw,88px);height:auto;flex:none}
-.ml-word{font:800 clamp(34px,5.2vw,64px)/1 var(--en);letter-spacing:-.035em}
-.ml-word em{font-style:normal;color:var(--sky)}
-.ml-by{display:flex;align-items:center;gap:10px;margin-top:18px;color:#9FB0DA;font-size:15px}
-.ml-by img{height:16px;width:auto}
-.ml .lede{color:#B8C4E4;margin-top:36px}
+.ml-logo img{width:min(640px,100%);height:auto;margin-left:calc(-1 * min(640px,100%) * .0285)}
+.ml .lede{color:#B8C4E4;margin-top:28px}
 .ml-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .ml .btn-primary{background:var(--sky);color:var(--ink)}
 .ml .btn-primary:hover{background:#7CC4FF}
@@ -204,8 +197,6 @@ title: 씽크온웹 — 학회 운영 통합 솔루션
 <body>
 {% include header.html %}
 
-{% capture ml_mark %}<svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="mlg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2747F0"/><stop offset="1" stop-color="#3FA8FF"/></linearGradient></defs><rect x="28" y="40" width="200" height="44" rx="22" fill="url(#mlg)"/><rect x="28" y="106" width="200" height="44" rx="22" fill="url(#mlg)"/><rect x="28" y="172" width="112" height="44" rx="22" fill="url(#mlg)"/><path fill="#3FA8FF" fill-rule="evenodd" d="M194 160a34 34 0 1 1 0 68a34 34 0 1 1 0-68zm0 20a14 14 0 1 0 0 28a14 14 0 1 0 0-28z"/></svg>{% endcapture %}
-
 <main>
 <section class="hero">
   <div class="wrap">
@@ -235,8 +226,7 @@ title: 씽크온웹 — 학회 운영 통합 솔루션
         <button class="mod" data-m="2" aria-pressed="false"><b>논문지 홈페이지</b><span>투고 안내 · 논문 열람</span></button>
       </div>
       <div class="core">
-        {{ ml_mark }}
-        <div class="name">MANUSCRIPT <em>LINK</em></div>
+        <img class="core-logo" src="{{ '/assets/img/manuscriptlink-compact-color-reversed.svg' | relative_url }}" alt="MANUSCRIPT LINK" width="240" height="67">
         <p>학회 운영의 중심 플랫폼</p>
         <div class="chips"><span>논문 투고·심사</span><span>회원관리</span></div>
       </div>
@@ -289,11 +279,7 @@ title: 씽크온웹 — 학회 운영 통합 솔루션
 
 <section class="ml" id="ml">
   <div class="wrap">
-    <div class="ml-mark">
-      {{ ml_mark }}
-      <div class="ml-word">MANUSCRIPT <em>LINK</em></div>
-    </div>
-    <div class="ml-by">by <img src="{{ '/assets/img/thinkonweb-horizontal-white.svg' | relative_url }}" alt="thinkonweb"></div>
+    <h2 class="ml-logo"><img src="{{ '/assets/img/manuscriptlink-endorsed-color-reversed.svg' | relative_url }}" alt="MANUSCRIPT LINK by thinkonweb" width="640" height="149"></h2>
     <p class="lede">씽크온웹이 직접 만들고 운영하는 학회 운영 플랫폼입니다. 학술지와 학술대회의 논문 투고·심사, 학회 회원관리를 실제로 이곳에서 운영합니다.</p>
     <div class="ml-cta"><a class="btn btn-primary" href="https://www.manuscriptlink.com/" target="_blank" rel="noopener">manuscriptlink.com 바로가기</a></div>
     <div class="ml-products">
