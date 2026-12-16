@@ -1,0 +1,12 @@
+# build output / archives
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+
+# local secrets
+.env
+.env.*
+
+# OS
+.DS_Store

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C2 – on, stacked</title>
+  <defs><mask id="m"><rect width="256" height="256" fill="#fff"/><path d="M118 202V144A54 54 0 0 1 226 144V202H198V144A26 26 0 0 0 146 144V202Z" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/></mask></defs>
+  <path fill="#000" fill-rule="evenodd" d="M82 86A58 58 0 1 0 82 202A58 58 0 1 0 82 86ZM82 114A30 30 0 1 1 82 174A30 30 0 1 1 82 114Z" mask="url(#m)"/>
+  <path fill="#000" d="M118 202V144A54 54 0 0 1 226 144V202H198V144A26 26 0 0 0 146 144V202Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb A – Online</title>
+  <g transform="translate(-4 4)">
+  <path fill="#000" d="M100 36H156.75A46 46 0 0 0 220 99.25V156A64 64 0 0 1 156 220H100A64 64 0 0 1 36 156V100A64 64 0 0 1 100 36Z"/>
+  <circle fill="#000" cx="196" cy="60" r="30"/>
+  </g>
+</svg>

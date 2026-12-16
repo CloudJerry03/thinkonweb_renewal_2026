@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#F4F4F1;color:#1b1d22;padding:56px 56px 64px;width:1680px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.sub{color:#666;margin:8px 0 36px;font-size:17px}
+.grid{display:grid;grid-template-columns:170px repeat(3,1fr);gap:18px}
+.colhead{background:#fff;border-radius:14px;padding:18px 20px}
+.colhead b{font-size:20px;display:block;margin-bottom:4px}
+.colhead small{color:#666;font-size:14px;line-height:1.5;display:block;margin-bottom:12px}
+.sw{display:flex;gap:8px}
+.sw span{flex:1;height:44px;border-radius:8px;font:600 11px/1 Sora,sans-serif;display:flex;align-items:flex-end;padding:6px;color:#fff}
+.rowhead{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:22px}
+.rowhead small{font-weight:400;font-size:14px;color:#666}
+.cell{background:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:12px;display:flex;align-items:center;justify-content:center;height:150px}
+.tile svg{width:104px;height:104px}
+.lock{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:6px 4px}
+.lock svg{width:46px;height:46px}
+.wm{font:700 30px/1 Sora,sans-serif;letter-spacing:2px}
+.small{display:flex;align-items:flex-end;gap:14px;grid-column:1/3;padding:0 4px;color:#999;font-size:11px}
+.small svg{display:block}
+.hdr{border-radius:12px;overflow:hidden;grid-column:1/3;border:1px solid #eee}
+.hdr .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff}
+.hdr .bar svg{width:30px;height:30px}
+.hdr .bar .wm{font-size:18px;letter-spacing:1px}
+.hdr nav{margin-left:auto;display:flex;gap:12px;white-space:nowrap;font-size:12px;font-weight:500;color:#333}
+.hdr .hero{padding:26px 20px 30px;color:#fff}
+.hdr .hero h3{font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.5px}
+.hdr .hero p{opacity:.8;font-size:13px;margin:8px 0 16px}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:700}
+</style></head><body>
+<h1>THINKONWEB — 컬러 적용 시안</h1>
+<div class="sub">팔레트 3종 × 심볼 3종 · 각 칸: 밝은 배경 / 어두운 배경(반전) / 가로 조합형 / 실제 크기(48·32·16px)</div>
+<div class="grid" id="g"></div>
+<script>
+const P=[
+ {name:'① 헤리티지 네이비',desc:'기존 남색·회색을 계승하고, MANUSCRIPT LINK의 하늘색을 포인트로. 가장 안정적인 신뢰감.',p:'#13315C',a:'#1FA2DB',on:'#8C96A8',bg:'#0E2547',tint:'#EAF5FB',btn:'#fff'},
+ {name:'② 잉크 & 코랄',desc:'깊은 잉크색에 코랄 포인트. 파란색 일색인 학술 분야에서 가장 눈에 띄는 차별화.',p:'#111B2E',a:'#FF6A3D',on:'#8E95A3',bg:'#111B2E',tint:'#FFF0EA',btn:'#111B2E'},
+ {name:'③ 딥 틸 & 골드',desc:'짙은 청록에 금색 포인트. 학위·출판의 품격을 떠올리게 하는 아카데믹한 분위기.',p:'#0D4A50',a:'#E9A93A',on:'#8A9A9B',bg:'#0B3A3F',tint:'#FBF3E3',btn:'#0B3A3F'}
+];
+const S={
+ A:{n:'A · Folded T',d:'접힌 원고 T',svg:(p,a)=>`<path fill="${p}" d="M40 42H164V94H216V114H158V210H98V114H40Z"/><path fill="${a}" d="M172 42V86H216Z"/>`},
+ B:{n:'B · Link O',d:'연결된 두 반원',svg:(p,a)=>`<path fill="${p}" d="M122 26A88 88 0 0 0 122 202V166A52 52 0 0 1 122 62Z"/><path fill="${a}" d="M134 54A88 88 0 0 1 134 230V194A52 52 0 0 0 134 90Z"/><circle fill="${p}" cx="128" cy="128" r="18"/>`},
+ C:{n:'C · Thinking T',d:'생각이 실행으로',svg:(p,a)=>`<circle fill="${a}" cx="56" cy="62" r="28"/><circle fill="${a}" cx="128" cy="62" r="28"/><circle fill="${a}" cx="200" cy="62" r="28"/><rect fill="${p}" x="100" y="104" width="56" height="116" rx="28"/>`}
+};
+const sv=(k,p,a,s='')=>`<svg viewBox="0 0 256 256" ${s}>${S[k].svg(p,a)}</svg>`;
+const wm=(c)=>`<span class="wm" style="color:${c.p}">THINK<span style="color:${c.on}">ON</span>WEB</span>`;
+let h='<div></div>';
+for(const c of P) h+=`<div class="colhead"><b>${c.name}</b><small>${c.desc}</small><div class="sw"><span style="background:${c.p}">${c.p}</span><span style="background:${c.a}">${c.a}</span><span style="background:${c.on}">${c.on}</span><span style="background:${c.tint};color:#555">${c.tint}</span></div></div>`;
+for(const k of 'ABC'){
+ h+=`<div class="rowhead">${S[k].n}<small>${S[k].d}</small></div>`;
+ for(const c of P) h+=`<div class="cell">
+  <div class="tile" style="background:${c.tint}">${sv(k,c.p,c.a)}</div>
+  <div class="tile" style="background:${c.bg}">${sv(k,'#fff',c.a)}</div>
+  <div class="lock">${sv(k,c.p,c.a)}${wm(c)}</div>
+  <div class="small">${sv(k,c.p,c.a,'width=48 height=48')}${sv(k,c.p,c.a,'width=32 height=32')}${sv(k,c.p,c.a,'width=16 height=16')}</div></div>`;
+}
+h+=`<div class="rowhead">홈페이지 적용<small>추천 시안 A 기준</small></div>`;
+for(const c of P) h+=`<div class="cell" style="grid-template-columns:1fr"><div class="hdr"><div class="bar">${sv('A',c.p,c.a)}${wm(c)}<nav><span>회사소개</span><span>서비스</span><span>매뉴얼</span><span>문의</span></nav></div>
+ <div class="hero" style="background:${c.bg}"><h3>연구가 세상에 닿는 길,<br>투고부터 출판까지 한 곳에서</h3><p>학술지 · 학술대회 · 학회 운영을 위한 온라인 학술 플랫폼</p><span class="btn" style="background:${c.a};color:${c.btn}">서비스 상담하기</span></div></div></div>`;
+document.getElementById('g').innerHTML=h;
+</script></body></html>

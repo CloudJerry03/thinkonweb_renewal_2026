@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#F4F5F7;color:#1b1d22;padding:56px;width:1680px}
+h1{font:800 34px/1.2 'Plus Jakarta Sans','Noto Sans KR';letter-spacing:-.8px}
+.sub{color:#666;margin:8px 0 32px;font-size:17px}
+.row{display:grid;gap:18px;margin-bottom:18px}
+.card{background:#fff;border-radius:18px;padding:22px 22px 40px;position:relative}
+.lab{position:absolute;left:22px;bottom:14px;font-size:12px;color:#999}
+.hero1{grid-template-columns:1.25fr 1fr 1fr}
+.big{display:flex;align-items:center;justify-content:center;height:340px;border-radius:14px}
+.big svg{width:230px;height:230px}
+.wm{font:800 34px/1 'Plus Jakarta Sans';letter-spacing:-1.2px;color:#0B1430}
+.wm i{font-style:normal;background:linear-gradient(90deg,#2747F0,#3FA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .wm{color:#fff}.dark .wm i{background:linear-gradient(90deg,#7FB8FF,#BFE3FF);-webkit-background-clip:text;background-clip:text}
+.lock{display:flex;align-items:center;gap:16px;justify-content:center;height:150px;border-radius:14px}
+.lock svg{width:64px;height:64px}.lock .wm{font-size:46px;letter-spacing:-1.8px}
+.stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:340px;border-radius:14px}
+.stack svg{width:120px;height:120px}.stack .wm{font-size:40px}
+.r2{grid-template-columns:repeat(4,1fr)}
+.ctx{height:210px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.app{width:120px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:linear-gradient(45deg,#2747F0,#3FA8FF);box-shadow:0 12px 30px rgba(39,71,240,.35)}
+.app svg{width:96px;height:96px}
+.tab{background:#E9ECF2;border-radius:10px 10px 0 0;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;width:250px}
+.tab svg{width:16px;height:16px}
+.sizes{display:flex;align-items:flex-end;gap:18px}
+.mono{display:flex;gap:14px;align-items:center}
+.mono div{width:84px;height:84px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.mono svg{width:64px;height:64px}
+.r3{grid-template-columns:1.6fr 1fr}
+.hdr{border-radius:14px;overflow:hidden;border:1px solid #eee}
+.top{display:flex;align-items:center;gap:10px;padding:16px 22px;background:#fff}
+.top svg{width:36px;height:36px}.top .wm{font-size:22px;letter-spacing:-.6px}
+nav{margin-left:auto;display:flex;gap:18px;font-size:13px;font-weight:500;color:#333}
+.hero{padding:44px 28px 48px;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#2E6BFF 0%,#14287A 45%,#0A1230 100%)}
+.hero h3{font-size:32px;font-weight:800;line-height:1.35;letter-spacing:-.8px}
+.hero p{opacity:.8;font-size:14px;margin:10px 0 22px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(45deg,#2747F0,#3FA8FF)}
+.bc{height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.bcard{width:350px;height:200px;border-radius:12px;padding:26px;box-shadow:0 10px 30px rgba(10,20,50,.12);display:flex;flex-direction:column;justify-content:space-between}
+.bcard svg{width:44px;height:44px}
+.bcard small{font-size:11px;line-height:1.6;color:#555}
+</style></head><body>
+<h1>thinkonweb — 최종 방향: on (앞뒤 포갬 · 둥근 끝) × 대각선 블루 → 스카이</h1>
+<div class="sub">심볼 · 가로/세로 조합형 · 실제 사용 환경 · 단색 원본</div>
+<div id="root"></div>
+<script>
+let u=0;
+const O='M78 70A58 58 0 1 0 78 186A58 58 0 1 0 78 70ZM78 98A30 30 0 1 1 78 158A30 30 0 1 1 78 98Z';
+const N='M122 172V128A54 54 0 0 1 230 128V172A14 14 0 0 1 202 172V128A26 26 0 0 0 150 128V172A14 14 0 0 1 122 172Z';
+function sym(fill,attr=''){ // fill: 'grad' | 'white' | color
+  const id=++u; let d='',f;
+  if(fill==='grad'){d=`<linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="20" y1="186" x2="230" y2="70"><stop offset="0" stop-color="#2747F0"/><stop offset="1" stop-color="#3FA8FF"/></linearGradient>`;f=`url(#g${id})`;}
+  else if(fill==='softwhite'){d=`<linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="20" y1="186" x2="230" y2="70"><stop offset="0" stop-color="#D6E4FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>`;f=`url(#g${id})`;}
+  else f=fill;
+  return `<svg viewBox="0 0 256 256" ${attr}><defs>${d}<mask id="m${id}"><rect width="256" height="256" fill="#fff"/><circle cx="78" cy="128" r="66" fill="#000"/></mask></defs><path fill="${f}" d="${N}" mask="url(#m${id})"/><path fill="${f}" fill-rule="evenodd" d="${O}"/></svg>`;}
+const wm='<span class="wm">think<i>on</i>web</span>';
+document.getElementById('root').innerHTML=`
+<div class="row hero1">
+ <div class="card"><div class="big" style="background:#F2F6FF">${sym('grad')}</div><span class="lab">심볼 (그라데이션)</span></div>
+ <div class="card dark"><div class="big" style="background:#0B1430">${sym('softwhite')}</div><span class="lab">어두운 배경</span></div>
+ <div class="card"><div class="stack" style="background:#fff">${sym('grad')}${wm}</div><span class="lab">세로 조합형</span></div>
+</div>
+<div class="row" style="grid-template-columns:1fr 1fr">
+ <div class="card"><div class="lock">${sym('grad')}${wm}</div><span class="lab">가로 조합형</span></div>
+ <div class="card dark" style="background:#0B1430"><div class="lock">${sym('softwhite')}${wm}</div><span class="lab" style="color:#8894b0">가로 조합형 · 반전</span></div>
+</div>
+<div class="row r2">
+ <div class="card"><div class="ctx" style="background:linear-gradient(160deg,#dfe7f5,#c9d6ee)"><div class="app">${sym('#fff')}</div></div><span class="lab">앱 아이콘</span></div>
+ <div class="card"><div class="ctx" style="flex-direction:column;justify-content:center"><div class="tab">${sym('grad')} 씽크온웹 — 온라인 학술 플랫폼</div><div style="width:250px;height:60px;background:#fff;border:1px solid #E9ECF2;border-top:none"></div></div><span class="lab">브라우저 탭 (16px 파비콘)</span></div>
+ <div class="card"><div class="ctx"><div class="sizes">${sym('grad','width=64 height=64')}${sym('grad','width=48 height=48')}${sym('grad','width=32 height=32')}${sym('grad','width=24 height=24')}${sym('grad','width=16 height=16')}</div></div><span class="lab">64 · 48 · 32 · 24 · 16px</span></div>
+ <div class="card"><div class="ctx"><div class="mono"><div style="background:#fff;border:1px solid #eee">${sym('#2B5BF5')}</div><div style="background:#fff;border:1px solid #eee">${sym('#0B1430')}</div><div style="background:#2B5BF5">${sym('#fff')}</div></div></div><span class="lab">단색 원본 (인쇄 · 공문)</span></div>
+</div>
+<div class="row r3">
+ <div class="card"><div class="hdr"><div class="top">${sym('grad')}${wm}<nav><span>회사소개</span><span>서비스</span><span>매뉴얼</span><span>고객사</span><span>문의</span></nav></div><div class="hero"><h3>연구의 모든 순간을<br>온라인으로 연결합니다</h3><p>학술지 · 학술대회 · 학회 운영을 위한 온라인 학술 플랫폼</p><span class="btn">서비스 상담하기</span></div></div></div>
+ <div class="card"><div class="bc" style="align-items:center">
+  <div class="bcard" style="background:#fff"><div style="display:flex;align-items:center;gap:10px">${sym('grad')}<span class="wm" style="font-size:22px;letter-spacing:-.6px">think<i>on</i>web</span></div><small><b style="font-size:14px;color:#0B1430">홍길동</b> · 플랫폼 개발팀<br>support@manuscriptlink.com · 044-589-3589</small></div>
+  <div class="bcard dark" style="background:linear-gradient(45deg,#1E36C8,#3FA8FF);justify-content:center;align-items:center">${sym('#fff','style="width:90px;height:90px"')}</div>
+ </div><span class="lab">명함 앞 · 뒤</span></div>
+</div>`;
+</script></body></html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 256" width="1040" height="256">
+  <!-- exploration lockup: live <text>, will be outlined in the final kit -->
+  <g transform="translate(24 40) scale(0.6875)">
+  <circle fill="#000" cx="56" cy="62" r="28"/>
+  <circle fill="#000" cx="128" cy="62" r="28"/>
+  <circle fill="#000" cx="200" cy="62" r="28"/>
+  <rect fill="#000" x="100" y="104" width="56" height="116" rx="28"/>
+  </g>
+  <text x="240" y="158" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="92" font-weight="700" letter-spacing="6" fill="#000">THINK<tspan fill="#8a8a8a">ON</tspan>WEB</text>
+</svg>

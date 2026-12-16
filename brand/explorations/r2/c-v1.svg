@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>THINKONWEB C – ON Link</title>
+  <path fill="#000" fill-rule="evenodd" d="M88 64A64 64 0 1 0 88 192A64 64 0 1 0 88 64ZM88 96A32 32 0 1 1 88 160A32 32 0 1 1 88 96Z"/>
+  <path fill="#000" d="M120 72L152 72L200 150V64H232V192H200L152 114Z"/>
+</svg>

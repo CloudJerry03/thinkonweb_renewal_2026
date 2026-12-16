@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C – on loop</title>
+  <circle fill="none" stroke="#000" stroke-width="28" cx="82" cy="140" r="46"/>
+  <path fill="none" stroke="#000" stroke-width="28" stroke-linecap="round" d="M128 186V140A44 44 0 0 1 216 140V186"/>
+</svg>

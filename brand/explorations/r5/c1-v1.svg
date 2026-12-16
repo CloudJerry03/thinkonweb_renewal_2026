@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C1 – on, layered</title>
+  <defs><clipPath id="n"><path d="M118 202V144A54 54 0 0 1 226 144V202H198V144A26 26 0 0 0 146 144V202Z"/></clipPath></defs>
+  <path fill="#000" fill-opacity=".55" fill-rule="evenodd" d="M82 86A58 58 0 1 0 82 202A58 58 0 1 0 82 86ZM82 114A30 30 0 1 1 82 174A30 30 0 1 1 82 114Z"/>
+  <path fill="#000" fill-opacity=".55" d="M118 202V144A54 54 0 0 1 226 144V202H198V144A26 26 0 0 0 146 144V202Z"/>
+  <path fill="#000" fill-rule="evenodd" d="M82 86A58 58 0 1 0 82 202A58 58 0 1 0 82 86ZM82 114A30 30 0 1 1 82 174A30 30 0 1 1 82 114Z" clip-path="url(#n)"/>
+</svg>

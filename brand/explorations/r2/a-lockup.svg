@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 256" width="1040" height="256">
+  <!-- exploration lockup: live <text>; outlined custom wordmark comes in the kit -->
+  <g transform="translate(24 40) scale(0.6875)">
+  <path fill="#000" fill-rule="evenodd" d="M36 36H156V156H36Z M156 92A64 64 0 1 1 156 220A64 64 0 1 1 156 92Z"/>
+  </g>
+  <text x="236" y="158" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="88" font-weight="700" letter-spacing="5" fill="#000">THINK<tspan fill="#8a8a8a">ON</tspan>WEB</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C2 – on, stacked, round terminals</title>
+  <defs><mask id="m"><rect width="256" height="256" fill="#fff"/><circle cx="78" cy="128" r="66" fill="#000"/></mask></defs>
+  <path fill="#000" d="M122 172V128A54 54 0 0 1 230 128V172A14 14 0 0 1 202 172V128A26 26 0 0 0 150 128V172A14 14 0 0 1 122 172Z" mask="url(#m)"/>
+  <path fill="#000" fill-rule="evenodd" d="M78 70A58 58 0 1 0 78 186A58 58 0 1 0 78 70ZM78 98A30 30 0 1 1 78 158A30 30 0 1 1 78 98Z"/>
+</svg>

@@ -1,0 +1,4 @@
+/root/.claude/plugins/cache/logo-design-skill/logo-design/1.4.5/skills/logo-design/assets/library/svg/dropbox.svg
+/root/.claude/plugins/cache/logo-design-skill/logo-design/1.4.5/skills/logo-design/assets/library/svg/bluetooth.svg
+/root/.claude/plugins/cache/logo-design-skill/logo-design/1.4.5/skills/logo-design/assets/library/svg/square.svg
+/root/.claude/plugins/cache/logo-design-skill/logo-design/1.4.5/skills/logo-design/assets/library/svg/opensource.svg

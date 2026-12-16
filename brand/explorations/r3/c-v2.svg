@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C – on ligature</title>
+  <circle fill="none" stroke="#000" stroke-width="28" cx="80" cy="144" r="44"/>
+  <path fill="none" stroke="#000" stroke-width="28" stroke-linecap="round" d="M124 144A44 44 0 0 1 212 144V188"/>
+</svg>

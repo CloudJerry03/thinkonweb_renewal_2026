@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>thinkonweb C – on (aligned)</title>
+  <defs><mask id="m"><rect width="256" height="256" fill="#fff"/><circle cx="76" cy="128" r="66" fill="#000"/></mask></defs>
+  <path fill="#000" d="M120 172V128A58 58 0 0 1 236 128V172A14 14 0 0 1 208 172V128A30 30 0 0 0 148 128V172A14 14 0 0 1 120 172Z" mask="url(#m)"/>
+  <path fill="#000" fill-rule="evenodd" d="M76 70A58 58 0 1 0 76 186A58 58 0 1 0 76 70ZM76 98A30 30 0 1 1 76 158A30 30 0 1 1 76 98Z"/>
+</svg>

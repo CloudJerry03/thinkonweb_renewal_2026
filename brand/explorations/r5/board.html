@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#F4F5F7;color:#1b1d22;padding:56px;width:1680px}
+h1{font:800 34px/1.2 'Plus Jakarta Sans','Noto Sans KR';letter-spacing:-.8px}
+.sub{color:#666;margin:8px 0 36px;font-size:17px}
+.grid{display:grid;grid-template-columns:170px repeat(3,1fr);gap:18px}
+.colhead{background:#fff;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.colhead .sw{width:56px;height:56px;border-radius:12px;flex:none}
+.colhead b{font-size:19px;display:block;margin-bottom:4px}
+.colhead small{color:#666;font-size:13.5px;line-height:1.5;display:block}
+.rowhead{display:flex;flex-direction:column;justify-content:center;font:800 22px/1.25 'Plus Jakarta Sans','Noto Sans KR'}
+.rowhead small{font:400 14px 'Noto Sans KR';color:#666;margin-top:4px}
+.cell{background:#fff;border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:14px;display:flex;align-items:center;justify-content:center;height:160px}
+.tile svg{width:112px;height:112px}
+.lock{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:6px 4px}
+.lock svg{width:50px;height:50px}
+.wm{font:800 34px/1 'Plus Jakarta Sans';letter-spacing:-1.2px;color:#0B1430}
+.wm i{font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent}
+.small{display:flex;align-items:flex-end;gap:14px;grid-column:1/3;padding:0 4px}
+.hdrs{grid-column:2/5;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hdr{background:#fff;border-radius:16px;padding:18px}
+.hdr .in{border-radius:14px;overflow:hidden;border:1px solid #eee}
+.top{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff}
+.top svg{width:34px;height:34px}
+.top .wm{font-size:22px;letter-spacing:-.6px}
+nav{margin-left:auto;display:flex;gap:16px;white-space:nowrap;font-size:13px;font-weight:500;color:#333}
+.hero{padding:40px 26px 44px;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#2E6BFF 0%,#14287A 45%,#0A1230 100%)}
+.hero h3{font-size:30px;font-weight:800;line-height:1.35;letter-spacing:-.8px}
+.hero p{opacity:.8;font-size:14px;margin:10px 0 20px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(180deg,#3FA8FF,#2747F0)}
+</style></head><body>
+<h1>thinkonweb — B·C 수정 시안 (5차) · 블루 → 스카이</h1>
+<div class="sub">C는 n의 기둥을 살리고 o와 포갬 · 그라데이션 방향 비교(대각선 / 세로: 코리아텍식) · 단색 원본</div>
+<div class="grid" id="g"></div>
+<script>
+const G1='#2747F0',G2='#3FA8FF',DEEP1='#1A2BB0',DEEP2='#2470E0',INK='#0B1430',FLAT='#2B5BF5';
+const MODES=[
+ {key:'diag',name:'대각선 그라데이션',desc:'왼쪽 아래 진하게 → 오른쪽 위 밝게. 움직임과 진취성.',coords:'x1="36" y1="220" x2="220" y2="36"'},
+ {key:'vert',name:'세로 그라데이션 (코리아텍식)',desc:'위가 밝고 아래로 진해짐. 안정감·무게감, 코리아텍과 같은 결.',coords:'x1="0" y1="70" x2="0" y2="210"'},
+ {key:'flat',name:'단색 원본',desc:'인쇄·공문·16px 파비콘용. 모든 그라데이션 버전의 기준.',coords:null}
+];
+const O='M82 86A58 58 0 1 0 82 202A58 58 0 1 0 82 86ZM82 114A30 30 0 1 1 82 174A30 30 0 1 1 82 114Z';
+const N='M118 202V144A54 54 0 0 1 226 144V202H198V144A26 26 0 0 0 146 144V202Z';
+let u=0;
+function paint(m,dark){ // returns {defs, main, deep, accent}
+  const id=++u;
+  if(m.coords===null){return {d:'',main:dark?'#fff':FLAT,deep:dark?'#9CC8FF':'#1A2BB0',acc:dark?'#6EC1FF':FLAT};}
+  const a=dark?['#DDE8FF','#FFFFFF']:[G1,G2], dp=dark?['#7FB4FF','#A9D4FF']:[DEEP1,DEEP2], ac=dark?['#3FA8FF','#8FD6FF']:['#2F7BFF','#58C4FF'];
+  const lg=(n,c)=>`<linearGradient id="${n}${id}" gradientUnits="userSpaceOnUse" ${m.coords}><stop offset="0" stop-color="${m.key==='vert'?c[1]:c[0]}"/><stop offset="1" stop-color="${m.key==='vert'?c[0]:c[1]}"/></linearGradient>`;
+  return {d:`<defs>${lg('a',a)}${lg('d',dp)}${lg('c',ac)}<clipPath id="n${id}"><path d="${N}"/></clipPath><mask id="m${id}"><rect width="256" height="256" fill="#fff"/><circle cx="82" cy="144" r="66" fill="#000"/></mask></defs>`,
+    main:`url(#a${id})`,deep:`url(#d${id})`,acc:`url(#c${id})`,id};
+}
+const S={
+ B:{n:'B · Full Stop',d:'문장을 완성하는 마침표',svg:p=>`<rect fill="${p.main}" x="36" y="68" width="184" height="52" rx="26"/><rect fill="${p.main}" x="36" y="136" width="116" height="52" rx="26"/><circle fill="${p.acc}" cx="194" cy="162" r="26"/>`},
+ C1:{n:'C1 · on (겹침)',d:'겹친 부분이 진해지는 포개짐',svg:p=>`<path fill="${p.main}" fill-rule="evenodd" d="${O}"/><path fill="${p.main}" d="${N}"/><path fill="${p.deep}" fill-rule="evenodd" d="${O}" clip-path="url(#n${p.id})"/>`},
+ C2:{n:'C2 · on (앞뒤)',d:'o가 n 앞에 놓인 포개짐',svg:p=>`<path fill="${p.main}" d="${N}" mask="url(#m${p.id})"/><path fill="${p.main}" fill-rule="evenodd" d="${O}"/>`}
+};
+function sv(k,m,dark,attr=''){const p=paint(m,dark);
+  if(k==='C1'&&m.coords===null){ // flat C1 needs real clip/mask ids too
+    const id=++u; p.id=id; p.d=`<defs><clipPath id="n${id}"><path d="${N}"/></clipPath></defs>`;}
+  if(k==='C2'&&m.coords===null){const id=++u; p.id=id; p.d=`<defs><mask id="m${id}"><rect width="256" height="256" fill="#fff"/><circle cx="82" cy="144" r="66" fill="#000"/></mask></defs>`;}
+  return `<svg viewBox="0 0 256 256" ${attr}>${p.d}${S[k].svg(p)}</svg>`;}
+const wm=m=>`<span class="wm">think<i style="background-image:${m.coords===null?'none':'linear-gradient('+(m.key==='vert'?'180deg,'+G2+','+G1:'90deg,'+G1+','+G2)+')'};${m.coords===null?'color:'+FLAT:''}">on</i>web</span>`;
+let h='<div></div>';
+for(const m of MODES){const bg=m.coords===null?FLAT:(m.key==='vert'?`linear-gradient(180deg,${G2},${G1})`:`linear-gradient(45deg,${G1},${G2})`);
+ h+=`<div class="colhead"><div class="sw" style="background:${bg}"></div><div><b>${m.name}</b><small>${m.desc}</small></div></div>`;}
+for(const k of ['B','C1','C2']){h+=`<div class="rowhead">${S[k].n}<small>${S[k].d}</small></div>`;
+ for(const m of MODES)h+=`<div class="cell"><div class="tile" style="background:#F2F6FF">${sv(k,m,false)}</div><div class="tile" style="background:${INK}">${sv(k,m,true)}</div>
+ <div class="lock">${sv(k,m,false)}${wm(m)}</div><div class="small">${sv(k,m,false,'width=48 height=48')}${sv(k,m,false,'width=32 height=32')}${sv(k,m,false,'width=16 height=16')}</div></div>`;}
+const V=MODES[1];
+h+=`<div class="rowhead">홈페이지 적용<small>세로 그라데이션 기준</small></div><div class="hdrs">`;
+for(const k of ['B','C2'])h+=`<div class="hdr"><div class="in"><div class="top">${sv(k,V,false)}${wm(V)}<nav><span>회사소개</span><span>서비스</span><span>매뉴얼</span><span>고객사</span><span>문의</span></nav></div><div class="hero"><h3>연구의 모든 순간을<br>온라인으로 연결합니다</h3><p>학술지 · 학술대회 · 학회 운영을 위한 온라인 학술 플랫폼</p><span class="btn">서비스 상담하기</span></div></div></div>`;
+h+='</div>';
+document.getElementById('g').innerHTML=h;
+</script></body></html>

@@ -1,0 +1,53 @@
+{
+  "brand": "thinkonweb",
+  "tagline": "연구의 모든 순간을 온라인으로 연결합니다",
+  "brief": "학회·학술지·학술대회를 위한 온라인 학술 플랫폼(MANUSCRIPT LINK 투고·심사·회원관리, JATS XML 출판, AWS 운영, 행사 지원). 전문적이고 신뢰감 있으면서도 지금 시대의 테크 플랫폼다운 인상.",
+  "adjectives": [
+    "전문적인",
+    "신뢰할 수 있는",
+    "모던한",
+    "정밀한"
+  ],
+  "criteria": "16px에서 식별 · 단색 인쇄 가능 · SKT·On 등 기존 로고와 구별 · 학술 출판(원고 완성)의 의미",
+  "industry": "saas",
+  "mockups": [
+    "website",
+    "favicon-tab",
+    "app-icon",
+    "business-card",
+    "badge",
+    "social"
+  ],
+  "nav": [
+    "서비스",
+    "매뉴얼",
+    "고객사",
+    "문의"
+  ],
+  "brand_color": "#2747F0",
+  "greyscale": false,
+  "designer": "thinkonweb",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Full Stop · 마침표",
+      "symbol": "../logo/thinkonweb-symbol-gradient.svg",
+      "lockup": "../logo/thinkonweb-horizontal-color.svg",
+      "symbol_on_tile": "../web/thinkonweb-white.svg",
+      "lockup_on_dark": "../logo/thinkonweb-horizontal-color-reversed.svg",
+      "tile_color": "#2747F0",
+      "idea": "두 줄의 글 끝에 찍힌 마침표 — 연구자의 생각이 원고로 완성되는 순간.",
+      "rationale": [
+        "투고·심사·출판이라는 핵심 사업을 '완성된 문장'으로 은유",
+        "16-unit 그리드, 하나의 반지름, 일정한 간격 — 16px까지 형태 유지",
+        "막대·점 요소로 아이콘·패턴·모션 시스템 확장이 쉬움"
+      ]
+    }
+  ],
+  "recommendation": "Full Stop — 대각선 블루→스카이 그라데이션을 대표 색으로, 단색 블루(#2747F0)를 인쇄·소형 기준 원본으로 사용합니다.",
+  "next_steps": [
+    "로고 키트 전달 및 검토",
+    "홈페이지 리디자인 시안",
+    "매뉴얼 센터 구축"
+  ]
+}
