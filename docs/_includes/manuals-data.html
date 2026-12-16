@@ -1,0 +1,5 @@
+{% assign sorted = site.manuals | sort: "date" | reverse %}
+<script>
+const SYSTEMS={{ site.data.manual_systems | jsonify }};
+const MANUALS=[{% for m in sorted %}{"title":{{ m.title | jsonify }},"system":{{ m.system | jsonify }},"role":{{ m.role | jsonify }},"url":{{ m.url | relative_url | jsonify }},"date":{{ m.date | date: "%Y.%m.%d" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}];
+</script>

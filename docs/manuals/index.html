@@ -1,0 +1,56 @@
+---
+title: 매뉴얼 센터
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+{% include head.html %}
+<title>매뉴얼 센터 — 씽크온웹</title>
+<link rel="stylesheet" href="{{ '/assets/manual.css' | relative_url }}">
+</head>
+<body>
+{% include header.html %}
+<main class="wrap center">
+  <h1>매뉴얼 센터</h1>
+  <p class="lede">MANUSCRIPT LINK 사용 방법을 시스템과 역할별로 모았습니다.</p>
+  <div class="filters">
+    <label class="search"><span class="sr">매뉴얼 검색</span><input id="q" type="search" placeholder="찾는 내용을 입력하세요 (예: 투고, 심사 결과)"></label>
+    <div class="seg" role="group" aria-label="시스템" id="sys"></div>
+    <div class="chips" role="group" aria-label="역할" id="roles"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+</main>
+{% include footer.html %}
+{% include manuals-data.html %}
+<script>
+(function(){
+  const P=new URLSearchParams(location.search);
+  let sys=P.get('system')||'all', role=P.get('role')||'all', q='';
+  const sysEl=document.getElementById('sys'), roleEl=document.getElementById('roles'), list=document.getElementById('list');
+  const name=k=>(SYSTEMS.find(s=>s.key===k)||{}).name||k;
+  function btn(el,label,val,on,fn){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=()=>fn(val);el.appendChild(b)}
+  function render(){
+    sysEl.innerHTML='';btn(sysEl,'전체','all',sys==='all',v=>{sys=v;role='all';render()});
+    SYSTEMS.forEach(s=>btn(sysEl,s.name,s.key,sys===s.key,v=>{sys=v;role='all';render()}));
+    roleEl.innerHTML='';
+    const roles=sys==='all'?[...new Set(SYSTEMS.flatMap(s=>s.roles))]:SYSTEMS.find(s=>s.key===sys).roles;
+    btn(roleEl,'모든 역할','all',role==='all',v=>{role=v;render()});
+    roles.forEach(r=>btn(roleEl,r,r,role===r,v=>{role=v;render()}));
+    const items=MANUALS.filter(m=>(sys==='all'||m.system===sys)&&(role==='all'||m.role===role||m.role==='공통')&&(!q||m.title.toLowerCase().includes(q)));
+    document.getElementById('count').textContent=items.length?`매뉴얼 ${items.length}개`:'';
+    list.innerHTML='';
+    if(!items.length){const li=document.createElement('li');li.className='empty';li.textContent=q?`'${q}'에 맞는 매뉴얼이 없습니다. 다른 단어로 찾아보세요.`:'이 역할의 매뉴얼은 아직 없습니다. 곧 업데이트됩니다.';list.appendChild(li);return}
+    items.forEach(m=>{const li=document.createElement('li'),a=document.createElement('a');a.href=m.url;
+      const t=document.createElement('b');t.textContent=m.title;
+      const meta=document.createElement('span');meta.textContent=name(m.system)+' · '+m.role;
+      const d=document.createElement('time');d.textContent=m.date;
+      a.append(t,meta,d);li.appendChild(a);list.appendChild(li)});
+    const u=new URL(location);u.search='';if(sys!=='all')u.searchParams.set('system',sys);if(role!=='all')u.searchParams.set('role',role);history.replaceState(null,'',u);
+  }
+  document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+{% include head.html %}
+{% assign sys = site.data.manual_systems | where: "key", page.system | first %}
+<title>{{ page.title }} — 씽크온웹 매뉴얼</title>
+<link rel="stylesheet" href="{{ '/assets/manual.css' | relative_url }}">
+</head>
+<body>
+{% include header.html %}
+<main class="wrap doc">
+  <nav class="crumb" aria-label="위치"><a href="{{ '/manuals/' | relative_url }}">매뉴얼 센터</a><span>/</span><a href="{{ '/manuals/' | relative_url }}?system={{ page.system }}">{{ sys.name }}</a><span>/</span><a href="{{ '/manuals/' | relative_url }}?system={{ page.system }}&role={{ page.role | url_encode }}">{{ page.role }}</a></nav>
+  <div class="doc-grid">
+    <article class="prose">
+      <h1>{{ page.title }}</h1>
+      <p class="meta"><span class="pill">{{ sys.name }}</span><span class="pill">{{ page.role }}</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.updated %}<span>수정 {{ page.updated | date: "%Y.%m.%d" }}</span>{% endif %}</p>
+      {{ content }}
+    </article>
+    <aside class="side">
+      <h2>{{ sys.name }} · {{ page.role }}</h2>
+      <ul>
+      {% assign same = site.manuals | where: "system", page.system | sort: "date" | reverse %}
+      {% for m in same %}{% if m.role == page.role or m.role == "공통" %}
+        <li><a href="{{ m.url | relative_url }}"{% if m.url == page.url %} aria-current="page"{% endif %}>{{ m.title }}</a></li>
+      {% endif %}{% endfor %}
+      </ul>
+      <a class="btn btn-ghost" href="{{ '/manuals/' | relative_url }}">전체 매뉴얼</a>
+    </aside>
+  </div>
+</main>
+{% include footer.html %}
+</body>
+</html>

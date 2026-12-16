@@ -10,3 +10,8 @@ node_modules/
 
 # OS
 .DS_Store
+
+# Jekyll
+_site/
+.jekyll-cache/
+.sass-cache/
