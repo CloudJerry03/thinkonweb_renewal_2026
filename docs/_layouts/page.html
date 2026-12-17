@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+{% include head.html %}
+<title>{{ page.title }} | 씽크온웹</title>
+{% if page.lede %}<meta name="description" content="{{ page.lede | strip_html }}">{% endif %}
+</head>
+<body>
+{% include header.html %}
+{%- assign sec = site.data.nav | where: "key", page.section | first %}
+<main id="main">
+<section class="sub-hero{% if page.dark %} dark{% endif %}">
+  <div class="wrap">
+    {%- if sec %}<p class="crumb"><a href="{{ sec.url | relative_url }}">{{ sec.title }}</a>{% if sec.sub %} <span>{{ sec.sub }}</span>{% endif %}</p>{% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+  {%- if sec.children %}
+  <div class="wrap">
+    <nav class="tabs-sub" aria-label="{{ sec.title }} 하위 메뉴">
+      {%- for c in sec.children %}
+      <a href="{{ c.url | relative_url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}{% if c.badge %} <em>{{ c.badge }}</em>{% endif %}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+  {%- endif %}
+</section>
+<div class="page-body">
+{{ content }}
+</div>
+{% if page.aws %}{% include aws-band.html %}{% endif %}
+{% unless page.no_cta %}{% include cta.html %}{% endunless %}
+</main>
+{% include footer.html %}
+</body>
+</html>

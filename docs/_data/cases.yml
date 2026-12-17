@@ -1,0 +1,13 @@
+# 도입 사례 목록. 캡쳐 이미지를 docs/assets/cases/ 에 올리고 image에 파일 이름을 적으세요.
+# service: homepage(홈페이지) / submission(논문투고) / conference(학술대회 관리) / membership(회원관리) / custom(맞춤 시스템)
+# kind: 학회 / 학술대회 / 논문지 / 기관
+# example: true 는 시안용 자리표시 (실제 사례로 바꿀 것)
+- { name: 한국기술교육대학교, title: 맞춤 업무 시스템, service: custom, kind: 기관, url: "https://dadam.koreatech.ac.kr/" }
+- { name: ○○학회, title: 학회 홈페이지, service: homepage, kind: 학회, example: true }
+- { name: ○○학회 추계 학술대회, title: 학술대회 홈페이지, service: homepage, kind: 학술대회, example: true }
+- { name: ○○학회 논문지, title: 논문지 홈페이지, service: homepage, kind: 논문지, example: true }
+- { name: ○○학회 논문지, title: 논문투고시스템, service: submission, kind: 논문지, example: true }
+- { name: ○○ International Conference, title: 학술대회 투고·등록, service: conference, kind: 학술대회, example: true }
+- { name: ○○학회, title: 회원관리, service: membership, kind: 학회, example: true }
+- { name: ○○학회 춘계 학술대회, title: 학술대회 홈페이지 재개설, service: homepage, kind: 학술대회, example: true }
+- { name: ○○학회 영문 논문지, title: 논문투고시스템, service: submission, kind: 논문지, example: true }

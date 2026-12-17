@@ -1,5 +1,5 @@
 title: 씽크온웹
-description: 학회 운영 통합 솔루션 — MANUSCRIPT LINK
+description: 학회 운영 통합 시스템 MANUSCRIPT LINK와 학술 홈페이지·디지털 라이브러리
 lang: ko
 # GitHub Pages 프로젝트 주소(…github.io/thinkonweb_renewal_2026/)에 맞춘 경로.
 # 나중에 thinkonweb.com 같은 자체 도메인을 연결하면 baseurl을 "" 로 바꾸세요.
@@ -10,12 +10,12 @@ kramdown:
   hard_wrap: false
 
 collections:
-  manuals:
+  updates:
     output: true
-    permalink: /manuals/:name/
+    permalink: /updates/:name/
 
 defaults:
-  - scope: { path: "", type: manuals }
-    values: { layout: manual }
+  - scope: { path: "", type: updates }
+    values: { layout: update, section: support }
 
 exclude: [README.md]

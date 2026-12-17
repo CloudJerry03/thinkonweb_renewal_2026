@@ -1,13 +1,24 @@
+<a class="skip" href="#main">본문 바로가기</a>
 <header id="top">
   <div class="wrap nav">
-    <a href="{{ '/' | relative_url }}" aria-label="씽크온웹 처음으로"><img src="{{ '/assets/img/thinkonweb-horizontal-color.svg' | relative_url }}" alt="thinkonweb" width="143" height="26"></a>
-    <ul>
-      <li><a href="{{ '/#solution' | relative_url }}">통합 솔루션</a></li>
-      <li><a href="{{ '/#ml' | relative_url }}">MANUSCRIPT LINK</a></li>
-      <li><a href="{{ '/#web' | relative_url }}">홈페이지 제작</a></li>
-      <li><a href="{{ '/#clients' | relative_url }}">고객사</a></li>
-      <li><a href="{{ '/manuals/' | relative_url }}">매뉴얼</a></li>
-    </ul>
-    <a class="btn btn-primary" href="{{ '/#contact' | relative_url }}">도입 상담</a>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="씽크온웹 처음으로"><img src="{{ '/assets/img/thinkonweb-horizontal-color.svg' | relative_url }}" alt="thinkonweb" width="143" height="26"></a>
+    <nav aria-label="주 메뉴">
+      <ul class="menu" id="menu">
+        {%- for m in site.data.nav %}
+        <li class="{% if m.children %}has-sub{% endif %}">
+          <a href="{{ m.url | relative_url }}"{% if page.section == m.key %} aria-current="true"{% endif %}><span>{{ m.title }}</span>{% if m.sub %}<small>{{ m.sub }}</small>{% endif %}</a>
+          {%- if m.children %}
+          <ul class="sub">
+            {%- for c in m.children %}
+            <li><a href="{{ c.url | relative_url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}{% if c.badge %} <em>{{ c.badge }}</em>{% endif %}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="{{ '/support/' | relative_url }}">도입 상담</a>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>

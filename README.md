@@ -8,7 +8,7 @@
 | `brand/kit/` | 확정 로고 키트 — 마침표(Full Stop) 심볼, 대표색 Think Blue `#2747F0`. `logo/`(SVG 원본), `web/`(파비콘·앱 아이콘), `board/`(목업 보드), `GUIDELINES.md`, `guide.html` |
 | `brand/kit-ml/` | MANUSCRIPT LINK 소브랜드 로고 키트 — 이어지는 줄 + 마침표 심볼. `logo/`, `web/`, `GUIDELINES.md`, `guide.html` |
 | `brand/explorations/` | 로고 시안 라운드 기록(r1 `concepts`·`color` → `r2`~`r8`) |
-| `docs/` | 홈페이지(GitHub Pages, Jekyll). `index.html` 메인, `manuals/` 매뉴얼 센터, `_manuals/` 매뉴얼 글 — 올리는 방법은 [`MANUAL_GUIDE.md`](MANUAL_GUIDE.md) |
+| `docs/` | 홈페이지(GitHub Pages, Jekyll). 메뉴는 `_data/nav.yml`, 도입 사례 `_data/cases.yml`, 고객사 수 `_data/clients.yml`, 업데이트 소식 글 `_updates/` — 올리는 방법은 [`UPDATE_GUIDE.md`](UPDATE_GUIDE.md) |
 | `tools/` | `build_kit.py`(씽크온웹 로고 SVG), `build_ml.py`(MANUSCRIPT LINK 로고 SVG), `shot*.js`(Playwright 스크린샷) |
 | `fonts/` | Plus Jakarta Sans ExtraBold (SIL OFL) — 워드마크 윤곽선 생성용 |
 | `reference/` | 기존 홈페이지·티스토리 블로그 HTML과 스크린샷(참고용) |

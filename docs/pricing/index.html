@@ -1,0 +1,112 @@
+---
+layout: page
+section: pricing
+title: 요금 안내
+heading: 처음 1년은 유지비 없이
+lede: 홈페이지를 구축하면 첫 1년 유지비 무료. 매년 열리는 학술대회는 같은 디자인으로 다시 열어 비용 절감.
+---
+<style>
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.perk{display:flex;gap:22px;align-items:center;padding:30px 32px;border-radius:24px;background:var(--ink);color:#fff}
+.perk .big{flex:none;font:800 clamp(40px,4.4vw,56px)/1 var(--en);letter-spacing:-.04em;background:linear-gradient(45deg,#5B8CFF,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.perk b{display:block;font-size:21px;letter-spacing:-.02em}
+.perk span{display:block;color:#B8C4E4;font-size:15px;margin-top:4px}
+@media(max-width:800px){.perks{grid-template-columns:1fr}}
+
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;padding:48px 22px 30px;text-align:center}
+.plan.rec{border:1.5px solid var(--ink)}
+.plan .flag{position:absolute;left:-1.5px;right:-1.5px;bottom:100%;height:42px;display:grid;place-items:center;border-radius:6px 6px 0 0;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+.plan h3{font-size:24px}
+.price{margin-top:16px;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.price small{font-size:15px;font-weight:500;color:var(--muted);margin-left:2px}
+.was{margin-top:6px;font-size:15px;color:#8A94AE;text-decoration:line-through;min-height:1.6em}
+.plan .desc{margin-top:8px;color:var(--muted);font-size:15px}
+.plan .btn{margin-top:28px;justify-content:center;border-radius:4px;height:48px;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+.plan .btn:hover{background:var(--mist)}
+.plan.rec .btn{background:var(--blue);color:#fff}
+.plan.rec .btn:hover{background:#1C36C9}
+.plan ul{list-style:none;text-align:left;margin-top:30px;padding-top:26px;border-top:1px solid var(--line);font-size:15px;display:flex;flex-direction:column;gap:10px}
+.plan li{position:relative;padding-left:24px}
+.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:2px solid #6B7591;border-bottom:2px solid #6B7591;transform:rotate(-45deg)}
+.plan.rec li::before{border-color:var(--blue)}
+.plan li b{font-weight:700}
+.plan li.hl{color:var(--blue);font-weight:700}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:64px}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+
+.fine{margin-top:40px;color:var(--muted);font-size:15px;list-style:none}
+.fine li{margin-top:6px;padding-left:14px;position:relative}
+.fine li::before{content:"*";position:absolute;left:0}
+details.refund{margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+details.refund summary{cursor:pointer;font-weight:700;font-size:18px}
+.refund table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+.refund th,.refund td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.refund th{background:var(--mist)}
+</style>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="perks">
+      <div class="perk"><span class="big">1년</span><div><b>구축 시 유지비 무료</b><span>오픈 후 첫 1년 유지관리 비용 없음</span></div></div>
+      <div class="perk"><span class="big">재개설</span><div><b>학술대회는 같은 디자인으로</b><span>다음 회차는 내용만 바꿔 비용 절감</span></div></div>
+    </div>
+
+    <p class="notice"><span><b>시안 안내</b> — 금액(000)은 확정 후 채울 자리.</span></p>
+
+    <div class="plans">
+      <article class="plan">
+        <h3>학회 홈페이지</h3>
+        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
+        <p class="was"></p>
+        <p class="desc">학회 소개와 회원 서비스</p>
+        <a class="btn" href="{{ '/support/?type=society' | relative_url }}">상담 신청</a>
+        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li><b>국문·영문</b> 운영</li><li>공지·행사·자료실</li><li>회원관리 시스템 연동</li></ul>
+      </article>
+      <article class="plan">
+        <h3>학술대회 홈페이지</h3>
+        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
+        <p class="was"></p>
+        <p class="desc">국내외 학술대회 단독 구축</p>
+        <a class="btn" href="{{ '/support/?type=conference' | relative_url }}">상담 신청</a>
+        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li><b>국문·영문</b> 운영</li><li>일정·CFP·프로그램</li><li>투고·등록 연결 가능</li></ul>
+      </article>
+      <article class="plan rec">
+        <span class="flag">추천 · 매년 여는 학술대회</span>
+        <h3>학술대회 재개설</h3>
+        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
+        <p class="was">신규 구축 <span>000</span>만 원</p>
+        <p class="desc">지난 회차 디자인 그대로</p>
+        <a class="btn" href="{{ '/support/?type=conference' | relative_url }}">상담 신청</a>
+        <ul><li class="hl">신규 구축보다 비용 절감</li><li><b>같은 디자인</b> 재사용</li><li>일정·CFP·프로그램 교체</li><li><b>짧은</b> 개설 기간</li><li>지난 회차 자료 보관</li></ul>
+      </article>
+      <article class="plan">
+        <h3>논문지 홈페이지</h3>
+        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
+        <p class="was"></p>
+        <p class="desc">학술지 소개와 논문 열람</p>
+        <a class="btn" href="{{ '/support/?type=journal' | relative_url }}">상담 신청</a>
+        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li>투고 규정·편집위원회</li><li>디지털 라이브러리 연결</li><li>JATS XML <b>별도 비용</b></li></ul>
+      </article>
+    </div>
+
+    <ul class="fine">
+      <li>기능과 콘텐츠 양에 따라 금액이 달라질 수 있음. 디자인 확정 후 2~3개월 제작.</li>
+      <li>MANUSCRIPT LINK(논문투고·학술대회·회원관리) 이용료는 학회 규모에 따라 상담.</li>
+      <li>JATS XML 출판은 유료 옵션으로 별도 견적.</li>
+      <li>맞춤 시스템 구축은 별도 견적. <a href="{{ '/build/custom/' | relative_url }}">맞춤 시스템 구축 보기</a></li>
+    </ul>
+
+    <details class="refund">
+      <summary>환불 정책</summary>
+      <table>
+        <thead><tr><th>단계</th><th>환불</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>계약금 결제 후, 기획·자료 준비 시작 전</td><td>100% 환불</td><td>계약 철회 의사를 밝히면 즉시 처리</td></tr>
+          <tr><td>기획 및 디자인 콘셉트 정의 단계 진입 후</td><td>환불 불가</td><td>컨설팅·기획·자료 정리 등 인력 투입 시작</td></tr>
+          <tr><td>디자인 시안 작업 및 개발 시작 후</td><td>환불 불가</td><td>서비스가 실질적으로 제공되기 시작</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+# 상단 메뉴. key는 각 페이지 front matter의 section과 맞춥니다.
+- key: company
+  title: 회사소개
+  url: /company/
+  children:
+    - { title: 회사 소개, url: /company/ }
+    - { title: 연혁, url: /company/history/ }
+    - { title: 클라우드·보안, url: /company/cloud/ }
+    - { title: 오시는 길, url: /company/location/ }
+- key: platform
+  title: 학회 운영 통합 시스템
+  sub: MANUSCRIPT LINK
+  url: /platform/
+  children:
+    - { title: 소개, url: /platform/ }
+    - { title: 논문투고시스템, url: /platform/submission/ }
+    - { title: 학술대회 관리, url: /platform/conference/ }
+    - { title: 회원관리, url: /platform/membership/ }
+- key: library
+  title: 디지털 라이브러리
+  url: /library/
+  children:
+    - { title: 소개, url: /library/ }
+    - { title: JATS XML 출판, url: /library/jats/, badge: 유료 옵션 }
+- key: build
+  title: 홈페이지·시스템 구축
+  url: /build/
+  children:
+    - { title: 학회 홈페이지, url: /build/society/ }
+    - { title: 학술대회 홈페이지, url: /build/conference/ }
+    - { title: 논문지 홈페이지, url: /build/journal/ }
+    - { title: 맞춤 시스템 구축, url: /build/custom/ }
+- key: cases
+  title: 도입 사례
+  url: /cases/
+- key: pricing
+  title: 요금 안내
+  url: /pricing/
+- key: support
+  title: 고객지원
+  url: /support/
+  children:
+    - { title: 문의하기, url: /support/ }
+    - { title: 업데이트 소식, url: /updates/ }

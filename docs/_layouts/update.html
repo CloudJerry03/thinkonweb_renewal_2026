@@ -1,0 +1,10 @@
+---
+layout: page
+---
+<article class="wrap post">
+  <p class="post-meta"><span class="chip">{{ page.product }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time></p>
+  <div class="prose">
+{{ content }}
+  </div>
+  <p class="post-back"><a class="btn btn-ghost" href="{{ '/updates/' | relative_url }}">업데이트 소식 목록</a></p>
+</article>

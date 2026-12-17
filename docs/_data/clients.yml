@@ -1,0 +1,9 @@
+# 함께하는 곳. 숫자는 확인 후 채우세요 (현재는 시안용 0).
+total: 0
+breakdown:
+  - { label: 학술지 투고·심사, sub: MANUSCRIPT LINK, n: 0 }
+  - { label: 학술대회, sub: MANUSCRIPT LINK, n: 0 }
+  - { label: ML2, sub: 회원관리 등, n: 0 }
+  - { label: 누리미디어 연계, sub: 투고시스템, n: 0 }
+# 대표 고객사 (모두 같은 크기로 표시)
+featured: [대한화학회, 한국통신학회, 한국정보보호학회, 한국정보처리학회, 한국전자파학회]

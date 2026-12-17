@@ -1,0 +1,9 @@
+{%- comment -%} 캡쳐 이미지 자리. include.src가 있으면 실제 이미지를, 없으면 자리표시를 보여줍니다. {%- endcomment -%}
+<figure class="shot{% if include.wide %} wide{% endif %}">
+  <div class="chrome"><i></i><i></i><i></i><span>{{ include.url | default: 'www.manuscriptlink.com' }}</span></div>
+  {%- if include.src %}
+  <img src="{{ include.src | relative_url }}" alt="{{ include.label }}" loading="lazy">
+  {%- else %}
+  <div class="shot-ph"><b>{{ include.label }}</b><span>실제 화면 캡쳐가 들어갈 자리</span></div>
+  {%- endif %}
+</figure>

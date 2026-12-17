@@ -1,0 +1,30 @@
+---
+layout: page
+section: support
+title: 업데이트 소식
+heading: 계속 좋아지고 있어요
+lede: MANUSCRIPT LINK와 서비스에 새로 들어간 기능, 개선된 점을 기록하는 곳.
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="서비스" id="uf">
+      <button data-v="all" aria-pressed="true">전체</button>
+      {%- assign prods = site.updates | map: "product" | uniq %}
+      {%- for p in prods %}<button data-v="{{ p }}" aria-pressed="false">{{ p }}</button>{% endfor %}
+    </div>
+    <ul class="up-list" id="ul">
+      {%- assign posts = site.updates | sort: "date" | reverse %}
+      {%- for u in posts %}
+      <li data-p="{{ u.product }}"><a href="{{ u.url | relative_url }}">
+        <span class="chip">{{ u.product }}</span>
+        <div><h3>{{ u.title }}</h3>{% if u.lede %}<p>{{ u.lede }}</p>{% endif %}</div>
+        <time datetime="{{ u.date | date: '%Y-%m-%d' }}">{{ u.date | date: '%Y.%m.%d' }}</time>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+<script>
+(()=>{const bs=[...document.querySelectorAll('#uf button')],ls=[...document.querySelectorAll('#ul li')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ls.forEach(l=>l.hidden=!(b.dataset.v==='all'||l.dataset.p===b.dataset.v))}))})();
+</script>
