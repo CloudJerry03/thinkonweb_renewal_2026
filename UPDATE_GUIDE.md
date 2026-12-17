@@ -29,7 +29,7 @@ lede: 목록에 보이는 한 줄 요약
 
 ## 2. 도입 사례 추가 (`docs/_data/cases.yml`)
 
-캡쳐 이미지를 `docs/assets/cases/`에 올리고 한 줄 추가해요.
+새 사례는 한 줄 추가하고, 캡쳐는 `docs/assets/cases/id.jpg`로 올리면 자동으로 붙어요. 한 번에 찍는 방법은 [`tools/capture/README.md`](tools/capture/README.md).
 
 ```
 - { name: 한국○○학회, title: 학회 홈페이지, service: homepage, kind: 학회, url: "https://...", image: kxx-home.png }
