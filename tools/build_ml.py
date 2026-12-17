@@ -1,7 +1,7 @@
 """Build the MANUSCRIPT LINK sub-brand logo files (symbol masters, outlined wordmark, lockups).
 
-Symbol: the thinkonweb system (52-unit rounded bars, 16-unit gaps) with three manuscript lines;
-the full stop becomes a ring (a link). Output: brand/kit-ml/logo/.
+Symbol "Continue": on the thinkonweb grid (52-unit bars, 16-unit gaps, 52-unit full stop) one manuscript
+line wraps onto the next line and ends in the full stop. Output: brand/kit-ml/logo/. Needs shapely.
 """
 import os, re
 import uharfbuzz as hb
@@ -20,23 +20,42 @@ G1, G2 = '#2747F0', '#3FA8FF'          # bars / LINK gradient
 D1, D2 = '#3B8BFF', '#5CC6FF'          # ring gradient
 TRACK = 30                              # font units, caps need a little air (+3 %)
 
-# ---------- symbol (256 grid; band y 34..222, x 36..220) ----------
-def ring_path(cx, cy, r, ri):
-    return (f'M{cx} {cy - r}a{r} {r} 0 1 1 0 {2 * r}a{r} {r} 0 1 1 0 {-2 * r}z'
-            f'M{cx} {cy - ri}a{ri} {ri} 0 1 0 0 {2 * ri}a{ri} {ri} 0 1 0 0 {-2 * ri}z')
+# ---------- symbol (256 grid; band y 68..188, x 36..220 - same box as the thinkonweb symbol) ----------
+# "Continue": one manuscript line wraps onto the next line and ends in a full stop.
+import math
+from shapely.geometry import LineString, Point, Polygon
 
-def sym_shapes(bars, ring, small=False):
-    if small:   # small-size cut: wider gaps and a bigger hole so it survives 16-24 px
-        return (f'<rect fill="{bars}" x="20" y="22" width="216" height="52" rx="26"/>'
-                f'<rect fill="{bars}" x="20" y="104" width="216" height="52" rx="26"/>'
-                f'<rect fill="{bars}" x="20" y="186" width="124" height="52" rx="26"/>'
-                f'<path fill="{ring}" fill-rule="evenodd" d="{ring_path(206, 212, 30, 13)}"/>')
-    return (f'<rect fill="{bars}" x="36" y="34" width="184" height="52" rx="26"/>'
-            f'<rect fill="{bars}" x="36" y="102" width="184" height="52" rx="26"/>'
-            f'<rect fill="{bars}" x="36" y="170" width="116" height="52" rx="26"/>'
-            f'<path fill="{ring}" fill-rule="evenodd" d="{ring_path(194, 196, 26, 9)}"/>')
+def _path(g):
+    polys = [g] if isinstance(g, Polygon) else list(g.geoms)
+    out = []
+    for p in polys:
+        for r in [p.exterior, *p.interiors]:
+            c = list(r.coords)[:-1]
+            out.append('M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in c) + 'Z')
+    return ' '.join(out)
 
-def grad_defs(p, x1, y1, x2, y2, rx1=168, ry1=222, rx2=220, ry2=170, light=False):
+def _arc(cx, cy, r, a0, a1, n=64):
+    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+def _geom(small):
+    if small:   # small-size cut: wider gap between the lines, bigger counter in the turn
+        h, y1, y2, cx, x0, x_end, dot = 52, 84, 166, 161, 48, 126, (48, 166, 28)
+    else:
+        h, y1, y2, cx, x0, x_end, dot = 52, 94, 162, 160, 62, 130, (62, 162, 26)
+    r = (y2 - y1) / 2
+    pts = [(x0, y1), (cx, y1)] + _arc(cx, (y1 + y2) / 2, r, -90, 90)[1:] + [(x_end, y2)]
+    line = LineString(pts).buffer(h / 2, resolution=48, cap_style='round', join_style='round')
+    d = Point(dot[0], dot[1]).buffer(dot[2], resolution=48)
+    return _path(line), _path(d)
+
+_LINE, _DOT = _geom(False)
+_LINE_S, _DOT_S = _geom(True)
+
+def sym_shapes(line, dot, small=False):
+    a, b = (_LINE_S, _DOT_S) if small else (_LINE, _DOT)
+    return f'<path fill="{line}" d="{a}"/><path fill="{dot}" d="{b}"/>'
+
+def grad_defs(p, x1, y1, x2, y2, rx1=36, ry1=188, rx2=88, ry2=136, light=False):
     a1, a2 = ('#D6E4FF', '#FFFFFF') if light else (G1, G2)
     b1, b2 = ('#4FB0FF', '#9ADBFF') if light else (D1, D2)
     return (f'<linearGradient id="{p}a" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
@@ -82,7 +101,7 @@ SP = 300                                   # word space for the one-line wordmar
 BY, by_w = shape('by', track=0)
 
 # ---------- palette per variant ----------
-def paint(variant, lx0=None, lx1=None, sx=(36, 222, 220, 34), ring=(168, 222, 220, 170)):
+def paint(variant, lx0=None, lx1=None, sx=(36, 188, 220, 68), ring=(36, 188, 88, 136)):
     """returns defs, bars, ring, MANUSCRIPT fill, LINK fill"""
     if variant == 'color':
         d = grad_defs('m', *sx, *ring)
@@ -107,22 +126,22 @@ VARIANTS = ('color', 'color-reversed', 'flat', 'black', 'white')
 T = 'MANUSCRIPT LINK'
 write('manuscriptlink-symbol.svg', svg(256, 256, sym_shapes(BLUE, BLUE), f'{T} symbol'))
 write('manuscriptlink-symbol-twotone.svg', svg(256, 256, sym_shapes(BLUE, SKY), f'{T} symbol (two-tone)'))
-write('manuscriptlink-symbol-gradient.svg', svg(256, 256, sym_shapes('url(#ma)', 'url(#mr)'), f'{T} symbol (gradient)', grad_defs('m', 36, 222, 220, 34)))
+write('manuscriptlink-symbol-gradient.svg', svg(256, 256, sym_shapes('url(#ma)', 'url(#mr)'), f'{T} symbol (gradient)', grad_defs('m', 36, 188, 220, 68)))
 write('manuscriptlink-symbol-small.svg', svg(256, 256, sym_shapes(BLUE, BLUE, small=True), f'{T} symbol (small-size cut)'))
 write('manuscriptlink-symbol-small-gradient.svg', svg(256, 256, sym_shapes('url(#ma)', 'url(#mr)', small=True), f'{T} symbol small (gradient)',
-      grad_defs('m', 20, 238, 236, 22, 176, 242, 236, 182)))
+      grad_defs('m', 20, 192, 228, 58, 20, 194, 76, 138)))
 
 # ---------- lockups (font units; symbol grid scaled by s) ----------
-RING = 52                                   # ring diameter in grid units = clear-space unit x
+RING = 52                                   # full-stop diameter in grid units = clear-space unit x
 
 def lockup_compact(variant):
     """two lines (MANUSCRIPT / LINK) beside the symbol: cap tops/baselines align with the outer bars."""
-    s = (CAP * 2.4) / 188                  # symbol band 188 grid units = two cap lines + 0.4 cap leading
-    x = RING * s; gap = RING * s * 0.8
-    sym_x = x - 36 * s; sym_y = x - 34 * s
+    s = (CAP * 2.4) / 120                  # symbol band 120 grid units = two cap lines + 0.4 cap leading
+    x = RING * s; gap = RING * s * 0.5
+    sym_x = x - 36 * s; sym_y = x - 68 * s
     tx = x + 184 * s + gap
-    base1 = x + CAP; base2 = x + 188 * s
-    W = tx + max(man_w, lnk_w) + x; H = x + 188 * s + x
+    base1 = x + CAP; base2 = x + 120 * s
+    W = tx + max(man_w, lnk_w) + x; H = x + 120 * s + x
     d, bars, ring, inkc, linkc = paint(variant, tx, tx + lnk_w)
     body = (f'<g transform="translate({sym_x:.2f} {sym_y:.2f}) scale({s:.5f})">{sym_shapes(bars, ring)}</g>'
             + text_group(MAN, inkc, tx, base1, 1) + text_group(LNK, linkc, tx, base2, 1))
@@ -130,13 +149,13 @@ def lockup_compact(variant):
 
 def lockup_horizontal(variant, endorse=False):
     """one line; symbol height = 1.6 x cap height, wordmark centred on the symbol."""
-    s = (CAP * 1.6) / 188
-    x = RING * s; gap = RING * s * 0.9
-    sym_x = x - 36 * s; sym_y = x - 34 * s
+    s = (CAP * 1.3) / 120                  # symbol band = 1.3 x cap height
+    x = RING * s; gap = RING * s * 0.8
+    sym_x = x - 36 * s; sym_y = x - 68 * s
     tx = x + 184 * s + gap
-    base = x + 94 * s + CAP / 2
+    base = x + 60 * s + CAP / 2
     wm_w = man_w + SP + lnk_w
-    W = tx + wm_w + x; H = x + 188 * s + x
+    W = tx + wm_w + x; H = x + 120 * s + x
     lx0 = tx + man_w + SP
     d, bars, ring, inkc, linkc = paint(variant, lx0, lx0 + lnk_w)
     body = (f'<g transform="translate({sym_x:.2f} {sym_y:.2f}) scale({s:.5f})">{sym_shapes(bars, ring)}</g>'
@@ -148,11 +167,11 @@ def lockup_horizontal(variant, endorse=False):
 def lockup_stacked(variant):
     """symbol centred above the one-line wordmark; symbol width = 30 % of the wordmark."""
     wm_w = man_w + SP + lnk_w
-    s = (wm_w * 0.30) / 184
+    s = (wm_w * 0.34) / 184
     x = RING * s
     W = wm_w + 2 * x
-    sym_x = W / 2 - 128 * s; sym_y = x - 34 * s
-    base = x + 188 * s + RING * s * 1.2 + CAP
+    sym_x = W / 2 - 128 * s; sym_y = x - 68 * s
+    base = x + 120 * s + RING * s * 0.9 + CAP
     H = base + x
     lx0 = x + man_w + SP
     d, bars, ring, inkc, linkc = paint(variant, lx0, lx0 + lnk_w)
@@ -200,7 +219,7 @@ for v in VARIANTS:
 
 # wordmark only
 for v in VARIANTS:
-    x = RING * (CAP * 1.6) / 188
+    x = RING * (CAP * 1.3) / 120
     wm_w = man_w + SP + lnk_w
     lx0 = x + man_w + SP
     d, _, _, inkc, linkc = paint(v, lx0, lx0 + lnk_w)
