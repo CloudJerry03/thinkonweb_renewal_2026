@@ -165,13 +165,10 @@ header.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
 @keyframes up{from{transform:translateY(100%)}}
 
 /* contact CTA */
-.contact{background:linear-gradient(45deg,var(--blue),var(--sky));color:#fff;padding:clamp(72px,8vw,110px) 0}
-.contact h2{max-width:16em}
-.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-.contact .btn-primary{background:#fff;color:var(--blue)}
-.contact .btn-primary:hover{background:var(--ink);color:#fff}
-.contact .btn-ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff}
-.contact .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+.contact{background:var(--mist);color:var(--ink);padding:clamp(64px,7vw,96px) 0;border-top:1px solid var(--line)}
+.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.contact h2{font-size:clamp(24px,2.8vw,34px)}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap}
 
 /* chips + cards used by cases/updates */
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--mist);color:var(--blue)}
