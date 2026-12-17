@@ -1,13 +1,93 @@
-# 도입 사례 목록. 캡쳐 이미지를 docs/assets/cases/ 에 올리고 image에 파일 이름을 적으세요.
+# 도입 사례 목록 (위에서부터 순서대로 표시).
+# 캡쳐 이미지는 docs/assets/cases/ 에 "id.png" 이름으로 올리고 image: id.png 를 적으세요.
 # service: homepage(홈페이지) / submission(논문투고) / conference(학술대회 관리) / membership(회원관리) / custom(맞춤 시스템)
 # kind: 학회 / 학술대회 / 논문지 / 기관
-# example: true 는 시안용 자리표시 (실제 사례로 바꿀 것)
-- { name: 한국기술교육대학교, title: 맞춤 업무 시스템, service: custom, kind: 기관, url: "https://dadam.koreatech.ac.kr/" }
-- { name: ○○학회, title: 학회 홈페이지, service: homepage, kind: 학회, example: true }
-- { name: ○○학회 추계 학술대회, title: 학술대회 홈페이지, service: homepage, kind: 학술대회, example: true }
-- { name: ○○학회 논문지, title: 논문지 홈페이지, service: homepage, kind: 논문지, example: true }
-- { name: ○○학회 논문지, title: 논문투고시스템, service: submission, kind: 논문지, example: true }
-- { name: ○○ International Conference, title: 학술대회 투고·등록, service: conference, kind: 학술대회, example: true }
-- { name: ○○학회, title: 회원관리, service: membership, kind: 학회, example: true }
-- { name: ○○학회 춘계 학술대회, title: 학술대회 홈페이지 재개설, service: homepage, kind: 학술대회, example: true }
-- { name: ○○학회 영문 논문지, title: 논문투고시스템, service: submission, kind: 논문지, example: true }
+- { id: kchem, name: "대한화학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://kchem.org/" }
+- { id: kips, name: "한국정보처리학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://kips.or.kr/" }
+- { id: kiisc, name: "한국정보보호학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://kiisc.or.kr/" }
+- { id: ksii, name: "한국인터넷정보학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://ksii.or.kr/" }
+- { id: kcs-2026f, name: "한국통신학회 2026 추계종합학술발표회", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/2026f" }
+- { id: ictc2026, name: "ICTC 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/ictc2026" }
+- { id: kchem-jkcs, name: "대한화학회지", title: "논문 투고", service: submission, kind: 논문지, url: "https://kchem.org/journal/jkcs" }
+- { id: kchem-conf, name: "대한화학회 학술대회", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://kchem.org/conf/" }
+- { id: kcs-2026s, name: "한국통신학회 2026 하계종합학술발표회", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/2026s" }
+- { id: kcs-2026w, name: "한국통신학회 2026 동계종합학술발표회", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/2026w" }
+- { id: kcs-2027w, name: "한국통신학회 2027 동계종합학술발표회", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/2027w" }
+- { id: kcs-e2026f, name: "한국통신학회 2026 추계 (영문)", title: "학술대회 영문 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/e2026f" }
+- { id: dadam, name: "한국기술교육대학교 다담", title: "맞춤 업무 시스템", service: custom, kind: 기관, url: "https://dadam.koreatech.ac.kr/" }
+- { id: kcs-e2026s, name: "한국통신학회 2026 하계 (영문)", title: "학술대회 영문 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/e2026s" }
+- { id: kcs-e2026w, name: "한국통신학회 2026 동계 (영문)", title: "학술대회 영문 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/e2026w" }
+- { id: kcs-e2027w, name: "한국통신학회 2027 동계 (영문)", title: "학술대회 영문 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/e2027w" }
+- { id: it21-2026, name: "IT21 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/2026it21" }
+- { id: aica2026, name: "AICA 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/aica2026" }
+- { id: aicomps, name: "AIComps 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/aicomps" }
+- { id: aifrontiers2026, name: "AI Frontiers Summit 2026", title: "행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/aifrontiers2026" }
+- { id: apqc2026, name: "Asia-PQC Forum 2026", title: "국제행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/apqc2026" }
+- { id: apru2026, name: "APRU 2026", title: "국제행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/apru2026" }
+- { id: apseri2027, name: "APSERI 2027", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/apseri2027" }
+- { id: asiahaptics2026, name: "AsiaHaptics 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/asiaHaptics2026" }
+- { id: biml2026, name: "BIML 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/biml2026" }
+- { id: egrid2026, name: "eGRID 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/egrid2026" }
+- { id: icisc2026, name: "ICISC 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icisc2026" }
+- { id: icmic2026, name: "ICMIC 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icmic2026" }
+- { id: icmic2027, name: "ICMIC 2027", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icmic2027" }
+- { id: icoin2027, name: "ICOIN 2027", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icoin2027" }
+- { id: iconi2026, name: "ICONI 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/iconi2026" }
+- { id: ict2026, name: "AI, ICT Convergence Korea 2026", title: "행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/ict2026" }
+- { id: ict2027, name: "AI, ICT Convergence Korea 2027", title: "행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/ict2027" }
+- { id: icufn2026, name: "ICUFN 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icufn2026a" }
+- { id: icufn2027, name: "ICUFN 2027", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/icufn2027" }
+- { id: intcom2026, name: "INTCOM 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/intcom2026" }
+- { id: ispacs2026, name: "ISPACS 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/ispacs2026" }
+- { id: ispsa2026, name: "ISPSA 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/ispsa2026a" }
+- { id: jcci2027, name: "JCCI 2027", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/jcci2027" }
+- { id: koreaai2026, name: "Korea AI Conference 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/koreaai2026" }
+- { id: koreatech2026, name: "KOREATECH 2026 졸업연구작품전시회", title: "행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/koreatech2026" }
+- { id: qd2026, name: "QD 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/qd2026a" }
+- { id: scss2026, name: "SCSS 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/scss2026" }
+- { id: sma2026, name: "SMA 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/sma2026" }
+- { id: tact2027, name: "TACT 2027", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/tact2027" }
+- { id: taf2026, name: "TaF Capstone Project Showcase 2026", title: "행사 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/taf2026" }
+- { id: wisa2026, name: "WISA 2026", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://wisa.or.kr/" }
+- { id: ask2026, name: "ASK 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://ask.kips.or.kr/" }
+- { id: ack2026, name: "ACK 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://ack.kips.or.kr/" }
+- { id: ciscw2026, name: "CISC-W 2026", title: "학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://www.cisc.or.kr/" }
+- { id: ains, name: "AI Network Forum", title: "포럼 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/ains" }
+- { id: atrc, name: "ATRC", title: "연구센터 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/atrc" }
+- { id: bk21, name: "한국기술교육대학교 BK21", title: "사업단 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/bk21" }
+- { id: cleantech, name: "한국청정기술학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/cleantech" }
+- { id: dtrf, name: "Digital Twin Researcher Forum", title: "포럼 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/dtrf" }
+- { id: fiber, name: "한국섬유공학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/fiber" }
+- { id: fits, name: "한국정보기술학술단체총연합회", title: "연합회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/fits" }
+- { id: indas, name: "인천디자인협회", title: "협회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/indas" }
+- { id: kingpc, name: "한국차세대컴퓨팅학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/kingpc1" }
+- { id: kitsf, name: "KITS FORUM", title: "포럼 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/kitsf" }
+- { id: koreasdc, name: "한국디지털컨버전스학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/koreasdc" }
+- { id: kosos, name: "한국안전학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/kosos1" }
+- { id: ksdo, name: "한국최적설계학회", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/ksdo" }
+- { id: sigin, name: "한국정보과학회 정보통신소사이어티", title: "소사이어티 홈페이지", service: homepage, kind: 학회, url: "https://public.thinkonweb.com/sites/sigin" }
+- { id: smaproc, name: "한국스마트미디어학회 프로시딩", title: "프로시딩 홈페이지", service: homepage, kind: 논문지, url: "https://public.thinkonweb.com/sites/smaProceeding" }
+- { id: solvus, name: "솔버스", title: "기관 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/solvus" }
+- { id: susanfund, name: "수산발전기금", title: "기관 홈페이지", service: homepage, kind: 기관, url: "https://public.thinkonweb.com/sites/susanfund" }
+- { id: vasscaa13, name: "VASSCAA-13", title: "국제학술대회 홈페이지", service: homepage, kind: 학술대회, url: "https://public.thinkonweb.com/sites/vasscaa13a" }
+- { id: kchem-giving, name: "대한화학회 기부", title: "기부 시스템", service: custom, kind: 학회, url: "https://giving.kchem.org/" }
+- { id: kchem-honor, name: "대한화학회 명예의 전당", title: "명예의 전당", service: custom, kind: 학회, url: "https://honor.kchem.org/" }
+- { id: kchem-album, name: "대한화학회 사진", title: "사진 아카이브", service: custom, kind: 학회, url: "https://kchem.org/album" }
+- { id: kchem-exhibition, name: "대한화학회 전시", title: "전시 신청 시스템", service: custom, kind: 학회, url: "https://kchem.org/exhibition" }
+- { id: kchem-nametag, name: "대한화학회 명찰", title: "명찰 발급 시스템", service: custom, kind: 학회, url: "https://kchem.org/nametag/" }
+- { id: olympiad, name: "화학올림피아드", title: "대회 홈페이지", service: homepage, kind: 기관, url: "https://olympiad.kchem.org/" }
+- { id: rsapam, name: "RSAPAM", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://rsapam.or.kr/" }
+- { id: koreaec, name: "KOREAEC", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://koreaec.org/" }
+- { id: aiba, name: "AIBA", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://aiba.or.kr/" }
+- { id: ijitip, name: "IJITIP", title: "논문 투고", service: submission, kind: 논문지, url: "https://submission.ijitip.or.kr/" }
+- { id: icas, name: "ICAS", title: "기관 홈페이지", service: homepage, kind: 기관, url: "https://icas.ac.kr/" }
+- { id: kosma, name: "KOSMA", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://kos-ma.org/" }
+- { id: sfti, name: "SFTI", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://sfti.or.kr/" }
+- { id: ksaem, name: "KSAEM", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://ksaem.or.kr/" }
+- { id: satcom, name: "위성통신포럼", title: "포럼 홈페이지", service: homepage, kind: 기관, url: "https://satcomforum.org/" }
+- { id: satcom-en, name: "위성통신포럼 (영문)", title: "포럼 영문 홈페이지", service: homepage, kind: 기관, url: "https://eng.satcomforum.org/" }
+- { id: hint, name: "HINT", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://hint.or.kr/" }
+- { id: kipee, name: "KIPEE", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://kipee.or.kr/" }
+- { id: cnsf, name: "CNSF", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://comnet.or.kr/" }
+- { id: ksfea, name: "KSFEA", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://ksfea.or.kr/" }
+- { id: aoe, name: "AOE", title: "학회 홈페이지", service: homepage, kind: 학회, url: "https://aoe.or.kr/" }
