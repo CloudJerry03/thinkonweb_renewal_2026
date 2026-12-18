@@ -232,7 +232,7 @@ footer dt{color:#6F7FAE}
 /* ---------- cursor (마우스가 있는 기기에서만) ---------- */
 .cur,.cur-ring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
 .cur{width:8px;height:8px;background:var(--sky)}
-.cur-ring{width:36px;height:36px;box-shadow:inset 0 0 0 1.5px var(--sky);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:opacity .2s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.cur-ring{width:36px;height:36px;font-family:var(--en);letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px var(--sky);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:opacity .2s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background-color .25s}
 html.cur-on .cur,html.cur-on .cur-ring{opacity:1}
 html.cur-out .cur,html.cur-out .cur-ring{opacity:0}
 .cur-ring.hov{width:54px;height:54px;background-color:rgba(63,168,255,.14)}
