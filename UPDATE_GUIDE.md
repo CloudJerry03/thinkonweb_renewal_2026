@@ -56,3 +56,7 @@ lede: 목록에 보이는 한 줄 요약
   a: 답변
   tags: [main, price]
 ```
+
+## 6. AWS 로고
+
+AWS에서 받은 공식 로고 파일을 `docs/assets/img/powered-by-aws.svg` (또는 `.png`) 이름으로 넣으면, 모든 페이지의 AWS 띠에 있는 "AWS 로고 자리"가 그 로고로 바뀌어요.

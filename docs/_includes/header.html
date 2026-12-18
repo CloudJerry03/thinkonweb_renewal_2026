@@ -6,7 +6,7 @@
       <ul class="menu" id="menu">
         {%- for m in site.data.nav %}
         <li class="{% if m.children %}has-sub{% endif %}">
-          <a href="{{ m.url | relative_url }}"{% if page.section == m.key %} aria-current="true"{% endif %}>{% if m.label %}<small>{{ m.title }}</small><span class="ml">{{ m.label }}</span>{% else %}<span>{{ m.title }}</span>{% endif %}</a>
+          <a href="{{ m.url | relative_url }}"{% if m.label %} class="ml-item"{% endif %}{% if page.section == m.key %} aria-current="true"{% endif %}>{% if m.label %}<small>{{ m.title }}</small><span class="ml">{{ m.label }}</span>{% else %}<span>{{ m.title }}</span>{% endif %}</a>
           {%- if m.children %}
           <ul class="sub">
             {%- for c in m.children %}

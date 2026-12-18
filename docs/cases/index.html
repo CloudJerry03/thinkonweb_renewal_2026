@@ -70,7 +70,7 @@ aws: true
     <h2>함께하는 곳</h2>
     <ul class="clients-all">
       {%- for c in site.data.clients.featured %}<li>{{ c }}</li>{% endfor %}
-      <li class="more">외 <span class="tbd" style="border-color:#5D6A92">{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}</span>곳</li>
+      <li class="more">외 <span>{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}</span>곳</li>
     </ul>
   </div>
 </section>
