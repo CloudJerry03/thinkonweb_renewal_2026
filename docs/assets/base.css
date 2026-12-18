@@ -12,7 +12,7 @@ body.lock{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.25}
 h2{font-size:clamp(28px,3.6vw,42px)}
@@ -28,7 +28,7 @@ h3{font-size:21px}
 .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
 .btn-light{background:#fff;color:var(--ink)}
-.btn-light:hover{background:var(--sky)}
+.btn-light:hover{background:var(--blue);color:#fff}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -48,7 +48,7 @@ header.scrolled{border-color:var(--line)}
 .menu>li>a .ml{font:800 15px/1 var(--en);letter-spacing:.01em;color:var(--blue)}
 .menu>li>a:hover,.menu>li>a[aria-current]{color:var(--blue)}
 .menu>li>a:hover small,.menu>li>a[aria-current] small{color:var(--blue);opacity:.7}
-.menu>li>a[aria-current]{box-shadow:inset 0 -3px 0 var(--sky)}
+.menu>li>a[aria-current]{box-shadow:inset 0 -3px 0 var(--blue)}
 .sub{position:absolute;left:50%;top:100%;min-width:200px;list-style:none;background:#fff;border-radius:16px;padding:8px;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(11,20,48,.35);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .18s,transform .18s,visibility .18s}
 .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .sub a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--ink);white-space:nowrap}
@@ -231,12 +231,12 @@ footer dt{color:#6F7FAE}
 
 /* ---------- cursor (마우스가 있는 기기에서만) ---------- */
 .cur,.cur-ring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
-.cur{width:8px;height:8px;background:var(--sky)}
-.cur-ring{width:36px;height:36px;font-family:var(--en);letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px var(--sky);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:opacity .2s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.cur{width:8px;height:8px;background:var(--blue)}
+.cur-ring{width:36px;height:36px;font-family:var(--en);letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px var(--blue);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:opacity .2s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background-color .25s}
 html.cur-on .cur,html.cur-on .cur-ring{opacity:1}
 html.cur-out .cur,html.cur-out .cur-ring{opacity:0}
-.cur-ring.hov{width:54px;height:54px;background-color:rgba(63,168,255,.14)}
-.cur-ring.lbl{width:76px;height:76px;background-color:var(--sky);box-shadow:none}
+.cur-ring.hov{width:54px;height:54px;background-color:rgba(39,71,240,.12)}
+.cur-ring.lbl{width:76px;height:76px;background-color:var(--blue);box-shadow:0 0 0 2px #fff;color:#fff}
 html.cur-on .cur.hide{opacity:0}
 @media(pointer:fine){html.cur-on,html.cur-on a,html.cur-on button,html.cur-on summary,html.cur-on label,html.cur-on [data-cursor]{cursor:none}}
 html.cur-on input,html.cur-on textarea{cursor:text}
@@ -245,7 +245,7 @@ html.cur-on select{cursor:pointer}
 
 /* ---------- 따라 내려오는 마침표 ---------- */
 .dot-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:45;pointer-events:none}
-.trav,.ghost{position:absolute;left:0;top:0;border-radius:50%;background:var(--sky);will-change:transform;opacity:0}
+.trav,.ghost{position:absolute;left:0;top:0;border-radius:50%;background:var(--blue);will-change:transform;opacity:0}
 .trav{transition:opacity .15s}
 .trav.on{opacity:1}
 .trav i{display:block;width:100%;height:100%;border-radius:50%;background:inherit}
@@ -253,7 +253,7 @@ html.cur-on select{cursor:pointer}
 @keyframes squash{0%{transform:scale(1.25,.7)}100%{transform:none}}
 .slot{display:inline-block;border-radius:50%;vertical-align:baseline}
 .slot{transition:background-color .25s}
-html.rm .slot,html.no-dot .slot,.slot.hit,[data-dot-host].hit .slot{background:var(--sky)}
+html.rm .slot,html.no-dot .slot,.slot.hit,[data-dot-host].hit .slot{background:var(--blue)}
 
 /* ---------- 자주 묻는 질문 ---------- */
 .faq{padding:clamp(90px,10vw,140px) 0}
