@@ -18,7 +18,7 @@ aws: true
 .thumb .ph b{display:block;color:var(--ink);font-size:16px}
 .case-grid h3{font-size:19px;margin-top:16px}
 .case-grid p{color:var(--muted);font-size:14px;margin-top:2px}
-.case-grid .ex{font-size:12px;font-weight:700;color:#B4500F;margin-left:6px}
+.case-grid .ex{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px}
 .empty{margin-top:48px;color:var(--muted)}
 .more-row{text-align:center;margin-top:56px}
 .more-row .btn{display:inline-flex}
@@ -70,7 +70,7 @@ aws: true
     <h2>함께하는 곳</h2>
     <ul class="clients-all">
       {%- for c in site.data.clients.featured %}<li>{{ c }}</li>{% endfor %}
-      <li class="more">외 <span class="tbd" style="color:var(--sky);border-color:var(--sky)">{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}</span>곳</li>
+      <li class="more">외 <span class="tbd" style="border-color:#5D6A92">{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}</span>곳</li>
     </ul>
   </div>
 </section>
