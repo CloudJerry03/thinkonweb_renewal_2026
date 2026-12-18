@@ -1,5 +1,5 @@
 :root{
-  --blue:#2747F0; --sky:#3FA8FF; --red:#E21737; --red-soft:#FDECEF; --tag:#EAEEF5; --ink:#0B1430; --mist:#F2F6FF; --paper:#fff;
+  --blue:#2747F0; --sky:#3FA8FF; --tag:#EAEEF5; --ink:#0B1430; --mist:#F2F6FF; --paper:#fff;
   --line:#DCE3F2; --muted:#56607A;
   --kr:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo',sans-serif;
   --en:'Plus Jakarta Sans',var(--kr);
