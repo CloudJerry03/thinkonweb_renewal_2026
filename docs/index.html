@@ -30,36 +30,79 @@ title: 씽크온웹 | 학회 운영 통합 시스템
 @keyframes slide{to{transform:none}}
 @media(max-width:900px){.bars{display:none}}
 
-/* ---------- integrated solution hub ---------- */
-.solution{padding:clamp(90px,10vw,140px) 0;background:var(--mist)}
-.solution .lede{margin-top:18px}
-.hub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center;margin-top:64px}
-.hub svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.wires path{fill:none;stroke:#C9D4EE;stroke-width:2}
-.wires path.on{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 8;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-14}}
-.mods{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
-.mod{text-align:left;background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .25s,transform .25s}
-.mod:hover{box-shadow:0 0 0 1.5px #A9B8E8}
-.mod[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--blue),0 18px 40px -24px rgba(39,71,240,.6)}
-.mod b{display:block;font-size:18px;letter-spacing:-.02em}
-.mod span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-.core{position:relative;z-index:1;background:var(--ink);color:#fff;border-radius:32px;padding:34px 28px;text-align:center;box-shadow:0 40px 80px -40px rgba(11,20,48,.6)}
-.core-logo{width:100%;max-width:240px;height:auto;margin:0 auto}
-.core p{color:#B8C4E4;font-size:14px;margin-top:8px}
-.core .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.core .chips span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#1A2654;color:#CFE0FF}
-.detail{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:#fff;border-radius:24px;padding:28px 32px;box-shadow:0 0 0 1.5px var(--line)}
-.detail h3{font-size:22px}
-.detail p{color:var(--muted);margin-top:6px;max-width:42em}
-.detail .link{font-weight:600;color:var(--blue);white-space:nowrap}
-@media(max-width:900px){
-  .hub{grid-template-columns:1fr;gap:14px}
-  .hub svg.wires{display:none}
-  .core{order:-1;margin-bottom:12px}
-  .detail{grid-template-columns:1fr;margin-top:0;padding:22px;background:var(--mist);box-shadow:none}
-}
+/* ---------- 흩어진 일 → 하나로 ---------- */
+.gather{padding:clamp(90px,10vw,150px) 0;background:var(--mist);overflow:hidden}
+.gather-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.gather h2{font-size:clamp(30px,3.8vw,46px)}
+.gather .lede{margin-top:20px}
+.gather .then{margin-top:28px;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gather .then b{color:var(--blue)}
+.gather.hit .then{opacity:1;transform:none}
+.stage{position:relative;height:clamp(380px,40vw,500px)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage line{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 6;opacity:0;transition:opacity .5s .35s}
+.gather.hit .stage line{opacity:.45}
+.chip-s{position:absolute;left:50%;top:50%;padding:10px 18px;border-radius:999px;background:#fff;font-weight:600;font-size:clamp(13px,1.2vw,16px);white-space:nowrap;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(11,20,48,.35);
+  transform:translate(-50%,-50%) translate(calc(var(--sx) + var(--mx,0px)),calc(var(--sy) + var(--my,0px))) rotate(var(--sr));transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .4s,color .4s}
+.gather.hit .chip-s{transform:translate(-50%,-50%) translate(calc(var(--gx) + var(--mx,0px)),calc(var(--gy) + var(--my,0px)));box-shadow:0 0 0 1.5px var(--blue),0 10px 24px -14px rgba(39,71,240,.5)}
+.gather.hit .chip-s:nth-child(2n){transition-delay:.06s}.gather.hit .chip-s:nth-child(3n){transition-delay:.12s}
+.core-slot{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;box-shadow:inset 0 0 0 2px #C9D4EE;transition:box-shadow .3s}
+.gather.hit .core-slot{box-shadow:none}
+.core-cap{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);font:800 14px/1 var(--en);letter-spacing:.02em;color:var(--blue);white-space:nowrap;opacity:0;transition:opacity .4s .3s}
+.gather.hit .core-cap{opacity:1}
+@media(max-width:900px){.gather-in{grid-template-columns:1fr}.stage{height:400px}}
 
+/* ---------- MANUSCRIPT LINK 프로그램: 마우스를 올리면 펼쳐져요 ---------- */
+.progs{padding:clamp(90px,10vw,140px) 0}
+.progs-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.progs-head h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1.1}
+.progs-head p{color:var(--muted)}
+.pcards{display:flex;gap:14px;height:clamp(460px,44vw,560px);margin-top:56px}
+.pcard{--fg:#fff;--sub:#B8C4E4;position:relative;flex:1 1 0;min-width:0;border-radius:28px;padding:28px;color:var(--fg);overflow:hidden;cursor:pointer;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.pcard.c1{background:var(--ink)}
+.pcard.c2{background:var(--blue);--sub:#CFD9FF}
+.pcard.c3{background:var(--sky);--fg:var(--ink);--sub:#123063}
+.pcard.open{flex-grow:3.2;cursor:default}
+.pcard .mark{position:absolute;left:28px;top:28px;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.7}
+.pcard .plus{position:absolute;right:24px;top:22px;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.75;transition:rotate .45s cubic-bezier(.2,.8,.2,1)}
+.pcard .plus::before,.pcard .plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor}
+.pcard .plus::after{rotate:90deg}
+.pcard.open .plus{rotate:45deg}
+.pcard h3{position:absolute;left:28px;bottom:28px;right:28px;font-size:clamp(22px,2.2vw,30px);line-height:1.2;letter-spacing:-.03em;transition:bottom .6s cubic-bezier(.2,.8,.2,1)}
+.pcard .body{position:absolute;left:28px;right:28px;bottom:28px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:520px}
+.pcard.open .body{opacity:1;transform:none;transition-delay:.25s;pointer-events:auto}
+.pcard.open h3{bottom:calc(28px + var(--bh,170px))}
+.pcard .body p{color:var(--sub);font-size:16px}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pcard .tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pcard.c3 .tags span{background:rgba(11,20,48,.08);box-shadow:inset 0 0 0 1px rgba(11,20,48,.18)}
+.pcard .go{display:inline-block;margin-top:18px;font-weight:700;color:var(--fg);text-underline-offset:4px}
+/* 카드 안 작은 화면 그림 */
+.mock{position:absolute;right:28px;top:84px;width:min(46%,300px);opacity:0;transform:translateY(20px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pcard.open .mock{opacity:1;transform:none;transition-delay:.35s}
+.mock .row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);margin-bottom:8px;font-size:14px;font-weight:600}
+.pcard.c3 .mock .row{background:rgba(255,255,255,.4)}
+.mock .row i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.mock .row.done i{background:currentColor}
+.mock .row em{margin-left:auto;font-style:normal;font-size:12px;opacity:.7}
+.pcard.open .mock .row{animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
+.pcard.open .mock .row:nth-child(2){animation-delay:.45s}.pcard.open .mock .row:nth-child(3){animation-delay:.55s}.pcard.open .mock .row:nth-child(4){animation-delay:.65s}
+.pcard.open .mock .row:nth-child(1){animation-delay:.35s}
+@keyframes rowIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;color:var(--muted);font-size:15px}
+.also a{font-weight:600;color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,color .2s}
+.also a:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+@media(max-width:1000px){.mock{display:none}}
+@media(max-width:800px){
+  .progs-head{grid-template-columns:1fr}
+  .pcards{flex-direction:column;height:auto}
+  .pcard{flex:none;min-height:104px;transition:min-height .6s cubic-bezier(.2,.8,.2,1)}
+  .pcard h3 br{display:none}
+  .pcard.open{min-height:var(--mh,340px)}
+  .pcard h3{bottom:auto;top:52px}
+  .pcard.open h3{bottom:auto}
+  .pcard .mark{top:24px}.pcard .plus{top:18px}
+}
 
 /* ---------- intro (첫 방문 시 한 번) ---------- */
 .lock .hero *{animation-play-state:paused}
@@ -120,7 +163,7 @@ html.no-intro .intro{display:none}
     <h1>
       <span class="row"><span>학회 운영을</span></span>
       <span class="row"><span>하나로 잇는</span></span>
-      <span class="row"><span>통합 시스템<i class="dot" aria-hidden="true"></i></span></span>
+      <span class="row"><span>통합 시스템<i class="dot" data-dot aria-hidden="true"></i></span></span>
     </h1>
     <p class="lede">논문 투고와 심사, 학술대회, 회원관리를 MANUSCRIPT LINK에서 같은 회원 정보로 처리해요. 홈페이지와 디지털 라이브러리도 씽크온웹이 만들고 운영해요.</p>
     <div class="ctas">
@@ -131,44 +174,61 @@ html.no-intro .intro{display:none}
   <div class="bars" aria-hidden="true"><i></i><div class="b2"><i></i><b></b></div></div>
 </section>
 
+<section class="gather" data-dot-host>
+  <div class="wrap gather-in">
+    <div>
+      <h2>학회 일이 여기저기<br>흩어져 있나요?</h2>
+      <p class="lede">투고는 투고 사이트에서, 회원 명단은 엑셀에서, 학술대회 등록은 또 다른 곳에서 받다 보면 같은 정보를 몇 번씩 옮기게 돼요.</p>
+      <p class="then"><b>MANUSCRIPT LINK</b>에서는 한 회원 정보로 이어져요.</p>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg></svg>
+      <span class="chip-s">회원 명단</span><span class="chip-s">회비 납부</span><span class="chip-s">논문 투고</span><span class="chip-s">심사 배정</span><span class="chip-s">학술대회 등록</span><span class="chip-s">발표 프로그램</span><span class="chip-s">논문 게재</span>
+      <span class="core-slot"><i class="slot" data-dot style="width:68px;height:68px"></i></span>
+      <span class="core-cap">MANUSCRIPT LINK</span>
+    </div>
+  </div>
+</section>
+
+<section class="progs" id="solution">
+  <div class="wrap">
+    <div class="progs-head">
+      <h2>MANUSCRIPT LINK<br>하나로 하는 일</h2>
+      <p>학회 운영 통합 시스템 MANUSCRIPT LINK에는 세 가지 프로그램이 들어 있어요. 모두 같은 회원 계정을 써요.</p>
+    </div>
+    <div class="pcards" id="pcards" data-dot-host>
+      <article class="pcard c1" tabindex="0" data-cursor="열기">
+        <i class="mark"><i class="slot" data-dot style="width:16px;height:16px;position:absolute;inset:0"></i></i><i class="plus" aria-hidden="true"></i>
+        <h3>논문투고<br>시스템</h3>
+        <div class="mock" aria-hidden="true"><div class="row done"><i></i>투고 접수<em>자동 메일</em></div><div class="row done"><i></i>심사위원 초빙<em>수락 3</em></div><div class="row"><i></i>재심사</div><div class="row"><i></i>게재 결정</div></div>
+        <div class="body"><p>저자, 편집위원회, 심사위원이 같은 시스템을 써요. 단계가 바뀌면 안내 메일이 자동으로 나가요.</p><div class="tags"><span>온라인 투고</span><span>심사 초빙</span><span>재심사</span><span>게재 결정</span></div><a class="go" href="{{ '/platform/submission/' | relative_url }}">논문투고시스템 보기</a></div>
+      </article>
+      <article class="pcard c2" tabindex="0" data-cursor="열기">
+        <i class="mark"></i><i class="plus" aria-hidden="true"></i>
+        <h3>학술대회 <br>관리</h3>
+        <div class="mock" aria-hidden="true"><div class="row done"><i></i>논문 모집<em>CFP</em></div><div class="row done"><i></i>분과별 심사</div><div class="row"><i></i>참가 등록<em>회원가</em></div><div class="row"><i></i>프로그램 확정</div></div>
+        <div class="body"><p>논문 모집부터 심사, 발표 확정, 참가 등록과 등록비 결제까지 다뤄요. 지난 회차 설정을 불러와 다음 학술대회를 열어요.</p><div class="tags"><span>논문 모집</span><span>분과별 심사</span><span>참가 등록</span><span>참가 확인서</span></div><a class="go" href="{{ '/platform/conference/' | relative_url }}">학술대회 관리 보기</a></div>
+      </article>
+      <article class="pcard c3" tabindex="0" data-cursor="열기">
+        <i class="mark"></i><i class="plus" aria-hidden="true"></i>
+        <h3>회원관리</h3>
+        <div class="mock" aria-hidden="true"><div class="row done"><i></i>정회원<em>연회비 납부</em></div><div class="row done"><i></i>학생회원<em>연회비 납부</em></div><div class="row"><i></i>종신회원<em>확인 필요</em></div><div class="row"><i></i>단체 메일 발송</div></div>
+        <div class="body"><p>회원이 직접 가입하고 회비를 내면 기록이 남아요. 투고와 학술대회 등록도 같은 회원 정보로 해요.</p><div class="tags"><span>온라인 가입</span><span>회비 납부</span><span>회원 등급</span><span>회원 통계</span></div><a class="go" href="{{ '/platform/membership/' | relative_url }}">회원관리 보기</a></div>
+      </article>
+    </div>
+    <div class="also"><span>함께 이어지는 서비스</span><a href="{{ '/build/' | relative_url }}">학회·학술대회·논문지 홈페이지</a><a href="{{ '/library/' | relative_url }}">디지털 라이브러리</a><a href="{{ '/build/custom/' | relative_url }}">맞춤 시스템 구축</a></div>
+  </div>
+</section>
+
 <section class="nums" aria-label="함께하는 곳">
   <div class="wrap nums-in">
-    <div class="total"><small>씽크온웹과 함께하는 곳</small><strong><span class="cnt" data-n="{{ site.data.clients.total }}">0</span><em>곳</em></strong></div>
+    <div class="total"><small>씽크온웹과 함께하는 곳</small><strong><span class="cnt" data-n="{{ site.data.clients.total }}">0</span><em>곳<i class="slot" data-dot style="width:14px;height:14px;margin-left:4px"></i></em></strong></div>
     <ul>
       {%- for b in site.data.clients.breakdown %}
       <li><b class="cnt" data-n="{{ b.n }}">0</b><span>{{ b.label }}</span><small>{{ b.sub }}</small></li>
       {%- endfor %}
     </ul>
     <p class="note">시안: 무료 이용을 포함한 전체 고객사 수를 받으면 채울 자리예요.</p>
-  </div>
-</section>
-
-<section class="solution" id="solution">
-  <div class="wrap">
-    <h2>학회 운영 통합 시스템</h2>
-    <p class="lede">홈페이지, 투고, 회원, 출판을 업체마다 따로 맡기면 회원 정보를 여러 번 옮겨야 해요. 씽크온웹은 이 모두를 MANUSCRIPT LINK에 연결해요.</p>
-    <div class="hub" id="hub">
-      <svg class="wires" aria-hidden="true"></svg>
-      <div class="mods" data-side="l">
-        <button class="mod" data-m="0" aria-pressed="true"><b>학회 홈페이지</b><span>회원가입, 회비, 소식</span></button>
-        <button class="mod" data-m="1" aria-pressed="false"><b>학술대회 홈페이지</b><span>논문 모집, 투고, 참가 등록</span></button>
-        <button class="mod" data-m="2" aria-pressed="false"><b>논문지 홈페이지</b><span>투고 안내, 논문 열람</span></button>
-      </div>
-      <div class="core">
-        <img class="core-logo" src="{{ '/assets/img/manuscriptlink-compact-color-reversed.svg' | relative_url }}" alt="MANUSCRIPT LINK" width="240" height="69">
-        <p>학회 운영 통합 시스템</p>
-        <div class="chips"><span>논문투고</span><span>학술대회</span><span>회원관리</span></div>
-      </div>
-      <div class="mods" data-side="r">
-        <button class="mod" data-m="3" aria-pressed="false"><b>디지털 라이브러리</b><span>권호별 논문 열람</span></button>
-        <button class="mod" data-m="4" aria-pressed="false"><b>클라우드 운영</b><span>AWS, 24시간 관리</span></button>
-        <button class="mod" data-m="5" aria-pressed="false"><b>학술 행사 지원</b><span>현장 촬영, 온라인 송출</span></button>
-      </div>
-    </div>
-    <div class="detail" aria-live="polite">
-      <div><h3 id="d-title"></h3><p id="d-text"></p></div>
-      <a class="link" id="d-link" href="#"></a>
-    </div>
   </div>
 </section>
 
@@ -194,6 +254,8 @@ html.no-intro .intro{display:none}
 
 {% include aws-band.html %}
 
+{% include faq.html tag="main" tint=true %}
+
 <section class="uprev">
   <div class="wrap">
     <div class="head">
@@ -209,7 +271,7 @@ html.no-intro .intro{display:none}
   </div>
 </section>
 
-{% include cta.html %}
+{% include cta.html dot=true %}
 </main>
 
 {% include footer.html %}
@@ -235,42 +297,53 @@ const run=c=>{const n=+c.dataset.n||0;if(!n){c.textContent='000';c.classList.add
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});
 cs.forEach(c=>io.observe(c))})();
 
-// ---- integrated solution hub ----
-const MODS=[
- ['학회 홈페이지','홈페이지에서 가입하고 회비를 내면 MANUSCRIPT LINK 회원관리에 바로 기록돼요. 같은 계정으로 논문도 투고해요.','학회 홈페이지 보기','{{ "/build/society/" | relative_url }}'],
- ['학술대회 홈페이지','논문 모집과 투고, 참가 등록이 MANUSCRIPT LINK 학술대회 관리로 이어져요. 회원은 회원가로 등록해요.','학술대회 홈페이지 보기','{{ "/build/conference/" | relative_url }}'],
- ['논문지 홈페이지','투고 안내 페이지에서 논문투고시스템으로 넘어가고, 게재된 논문은 디지털 라이브러리에 올라가요.','논문지 홈페이지 보기','{{ "/build/journal/" | relative_url }}'],
- ['디지털 라이브러리','게재가 확정된 논문이 권호별로 등록돼요. JATS XML 웹 출판은 별도 비용이 드는 유료 옵션이에요.','디지털 라이브러리 보기','{{ "/library/" | relative_url }}'],
- ['클라우드 운영','MANUSCRIPT LINK와 홈페이지가 올라가 있는 AWS 서버를 씽크온웹이 직접 관리해요. 보안 업데이트, 백업, 장애 대응도 맡아요.','클라우드·보안 보기','{{ "/company/cloud/" | relative_url }}'],
- ['학술 행사 지원','학술대회 현장 촬영과 ZOOM, YouTube 온라인 송출, 당일 운영을 도와요. call4paper.com에 논문 모집 공고도 올려요.','행사 지원 문의','{{ "/support/" | relative_url }}']
-];
-const hub=document.getElementById('hub'), wires=hub.querySelector('.wires'), mods=[...hub.querySelectorAll('.mod')], core=hub.querySelector('.core');
-let cur=0;
-function drawWires(){
-  if(getComputedStyle(wires).display==='none')return;
-  const H=hub.getBoundingClientRect(), C=core.getBoundingClientRect();
-  wires.setAttribute('viewBox',`0 0 ${H.width} ${H.height}`);
-  wires.innerHTML=mods.map((m,i)=>{
-    const R=m.getBoundingClientRect(), left=m.parentElement.dataset.side==='l';
-    const x1=(left?R.right:R.left)-H.left, y1=R.top+R.height/2-H.top;
-    const x2=(left?C.left:C.right)-H.left, y2=C.top+C.height/2-H.top+(i%3-1)*28;
-    const mx=(x1+x2)/2;
-    return `<path class="${i===cur?'on':''}" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`;
-  }).join('');
-}
-function pickMod(i){
-  cur=i; mods.forEach((m,k)=>m.setAttribute('aria-pressed',k===i));
-  const det=document.querySelector('.detail');
-  if(matchMedia('(max-width:900px)').matches){mods[i].after(det)}else if(det.previousElementSibling!==hub){hub.after(det)}
-  const d=MODS[i]; document.getElementById('d-title').textContent=d[0]; document.getElementById('d-text').textContent=d[1];
-  const a=document.getElementById('d-link'); a.textContent=d[2]; a.href=d[3];
-  if(d[3].startsWith('http')){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target')}
-  drawWires();
-}
-mods.forEach((m,i)=>m.addEventListener('click',()=>pickMod(i)));
-addEventListener('resize',drawWires); document.fonts&&document.fonts.ready.then(drawWires);
-pickMod(0);
+// ---- 흩어진 칩: 흩어진 자리와 모인 자리, 마우스를 피해요 ----
+(()=>{
+  const st=document.getElementById('stage'); if(!st)return;
+  const chips=[...st.querySelectorAll('.chip-s')], svg=st.querySelector('svg');
+  const S=[[-.36,-.38,-9],[.3,-.42,7],[-.42,.05,5],[.38,.02,-6],[-.18,.4,-4],[.22,.38,10],[.02,-.12,-14]];
+  function lay(){
+    const w=st.clientWidth,h=st.clientHeight, rx=Math.min(w*.36,240), ry=h*.36;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`); let ln='';
+    chips.forEach((c,i)=>{
+      const [a,b,r]=S[i%S.length], ang=-Math.PI/2+i*2*Math.PI/chips.length, gx=Math.cos(ang)*rx, gy=Math.sin(ang)*ry;
+      c.style.setProperty('--sx',a*w+'px');c.style.setProperty('--sy',b*h+'px');c.style.setProperty('--sr',r+'deg');
+      c.style.setProperty('--gx',gx+'px');c.style.setProperty('--gy',gy+'px');
+      ln+=`<line x1="${w/2}" y1="${h/2}" x2="${w/2+gx}" y2="${h/2+gy}"/>`;
+    });
+    svg.innerHTML=ln;
+  }
+  lay(); addEventListener('resize',lay);
+  if(matchMedia('(pointer:fine)').matches&&!document.documentElement.classList.contains('rm')){
+    st.parentElement.addEventListener('mousemove',e=>chips.forEach(c=>{
+      const r=c.getBoundingClientRect(), dx=r.left+r.width/2-e.clientX, dy=r.top+r.height/2-e.clientY, d=Math.hypot(dx,dy), f=Math.max(0,1-d/170)*26;
+      c.style.setProperty('--mx',(dx/(d||1))*f+'px');c.style.setProperty('--my',(dy/(d||1))*f+'px');
+    }));
+    st.parentElement.addEventListener('mouseleave',()=>chips.forEach(c=>{c.style.removeProperty('--mx');c.style.removeProperty('--my')}));
+  }
+})();
 
+// ---- 프로그램 카드: 올리면(누르면) 펼쳐져요. 마침표가 닿으면 첫 카드가 열려요 ----
+(()=>{
+  const box=document.getElementById('pcards'); if(!box)return;
+  const cards=[...box.querySelectorAll('.pcard')]; let touched=false;
+  const fit=c=>{const b=c.querySelector('.body');c.style.setProperty('--bh',b.offsetHeight+16+'px');c.style.setProperty('--mh',b.offsetHeight+130+'px')};
+  const open=c=>{cards.forEach(k=>{const on=k===c;k.classList.toggle('open',on);k.setAttribute('aria-expanded',on);if(on)k.removeAttribute('data-cursor');else k.dataset.cursor='열기'});if(c){fit(c);setTimeout(()=>fit(c),720)}};
+  cards.forEach(c=>c.addEventListener('transitionend',e=>{if(e.target===c&&c.classList.contains('open'))fit(c)}));
+  cards.forEach(c=>{
+    c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){touched=true;open(c)}});
+    c.addEventListener('click',e=>{if(e.target.closest('a'))return;touched=true;open(c)});
+    c.addEventListener('focusin',()=>{touched=true;open(c)});
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target===c){e.preventDefault();open(c)}}});
+  });
+  addEventListener('resize',()=>{const c=box.querySelector('.open');if(c)fit(c)});
+  const sync=()=>{if(!touched){open(box.classList.contains('hit')?cards[0]:null)}};
+  new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['class']}); sync();
+})();
+
+// ---- 히어로 막대: 마우스를 따라 살짝 움직여요 ----
+(()=>{const b=document.querySelector('.bars');if(!b||!matchMedia('(pointer:fine)').matches||document.documentElement.classList.contains('rm'))return;
+addEventListener('mousemove',e=>{if(scrollY>innerHeight)return;const x=(e.clientX/innerWidth-.5)*-28,y=(e.clientY/innerHeight-.5)*-16;b.style.translate=`${x}px ${y}px`},{passive:true});b.style.transition='translate .6s cubic-bezier(.2,.8,.2,1)'})();
 
 </script>
 </body>

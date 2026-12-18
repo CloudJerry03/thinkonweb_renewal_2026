@@ -39,17 +39,17 @@ header.scrolled{border-color:var(--line)}
 .nav-cta{order:2;margin-left:auto}
 .burger{order:3}
 .nav nav{order:4;flex:0 0 100%;border-top:1px solid var(--line)}
-.menu{display:flex;justify-content:space-between;margin:0 -12px;gap:4px;list-style:none;font-size:15px;font-weight:600}
-.menu>li{position:relative}
-.menu>li>a{position:relative;display:flex;align-items:center;height:56px;padding:0 12px;text-decoration:none;color:#3A4560}
+.menu{display:flex;gap:0;list-style:none;font-size:15px;font-weight:600}
+.menu>li{position:relative;flex:1 1 0}
+.menu>li>a{position:relative;display:flex;align-items:center;justify-content:center;height:56px;padding:0 12px;text-decoration:none;color:#3A4560}
 .menu>li>a span{display:block;line-height:1;white-space:nowrap}
-.menu>li>a small{position:absolute;left:12px;top:calc(50% - 21px);font-size:10.5px;font-weight:600;line-height:1;color:#8A94AE;white-space:nowrap}
+.menu>li>a small{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% - 21px);font-size:10.5px;font-weight:600;line-height:1;color:#8A94AE;white-space:nowrap}
 .menu>li>a .ml{font:800 15px/1 var(--en);letter-spacing:.01em;color:var(--blue)}
 .menu>li>a:hover,.menu>li>a[aria-current]{color:var(--blue)}
 .menu>li>a:hover small,.menu>li>a[aria-current] small{color:var(--blue);opacity:.7}
 .menu>li>a[aria-current]{box-shadow:inset 0 -3px 0 var(--sky)}
-.sub{position:absolute;left:0;top:100%;min-width:200px;list-style:none;background:#fff;border-radius:16px;padding:8px;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(11,20,48,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
-.has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.sub{position:absolute;left:50%;top:100%;min-width:200px;list-style:none;background:#fff;border-radius:16px;padding:8px;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(11,20,48,.35);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .sub a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--ink);white-space:nowrap}
 .sub a:hover{background:var(--mist);color:var(--blue)}
 .sub a[aria-current]{color:var(--blue);font-weight:700}
@@ -67,9 +67,9 @@ header.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
   .nav nav{position:fixed;top:68px;left:0;right:0;height:calc(100vh - 68px);height:calc(100dvh - 68px);background:#fff;overflow:auto;padding:12px var(--pad) 40px;display:none;margin:0;border-top:0}
   header.open nav{display:block}
   .menu{flex-direction:column;gap:0;margin:0;font-size:18px}
-  .menu>li{border-bottom:1px solid var(--line)}
+  .menu>li{border-bottom:1px solid var(--line);flex:none}
   .menu>li>a{height:auto;padding:18px 0;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px}
-  .menu>li>a small{position:static;font-size:13px}
+  .menu>li>a small{position:static;transform:none;font-size:13px}
   .menu>li>a .ml{font-size:18px}
   .menu>li>a[aria-current]{box-shadow:none}
   .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
@@ -228,3 +228,53 @@ footer dt{color:#6F7FAE}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- cursor (마우스가 있는 기기에서만) ---------- */
+.cur,.cur-ring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--sky)}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;box-shadow:inset 0 0 0 1.5px var(--sky);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:opacity .2s,width .25s,height .25s,margin .25s,background-color .25s,scale .2s}
+html.cur-on .cur,html.cur-on .cur-ring{opacity:1}
+html.cur-out .cur,html.cur-out .cur-ring{opacity:0}
+.cur-ring.hov{width:54px;height:54px;margin:-27px 0 0 -27px;background-color:rgba(63,168,255,.14)}
+.cur-ring.lbl{width:76px;height:76px;margin:-38px 0 0 -38px;background-color:var(--sky);box-shadow:none}
+.cur-ring.down{scale:.82}
+html.cur-on .cur.hide{opacity:0}
+@media(pointer:fine){html.cur-on,html.cur-on a,html.cur-on button,html.cur-on summary,html.cur-on label,html.cur-on [data-cursor]{cursor:none}}
+html.cur-on input,html.cur-on textarea{cursor:text}
+html.cur-on select{cursor:pointer}
+.btn{transition:background .2s,color .2s,box-shadow .2s,translate .3s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- 따라 내려오는 마침표 ---------- */
+.dot-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:45;pointer-events:none}
+.trav,.ghost{position:absolute;left:0;top:0;border-radius:50%;background:var(--sky);will-change:transform;opacity:0}
+.trav{transition:opacity .15s}
+.trav.on{opacity:1}
+.trav i{display:block;width:100%;height:100%;border-radius:50%;background:inherit}
+.trav.land i{animation:squash .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes squash{0%{transform:scale(1.25,.7)}100%{transform:none}}
+.slot{display:inline-block;border-radius:50%;vertical-align:baseline}
+html.rm .slot,html.no-dot .slot,.slot.hit,[data-dot-host].hit .slot{background:var(--sky)}
+
+/* ---------- 자주 묻는 질문 ---------- */
+.faq{padding:clamp(90px,10vw,140px) 0}
+.faq-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(32px,6vw,96px);align-items:start}
+.faq-head h2{font-size:clamp(34px,4.6vw,58px);line-height:1.12;letter-spacing:-.04em}
+.faq-head p{margin-top:20px;color:var(--muted)}
+.faq-head a{color:var(--blue);font-weight:600}
+.faq-list{list-style:none;border-top:1px solid var(--line)}
+.faq-list li{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:26px 0;text-align:left;font-size:clamp(18px,1.7vw,21px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.faq-q i{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:var(--mist);transition:background .25s,rotate .35s cubic-bezier(.2,.8,.2,1)}
+.faq-q i::before,.faq-q i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--ink);transition:background .25s}
+.faq-q i::after{rotate:90deg}
+.faq-q:hover i{background:#E2E9FB}
+.faq.tint{background:var(--mist)}
+.faq.tint .faq-q i{background:#fff}
+.faq.tint .faq-list,.faq.tint .faq-list li{border-color:#D6DFF2}
+.faq-q[aria-expanded=true] i{rotate:45deg;background:var(--blue)}
+.faq-q[aria-expanded=true] i::before,.faq-q[aria-expanded=true] i::after{background:#fff}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 64px 28px 0;color:var(--muted);max-width:44em}
+.faq-q[aria-expanded=true]+.faq-a{grid-template-rows:1fr}
+@media(max-width:900px){.faq-in{grid-template-columns:1fr}.faq-a p{padding-right:0}}

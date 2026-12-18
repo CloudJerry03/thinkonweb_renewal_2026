@@ -24,5 +24,70 @@ if(dlg){
   document.querySelectorAll('[data-aws-open]').forEach(b=>b.addEventListener('click',()=>dlg.showModal()));
   dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-aws-close]'))dlg.close()});
 }
+
+// 자주 묻는 질문 펼치기
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)document.documentElement.classList.add('rm');
+
+// 커서: 마우스가 있는 기기에서만
+if(!RM&&matchMedia('(pointer:fine)').matches){
+  const H=document.documentElement, c=document.createElement('i'), ring=document.createElement('i');
+  c.className='cur'; ring.className='cur-ring'; c.setAttribute('aria-hidden','true'); ring.setAttribute('aria-hidden','true');
+  document.body.append(c,ring);
+  let x=-100,y=-100,rx=-100,ry=-100,started=false;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;if(!started){started=true;rx=x;ry=y;H.classList.add('cur-on')}H.classList.remove('cur-out')},{passive:true});
+  document.addEventListener('mouseleave',()=>H.classList.add('cur-out'));
+  addEventListener('mousedown',()=>ring.classList.add('down'));addEventListener('mouseup',()=>ring.classList.remove('down'));
+  document.addEventListener('mouseover',e=>{
+    const t=e.target.closest('a,button,summary,label,select,[data-cursor]');
+    const lbl=t&&t.dataset.cursor;
+    ring.classList.toggle('hov',!!t&&!lbl); ring.classList.toggle('lbl',!!lbl); ring.textContent=lbl||''; c.classList.toggle('hide',!!lbl);
+  });
+  const loop=()=>{rx+=(x-rx)*.2;ry+=(y-ry)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)};loop();
+  // 버튼이 커서 쪽으로 살짝 끌려와요
+  document.querySelectorAll('.btn-primary,[data-magnet]').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)*.18,dy=(e.clientY-r.top-r.height/2)*.3;b.style.translate=`${Math.max(-8,Math.min(8,dx))}px ${Math.max(-6,Math.min(6,dy))}px`});
+    b.addEventListener('mouseleave',()=>{b.style.translate=''});
+  });
+}
+
+// 마침표가 스크롤을 따라 [data-dot] 자리를 차례로 옮겨 다녀요
+(()=>{
+  const pts=[...document.querySelectorAll('[data-dot]')]; if(pts.length<2)return;
+  if(RM){document.documentElement.classList.add('no-dot');pts.forEach(p=>(p.closest('[data-dot-host]')||p).classList.add('hit'));return}
+  const layer=document.createElement('div');layer.className='dot-layer';layer.setAttribute('aria-hidden','true');
+  const dot=document.createElement('span');dot.className='trav';dot.innerHTML='<i></i>';
+  const gs=[0,1,2].map(i=>{const g=document.createElement('span');g.className='ghost';layer.append(g);return g});
+  layer.append(dot);document.body.append(layer);
+  const hist=[]; let lastSeg=-1;
+  const ss=t=>t*t*(3-2*t), cl=t=>Math.max(0,Math.min(1,t));
+  function frame(){
+    const vh=innerHeight, sy=scrollY;
+    const W=pts.map(el=>{const r=el.getBoundingClientRect();return{el,x:r.left+r.width/2+scrollX,y:r.top+r.height/2+sy,d:Math.max(r.width,6)}});
+    const mx=document.documentElement.scrollHeight-vh-2;
+    W.forEach((w,i)=>{w.s=i?Math.max(Math.min(w.y-vh*.55,mx),W[i-1].s+1):0});
+    let i=0;while(i<W.length-1&&sy>=W[i+1].s)i++;
+    let x,y,d;
+    if(i>=W.length-1){({x,y,d}=W[W.length-1])}
+    else{
+      const a=W[i],b=W[i+1],t=cl(((sy-a.s)/(b.s-a.s)-.2)/.8);
+      x=a.x+(b.x-a.x)*ss(cl(t*1.5)); y=a.y+(b.y-a.y)*ss(t); d=a.d+(b.d-a.d)*ss(t);
+    }
+    W.forEach((w,k)=>{if(k)(w.el.closest('[data-dot-host]')||w.el).classList.toggle('hit',sy>=w.s-2)});
+    const atTop=sy<4;
+    dot.classList.toggle('on',!atTop);
+    if(i>lastSeg&&lastSeg!==-1&&!atTop){dot.classList.remove('land');void dot.offsetWidth;dot.classList.add('land')}
+    lastSeg=i;
+    dot.style.width=dot.style.height=d+'px';
+    dot.style.transform=`translate3d(${x-d/2}px,${y-d/2}px,0)`;
+    hist.unshift([x,y,d]);hist.length=13;
+    gs.forEach((g,k)=>{const h=hist[(k+1)*4];if(!h||atTop){g.style.opacity=0;return}const mv=Math.hypot(h[0]-x,h[1]-y);g.style.opacity=mv>6?(.3-k*.09):0;const gd=h[2]*(.8-k*.15);g.style.width=g.style.height=gd+'px';g.style.transform=`translate3d(${h[0]-gd/2}px,${h[1]-gd/2}px,0)`});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 })();
 </script>

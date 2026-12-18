@@ -56,6 +56,8 @@ no_cta: true
     </aside>
   </div>
 </section>
+
+{% include faq.html tint=true %}
 <script>
 (()=>{const f=document.getElementById('ask'),t=document.getElementById('type');
 const q=new URLSearchParams(location.search).get('type');if(q&&t.querySelector(`option[value="${q}"]`))t.value=q;

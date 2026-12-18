@@ -1,0 +1,14 @@
+{%- assign tag = include.tag -%}
+<section class="faq{% if include.tint %} tint{% endif %}" id="faq">
+  <div class="wrap faq-in">
+    <div class="faq-head">
+      <h2>자주 묻는<br>질문</h2>
+      <p>더 궁금한 점은 <a href="{{ '/support/' | relative_url }}">문의하기</a>로 보내 주세요. 평일에 답변해요.</p>
+    </div>
+    <ul class="faq-list">
+      {%- for f in site.data.faq %}{% if tag == nil or f.tags contains tag %}
+      <li><button class="faq-q" type="button" aria-expanded="false">{{ f.q }}<i aria-hidden="true"></i></button><div class="faq-a"><div><p>{{ f.a }}</p></div></div></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

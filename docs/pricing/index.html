@@ -6,34 +6,68 @@ heading: 처음 1년은 유지비 없이
 lede: 홈페이지를 만들면 첫 1년 유지비를 받지 않아요. 매년 열리는 학술대회는 지난 디자인을 다시 써서 비용을 줄여요.
 ---
 <style>
-.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.perk{display:flex;gap:22px;align-items:center;padding:30px 32px;border-radius:24px;background:var(--ink);color:#fff}
-.perk .big{flex:none;font:800 clamp(40px,4.4vw,56px)/1 var(--en);letter-spacing:-.04em;color:#fff}
-.perk b{display:block;font-size:21px;letter-spacing:-.02em}
-.perk span{display:block;color:#B8C4E4;font-size:15px;margin-top:4px}
-@media(max-width:800px){.perks{grid-template-columns:1fr}}
+/* 두 가지 이야기 */
+.why{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.why>div{border-radius:28px;padding:clamp(28px,3vw,40px)}
+.why h2{font-size:clamp(24px,2.4vw,32px)}
+.why p.s{margin-top:8px;font-size:15px}
+.free-y{background:var(--ink);color:#fff}
+.free-y p.s{color:#B8C4E4}
+.tl{margin-top:40px}
+.tl-read{display:flex;align-items:baseline;gap:14px;min-height:44px}
+.tl-read strong{font:800 clamp(30px,3vw,40px)/1 var(--en);letter-spacing:-.03em}
+.tl-read span{font-weight:600;color:var(--sky)}
+.tl-read span.paid{color:#B8C4E4}
+.tl-bar{position:relative;height:14px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.12)}
+.tl-bar .free{position:absolute;left:0;top:0;bottom:0;width:33.333%;border-radius:999px 0 0 999px;background:var(--sky)}
+.tl-bar .knob{position:absolute;top:50%;left:var(--p,0%);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(63,168,255,.35);transition:left .12s linear;pointer-events:none}
+.tl-bar input{position:absolute;inset:-14px 0;width:100%;height:42px;opacity:0;margin:0;cursor:pointer}
+.tl-bar:has(input:focus-visible) .knob{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sky)}
+.tl-marks{position:relative;height:20px;margin-top:16px;font-size:13px;color:#9FB0DA}
+.tl-marks span{position:absolute;transform:translateX(-50%)}
+.tl-marks span:first-child{transform:none}.tl-marks span:last-child{transform:translateX(-100%)}
+.tl-marks .y1{color:#fff;font-weight:700}
+.next-y{background:var(--mist)}
+.next-y p.s{color:var(--muted)}
+.rbars{margin-top:40px;display:grid;gap:22px}
+.rb-l{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.rb-t{display:flex;gap:4px;height:48px}
+.rb-t i{flex:none;width:0;display:grid;place-items:center;overflow:hidden;white-space:nowrap;border-radius:12px;background:var(--blue);color:#fff;font-style:normal;font-size:13px;font-weight:600;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rb-t i.keep{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px #B9C6E6;border:0}
+.rb.re .rb-t i:not(.keep){background:var(--sky);color:var(--ink)}
+.rbars.in .rb-t i{width:calc(var(--w) - 3px)}
+.rbars.in .rb.re .rb-t i{transition-delay:.35s}
+.next-y .sum{margin-top:24px;font-weight:700}
+@media(max-width:900px){.why{grid-template-columns:1fr}}
 
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;padding:48px 22px 30px;text-align:center}
-.plan.rec{border:1.5px solid var(--blue)}
-.plan .flag{position:absolute;left:-1.5px;right:-1.5px;bottom:100%;height:42px;display:grid;place-items:center;border-radius:6px 6px 0 0;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
-.plan h3{font-size:24px}
-.price{margin-top:16px;font-size:30px;font-weight:600;letter-spacing:-.03em}
-.price small{font-size:15px;font-weight:500;color:var(--muted);margin-left:2px}
-.was{margin-top:6px;font-size:15px;color:#8A94AE;text-decoration:line-through;min-height:1.6em}
-.plan .desc{margin-top:8px;color:var(--muted);font-size:15px}
-.plan .btn{margin-top:28px;justify-content:center;border-radius:4px;height:48px;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
-.plan .btn:hover{background:var(--mist)}
-.plan.rec .btn{background:var(--blue);color:#fff}
-.plan.rec .btn:hover{background:#1C36C9}
-.plan ul{list-style:none;text-align:left;margin-top:30px;padding-top:26px;border-top:1px solid var(--line);font-size:15px;display:flex;flex-direction:column;gap:10px}
-.plan li{position:relative;padding-left:24px}
-.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:2px solid #6B7591;border-bottom:2px solid #6B7591;transform:rotate(-45deg)}
-.plan.rec li::before{border-color:var(--blue)}
-.plan li b{font-weight:700}
-.plan li.hl{color:var(--blue);font-weight:700}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:64px}}
-@media(max-width:560px){.plans{grid-template-columns:1fr}}
+/* 요금 카드 */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;perspective:1200px}
+.pc{position:relative;display:flex;flex-direction:column;border-radius:28px;padding:clamp(28px,2.6vw,38px);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-style:preserve-3d}
+.pc:hover{box-shadow:inset 0 0 0 1.5px #A9B8E8,0 30px 60px -40px rgba(11,20,48,.35)}
+.pc.rec{background:var(--blue);color:#fff;box-shadow:none}
+.pc.rec:hover{box-shadow:0 30px 60px -30px rgba(39,71,240,.7)}
+.pc h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em}
+.pc .sub{margin-top:6px;color:var(--muted);font-size:15px}
+.pc.rec .sub{color:#CFD9FF}
+.seg{display:inline-flex;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);align-self:flex-start}
+.seg button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#CFD9FF;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.pc .price{margin-top:26px;font-size:clamp(22px,2vw,26px);font-weight:700;letter-spacing:-.02em}
+.pc .was{margin-top:4px;font-size:14px;color:#CFD9FF;text-decoration:line-through;min-height:1.5em}
+.pc ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;flex:1}
+.pc li{position:relative;padding-left:24px}
+.pc li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:-45deg;opacity:.7}
+.pc li.hl{font-weight:700;color:var(--blue)}
+.pc.rec li.hl{color:#fff}
+.pc .order{display:flex;align-items:center;justify-content:center;height:52px;margin-top:30px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.pc .order:hover{background:#1A2654}
+.pc.rec .order{background:#fff;color:var(--blue)}
+.pc.rec .order:hover{background:var(--mist)}
+.pc [data-v]{display:none}
+.pc[data-mode=new] [data-v=new],.pc[data-mode=re] [data-v=re]{display:revert}
+.pc[data-mode=re] li[data-v=re]{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){.plans{grid-template-columns:1fr}}
 
 .fine{margin-top:40px;color:var(--muted);font-size:15px;list-style:none}
 .fine li{margin-top:6px;padding-left:14px;position:relative}
@@ -47,46 +81,56 @@ details.refund summary{cursor:pointer;font-weight:700;font-size:18px}
 
 <section class="sec">
   <div class="wrap">
-    <div class="perks">
-      <div class="perk"><span class="big">1년</span><div><b>구축 시 유지비 무료</b><span>오픈 후 첫 1년 유지관리 비용 없음</span></div></div>
-      <div class="perk"><span class="big">재개설</span><div><b>학술대회는 같은 디자인으로</b><span>다음 회차는 내용만 바꿔 비용 절감</span></div></div>
+    <div class="why">
+      <div class="free-y">
+        <h2>처음 1년은 유지비 0원</h2>
+        <p class="s">홈페이지를 오픈한 날부터 1년 동안 유지관리 비용을 받지 않아요. 막대를 움직여 보세요.</p>
+        <div class="tl" id="tl">
+          <div class="tl-read" aria-live="polite"><strong id="tl-m">오픈</strong><span id="tl-t">유지비 0원</span></div>
+          <div class="tl-bar"><i class="free"></i><input type="range" min="0" max="36" value="0" step="1" aria-label="오픈 후 지난 개월 수"><b class="knob"></b></div>
+          <div class="tl-marks"><span style="left:0">오픈</span><span class="y1" style="left:33.333%">1년</span><span style="left:66.666%">2년</span><span style="left:100%">3년</span></div>
+        </div>
+        <p class="s" style="margin-top:28px">2년째부터 연 유지비가 들어요.</p>
+      </div>
+      <div class="next-y">
+        <h2>다음 회차는 내용만 바꿔요</h2>
+        <p class="s">매년 여는 학술대회는 지난 회차 디자인과 기능을 그대로 써요.</p>
+        <div class="rbars" id="rbars">
+          <div class="rb"><span class="rb-l">처음 만들 때</span><div class="rb-t"><i style="--w:34%">디자인</i><i style="--w:38%">기능 개발</i><i style="--w:28%">콘텐츠</i></div></div>
+          <div class="rb re"><span class="rb-l">다음 회차</span><div class="rb-t"><i class="keep" style="--w:34%">그대로</i><i class="keep" style="--w:38%">그대로</i><i style="--w:28%">콘텐츠</i></div></div>
+        </div>
+        <p class="sum">새로 할 일이 줄어서 비용과 기간이 함께 줄어요.</p>
+      </div>
     </div>
 
     <p class="notice"><span><b>시안</b>: 금액(000)은 확정되면 채울 자리예요.</span></p>
 
     <div class="plans">
-      <article class="plan">
+      <article class="pc" data-tilt>
         <h3>학회 홈페이지</h3>
-        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
-        <p class="was"></p>
-        <p class="desc">학회 소개와 회원 서비스</p>
-        <a class="btn" href="{{ '/support/?type=society' | relative_url }}">상담 신청</a>
-        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li><b>국문·영문</b> 운영</li><li>공지·행사·자료실</li><li>회원관리 시스템 연동</li></ul>
+        <p class="sub">학회 소개와 회원 서비스</p>
+        <p class="price"><span class="tbd">000</span>만 원부터</p>
+        <ul><li class="hl">1년 유지비 무료</li><li>반응형 PC·모바일</li><li>국문·영문 운영</li><li>공지·행사·자료실</li><li>회원관리 시스템 연동</li></ul>
+        <a class="order" href="{{ '/support/?type=society' | relative_url }}">상담 신청</a>
       </article>
-      <article class="plan">
+      <article class="pc rec" data-tilt data-mode="new" id="conf">
         <h3>학술대회 홈페이지</h3>
-        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
-        <p class="was"></p>
-        <p class="desc">국내외 학술대회 단독 구축</p>
-        <a class="btn" href="{{ '/support/?type=conference' | relative_url }}">상담 신청</a>
-        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li><b>국문·영문</b> 운영</li><li>일정·CFP·프로그램</li><li>투고·등록 연결 가능</li></ul>
+        <p class="sub">국내외 학술대회 단독 구축</p>
+        <div class="seg" role="group" aria-label="개설 방식"><button type="button" data-set="new" aria-pressed="true">처음 만들 때</button><button type="button" data-set="re" aria-pressed="false">다음 회차</button></div>
+        <p class="price"><span class="tbd" style="border-color:#9FB0DA">000</span>만 원부터</p>
+        <p class="was"><span data-v="re">처음 만들 때 000만 원</span></p>
+        <ul>
+          <li class="hl" data-v="new">1년 유지비 무료</li><li data-v="new">반응형 PC·모바일</li><li data-v="new">국문·영문 운영</li><li data-v="new">일정·CFP·프로그램</li><li data-v="new">투고·등록 연결 가능</li>
+          <li class="hl" data-v="re">처음 만들 때보다 비용 절감</li><li data-v="re">지난 회차 디자인 그대로</li><li data-v="re">일정·CFP·프로그램만 교체</li><li data-v="re">짧은 개설 기간</li><li data-v="re">지난 회차 자료 보관</li>
+        </ul>
+        <a class="order" href="{{ '/support/?type=conference' | relative_url }}">상담 신청</a>
       </article>
-      <article class="plan rec">
-        <span class="flag">매년 여는 학술대회라면 추천</span>
-        <h3>학술대회 재개설</h3>
-        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
-        <p class="was">신규 구축 <span>000</span>만 원</p>
-        <p class="desc">지난 회차 디자인 그대로</p>
-        <a class="btn" href="{{ '/support/?type=conference' | relative_url }}">상담 신청</a>
-        <ul><li class="hl">신규 구축보다 비용 절감</li><li><b>같은 디자인</b> 재사용</li><li>일정·CFP·프로그램 교체</li><li><b>짧은</b> 개설 기간</li><li>지난 회차 자료 보관</li></ul>
-      </article>
-      <article class="plan">
+      <article class="pc" data-tilt>
         <h3>논문지 홈페이지</h3>
-        <p class="price"><span class="tbd">000</span>만 원<small>~</small></p>
-        <p class="was"></p>
-        <p class="desc">학술지 소개와 논문 열람</p>
-        <a class="btn" href="{{ '/support/?type=journal' | relative_url }}">상담 신청</a>
-        <ul><li class="hl">1년 유지비 무료</li><li><b>반응형</b> PC·모바일</li><li>투고 규정·편집위원회</li><li>디지털 라이브러리 연결</li><li>JATS XML <b>별도 비용</b></li></ul>
+        <p class="sub">학술지 소개와 논문 열람</p>
+        <p class="price"><span class="tbd">000</span>만 원부터</p>
+        <ul><li class="hl">1년 유지비 무료</li><li>반응형 PC·모바일</li><li>투고 규정·편집위원회</li><li>디지털 라이브러리 연결</li><li>JATS XML은 별도 비용</li></ul>
+        <a class="order" href="{{ '/support/?type=journal' | relative_url }}">상담 신청</a>
       </article>
     </div>
 
@@ -110,3 +154,31 @@ details.refund summary{cursor:pointer;font-weight:700;font-size:18px}
     </details>
   </div>
 </section>
+
+{% include faq.html tag="price" tint=true %}
+
+<script>
+(()=>{
+  // 1년 막대
+  const tl=document.getElementById('tl'), r=tl.querySelector('input'), bar=tl.querySelector('.tl-bar'), m=document.getElementById('tl-m'), t=document.getElementById('tl-t');
+  let touched=false;
+  const show=v=>{v=+v;bar.style.setProperty('--p',v/36*100+'%');m.textContent=v?`${v}개월째`:'오픈';
+    if(v<=12){t.textContent='유지비 0원';t.className=''}else{t.innerHTML='연 유지비 <u class="tbd" style="text-decoration:none;border-color:#5D6A92">000</u>만 원';t.className='paid'}};
+  r.addEventListener('input',()=>{touched=true;show(r.value)});
+  if(matchMedia('(pointer:fine)').matches)bar.addEventListener('mousemove',e=>{const b=bar.getBoundingClientRect();r.value=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*36);touched=true;show(r.value)});
+  show(0);
+  const rm=document.documentElement.classList.contains('rm'), rb=document.getElementById('rbars');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+    if(e.target===tl){if(rm){r.value=12;show(12);return}let v=0;const step=()=>{if(touched)return;v++;r.value=v;show(v);if(v<12)setTimeout(step,70)};setTimeout(step,300)}
+    else rb.classList.add('in')}),{threshold:.5});
+  io.observe(tl);io.observe(rb);
+  // 처음 만들 때 / 다음 회차
+  const conf=document.getElementById('conf');
+  conf.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{conf.dataset.mode=b.dataset.set;conf.querySelectorAll('[data-set]').forEach(k=>k.setAttribute('aria-pressed',k===b))}));
+  // 카드가 마우스 쪽으로 살짝 기울어요
+  if(!rm&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('[data-tilt]').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`});
+    c.addEventListener('mouseleave',()=>{c.style.transform=''});
+  });
+})();
+</script>
