@@ -60,23 +60,34 @@ def uc(ch,x,s):
                     f"M{x+s},{y0+s}V{y1-s}H{x+wr-r}A{ri} {ri} 0 0 0 {x+wr-r},{y0+s}Z")
         d+=[bowl(0,50+s/2,98),bowl(50-s/2,100,106)]; w=106
     return d,w
-def build(text,fn,s,gap,colors={}):
+def build(text,fn,s,gap,colors={},smap={},extra={},idot=None):
     x=0; groups=[]
     for i,ch in enumerate(text):
-        d,w=fn(ch,x,s); groups.append((d,colors.get(i,INK))); x+=w+gap
+        d,w=fn(ch,x,smap.get(i,s)); c=colors.get(i,INK)
+        if idot and ch=='i': groups.append((d[:1],c)); groups.append((d[1:],idot))
+        else: groups.append((d,c))
+        x+=w+gap+extra.get(i,0)
     return groups,x-gap
 def svg(groups,width,extra='',title=''):
     body=''.join(f'<path fill="{c}" fill-rule="evenodd" d="{p}"/>' for d,c in groups for p in d)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 {width+12:.0f} 112"><title>{title}</title>{body}{extra}</svg>'
-ga,wa=build('thinkonweb',lc,15,9,{5:BLUE,6:BLUE})
-open(f'{OUT}/a-blue-on.svg','w').write(svg(ga,wa,title='thinkonweb wordmark A'))
-gb,wb=build('THINKONWEB',uc,16,26)
-open(f'{OUT}/b-wide-caps.svg','w').write(svg(gb,wb,title='thinkonweb wordmark B'))
-gc,wc=build('thinkonweb',lc,15,9)
-dot=f'<circle cx="{wc+9+9:.2f}" cy="91" r="9" fill="{BLUE}"/>'
-open(f'{OUT}/c-full-stop.svg','w').write(svg(gc,wc+27,dot,title='thinkonweb wordmark C'))
-
-import re
-for n in ['a-blue-on','b-wide-caps','c-full-stop']:
+V=[]
+def save(n,label,groups,width,extra=''):
+    open(f'{OUT}/{n}.svg','w').write(svg(groups,width,extra,title='thinkonweb wordmark '+n))
+    V.append((n,label))
+T='thinkonweb'
+g,w=build(T,lc,15,9,{5:BLUE,6:BLUE}); save('01-blue-on','소문자, on만 파란색',g,w)
+g,w=build(T,lc,15,9); save('02-full-stop','소문자 + 파란 마침표',g,w+27,f'<circle cx="{w+18:.2f}" cy="91" r="9" fill="{BLUE}"/>')
+g,w=build(T,lc,15,9,idot=BLUE); save('03-blue-i-dot','소문자, i의 점만 파란색',g,w)
+g,w=build(T,lc,9,10,{5:BLUE,6:BLUE}); save('04-light','가는 소문자',g,w)
+g,w=build(T,lc,21,8,{5:BLUE,6:BLUE}); save('05-heavy','굵은 소문자',g,w)
+g,w=build(T,lc,19,8,{5:BLUE,6:BLUE},smap={5:9,6:9}); save('06-contrast','굵기 대비: on만 가늘게',g,w)
+g,w=build(T,lc,15,9,{5:BLUE,6:BLUE},extra={4:22,6:22}); save('07-spaced','think on web 띄어 쓰기',g,w)
+g,w=build('THINKONWEB',uc,16,26); save('08-wide-caps','넓은 대문자',g,w)
+g,w=build('THINKONWEB',uc,16,26,{5:BLUE,6:BLUE}); save('09-caps-blue-on','넓은 대문자, ON만 파란색',g,w)
+g,w=build('THINKONWEB',uc,24,14); save('10-bold-caps','굵은 대문자, 좁은 간격',g,w)
+for n,_ in V:
     t=open(f'{OUT}/{n}.svg').read().replace(INK,'#FFFFFF').replace(BLUE,'#7D93FF')
     open(f'{OUT}/{n}-white.svg','w').write(t)
+cards=''.join(f'<div class="c"><h2>{k+1}. {l}</h2><div class="big"><img src="{n}.svg"></div><div class="row"><div class="hd"><img src="{n}.svg"><span>회사소개</span><span>요금 안내</span></div><div class="dark"><img src="{n}-white.svg"></div></div></div>' for k,(n,l) in enumerate(V))
+open(f'{OUT}/sheet.html','w').write('<!doctype html><meta charset="utf-8"><style>body{margin:0;font-family:sans-serif;background:#F2F6FF;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.c{background:#fff;border-radius:16px;padding:26px 30px}.c h2{font:700 15px sans-serif;margin:0 0 18px;color:#0B1430}.big img{height:64px;max-width:100%}.row{display:flex;gap:16px;align-items:center;margin-top:20px;flex-wrap:wrap}.hd{display:flex;align-items:center;gap:28px;padding:12px 16px;border:1px solid #DCE3F2;border-radius:10px;font-size:12px;color:#3A4560}.hd img{height:20px}.dark{background:#0B1430;padding:12px 16px;border-radius:10px}.dark img{height:20px}</style>'+cards)
