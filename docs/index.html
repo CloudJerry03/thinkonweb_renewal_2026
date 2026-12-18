@@ -118,18 +118,15 @@ html.no-intro .intro{display:none}
 
 /* ---------- numbers ---------- */
 .nums{padding:clamp(64px,7vw,96px) 0;border-top:1px solid var(--line)}
-.nums-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:clamp(28px,4vw,64px);align-items:end}
-.nums .total small{display:block;font-size:17px;font-weight:600;color:var(--muted)}
-.nums .total strong{display:block;font:800 clamp(64px,9vw,120px)/1 var(--en);letter-spacing:-.05em;color:var(--blue);margin-top:8px}
-.nums .total strong em{font:700 .3em var(--kr);font-style:normal;color:var(--ink);margin-left:.15em;letter-spacing:-.02em}
-.nums ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line)}
-.nums li{padding:4px 20px}
-.nums li+li{border-left:1px solid var(--line)}
-.nums li b{display:block;font:800 clamp(30px,3.4vw,44px)/1.1 var(--en);letter-spacing:-.03em}
-.nums li span{display:block;font-weight:600;margin-top:8px;font-size:15px}
-.nums li small{display:block;color:var(--muted);font-size:13px}
-.nums .note{grid-column:1/-1;color:var(--muted);font-size:14px}
-@media(max-width:900px){.nums-in{grid-template-columns:1fr}.nums ul{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;row-gap:24px}.nums li{padding:0 16px 0 0}.nums li+li{border-left:0}}
+.nums-row{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums-row li{text-align:center;padding:8px 16px}
+.nums-row li+li{border-left:1px solid var(--line)}
+.nums-row b{display:flex;justify-content:center;align-items:baseline;height:1em;font:800 clamp(44px,5.4vw,72px)/1 var(--en);letter-spacing:-.04em;color:var(--ink)}
+.nums-row b em{font:700 .4em var(--kr);font-style:normal;margin-left:.1em;letter-spacing:-.02em}
+.nums-row li.cust b{color:var(--blue)}
+.nums-row li>span{display:block;margin-top:14px;font-weight:600;font-size:16px;color:var(--muted)}
+.nums .note{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:800px){.nums-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.nums-row li:nth-child(3){border-left:0}}
 
 /* ---------- cases preview ---------- */
 .cprev{padding:clamp(90px,10vw,140px) 0}
@@ -218,11 +215,11 @@ html.no-intro .intro{display:none}
 </section>
 
 <section class="nums" aria-label="함께하는 곳">
-  <div class="wrap nums-in">
-    <div class="total"><small>씽크온웹 고객</small><strong><span class="cnt" data-n="{{ site.data.clients.total }}">0</span><em>곳<i class="slot" data-dot style="width:14px;height:14px;margin-left:4px"></i></em></strong></div>
-    <ul>
+  <div class="wrap">
+    <ul class="nums-row">
+      <li class="cust"><b><span class="cnt" data-n="{{ site.data.clients.total }}">0</span><em>곳</em><i class="slot" data-dot style="width:.16em;height:.16em;margin-left:.06em"></i></b><span>씽크온웹 고객</span></li>
       {%- for b in site.data.clients.breakdown %}
-      <li><b class="cnt" data-n="{{ b.n }}">0</b><span>{{ b.label }}</span></li>
+      <li><b><span class="cnt" data-n="{{ b.n }}">0</span></b><span>{{ b.label }}</span></li>
       {%- endfor %}
     </ul>
     <p class="note">시안: 무료 이용을 포함한 고객 수, 학술대회, 디지털 라이브러리, 학회 홈페이지 수를 받으면 채울 자리예요.</p>
