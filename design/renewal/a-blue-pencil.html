@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 A · 편집자의 파란 펜</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{--paper:#FFFFFF;--ink:#16181D;--soft:#5B606B;--rule:#E3E5EA;--blue:#2747F0;--tint:#EEF1FF;--serif:"Noto Serif KR",serif;--sans:"Pretendard Variable",Pretendard,sans-serif;--pen:"Nanum Pen Script",cursive}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--sans);word-break:keep-all}
+a{color:inherit}
+.page{max-width:1240px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:72px}
+.page>*{grid-column:1}.page>.note{grid-column:2}
+header{max-width:1240px;margin:0 auto;padding:28px 56px;display:flex;align-items:center;gap:40px}
+header img{height:26px}header nav{display:flex;gap:30px;font-size:15px;color:var(--soft);margin-left:auto}header nav a{text-decoration:none}
+header .cta{font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue)}
+
+/* hero */
+.hero{padding:96px 0 40px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 28px}
+h1{font:900 76px/1.28 var(--serif);letter-spacing:-.035em;margin:0}
+h1 .del{position:relative;color:#A4A8B2;white-space:nowrap}
+h1 .del::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:5px;background:var(--blue);transform:rotate(-3deg);border-radius:3px}
+h1 .ins{display:flex;align-items:flex-end;gap:6px;margin:4px 0 0 40px}
+h1 .ins i{font:400 92px/1 var(--pen);color:var(--blue);font-style:normal;transform:rotate(-3deg) translateY(6px);display:block}
+.lead{font-size:20px;line-height:1.8;color:#363A44;max-width:600px;margin:40px 0 0}
+.actions{display:flex;gap:28px;align-items:center;margin-top:40px}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 30px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:4px}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
+.note{font:400 27px/1.25 var(--pen);color:var(--blue);align-self:start;position:relative;padding-left:22px;border-left:2px solid var(--blue)}
+.note small{display:block;font:500 13px/1.6 var(--sans);color:var(--soft);margin-top:10px}
+.hero-note{margin-top:150px}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--rule)}
+.sh{display:flex;align-items:baseline;gap:20px;margin:0 0 40px}
+.sh h2{font:700 40px/1.35 var(--serif);letter-spacing:-.03em;margin:0}
+.sh span{font:400 15px var(--sans);color:var(--soft)}
+
+.ml{display:flex;align-items:center;gap:18px;margin-bottom:26px}.ml img{height:30px}
+.ml p{margin:0;color:var(--soft);font-size:15px}
+.trail{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.trail li{position:relative;padding:0 0 34px 36px}
+.trail li::before{content:"";position:absolute;left:-8px;top:9px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.trail li.done::before{background:var(--blue);border-color:var(--blue)}
+.trail h3{font:700 23px/1.4 var(--serif);margin:0}
+.trail p{margin:6px 0 0;color:#3F434D;max-width:560px}
+.trail em{font-style:normal;font:400 24px var(--pen);color:var(--blue);margin-left:10px}
+
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.svc article{padding:30px 32px 34px 0;border-bottom:1px solid var(--rule)}
+.svc article:nth-child(even){padding-left:32px;border-left:1px solid var(--rule)}
+.svc h3{font:700 24px/1.4 var(--serif);margin:0 0 10px}
+.svc p{margin:0;color:#3F434D;font-size:16px}
+.svc .opt{display:inline-block;margin-top:14px;font:400 24px/1 var(--pen);color:var(--blue)}
+
+.refs{display:flex;flex-wrap:wrap;gap:12px 36px;font:500 21px var(--serif);margin:0;padding:0;list-style:none}
+.refs li::after{content:"";display:inline-block;width:5px;height:5px;background:var(--blue);border-radius:50%;margin-left:36px;vertical-align:middle}
+.refs li:last-child::after{display:none}
+.fine{color:var(--soft);font-size:15px;margin-top:22px}
+
+.close{padding:110px 0 120px;border-top:2px solid var(--ink)}
+.close h2{font:900 56px/1.3 var(--serif);letter-spacing:-.035em;margin:0 0 34px}
+.close .tel{font:700 22px var(--sans);margin-left:24px}
+footer{max-width:1240px;margin:0 auto;padding:30px 56px 50px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px;display:flex;justify-content:space-between}
+</style></head><body>
+<header><img src="thinkonweb-horizontal-color.svg" alt="씽크온웹"><nav><a href="#">회사소개</a><a href="#">MANUSCRIPT LINK</a><a href="#">디지털 라이브러리</a><a href="#">홈페이지·시스템 구축</a><a href="#">도입 사례</a><a href="#">요금 안내</a><a href="#">고객지원</a></nav><a class="cta" href="#">도입 문의</a></header>
+
+<main class="page">
+  <div class="hero">
+    <p class="kicker">학회와 학술지를 위한 웹 시스템, 씽크온웹</p>
+    <h1>학회 일, 여기저기<br><span class="del">흩어져 있죠</span><span class="ins"><svg width="70" height="64" viewBox="0 0 70 64"><path d="M6 6 C 10 40, 30 54, 60 52 M48 42 L61 52 L47 60" fill="none" stroke="#2747F0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i>한곳에서 끝나요</i></span></h1>
+    <p class="lead">논문 투고와 심사, 학술대회, 회원관리를 MANUSCRIPT LINK 하나로 운영해요. 홈페이지와 디지털 라이브러리까지 같은 팀이 만들고 직접 운영해요.</p>
+    <div class="actions"><a class="btn" href="#">도입 문의하기</a><a class="link" href="#">도입 사례 보기</a></div>
+  </div>
+  <aside class="note hero-note">메일, 엑셀, 따로 노는 사이트 대신<small>학회 사무국이 가장 많이 하는 이야기예요</small></aside>
+
+  <section>
+    <div class="sh"><h2>원고 한 편이 지나가는 길</h2><span>MANUSCRIPT LINK</span></div>
+    <div class="ml"><img src="manuscriptlink-horizontal-color.svg" alt="MANUSCRIPT LINK"><p>논문투고시스템 · 학술대회 관리 · 회원관리</p></div>
+    <ol class="trail">
+      <li class="done"><h3>투고</h3><p>저자가 원고와 자료를 올리면 편집위원회에 바로 알림이 가요.</p></li>
+      <li class="done"><h3>심사 배정과 심사</h3><p>심사위원 초빙과 마감 안내를 시스템에서 보내요. 진행 상황은 한 화면에서 봐요.<em>메일함 뒤지지 않기</em></p></li>
+      <li><h3>판정과 수정</h3><p>판정 결과와 심사평을 저자에게 보내고, 수정본을 다시 받아요.</p></li>
+      <li><h3>게재와 출판</h3><p>확정된 논문은 디지털 라이브러리에 올라가요. 원하면 JATS XML로 웹 출판해요.</p></li>
+    </ol>
+  </section>
+  <aside class="note" style="margin-top:250px">학술대회 등록과 회원 회비도 같은 시스템에서<small>따로 계정을 만들 필요가 없어요</small></aside>
+
+  <section>
+    <div class="sh"><h2>함께 만드는 것들</h2></div>
+    <div class="svc">
+      <article><h3>학회 홈페이지</h3><p>학회 소개, 공지, 행사, 자료실. 국문과 영문으로 운영하고 회원관리와 이어져요.</p></article>
+      <article><h3>학술대회 홈페이지</h3><p>일정, CFP, 프로그램, 등록. 다음 회차는 디자인을 그대로 두고 내용만 바꿔 열어요.</p></article>
+      <article><h3>디지털 라이브러리</h3><p>학술지 논문을 웹에서 검색하고 읽게 해요.</p><span class="opt">JATS XML 출판은 유료 옵션</span></article>
+      <article><h3>맞춤 시스템 구축</h3><p>대학과 기관의 업무 시스템을 필요한 만큼 만들어요.</p></article>
+    </div>
+  </section>
+  <aside class="note" style="margin-top:220px">오픈 후 첫 1년은 유지비 0원<small>제작은 디자인 확정 후 2~3개월</small></aside>
+
+  <section>
+    <div class="sh"><h2>이미 쓰고 있는 곳</h2></div>
+    <ul class="refs"><li>대한화학회</li><li>한국통신학회</li><li>한국정보보호학회</li><li>한국정보처리학회</li><li>한국전자파학회</li></ul>
+    <p class="fine">모든 서비스는 씽크온웹이 AWS 클라우드에서 직접 운영해요. 보안 업데이트, 백업, 장애 대응까지 맡아요.</p>
+  </section>
+
+  <div class="close">
+    <h2>지금 쓰는 방식을<br>그대로 이야기해 주세요</h2>
+    <a class="btn" href="#">도입 문의하기</a><span class="tel">044-589-3589</span>
+  </div>
+</main>
+<footer><span>(주)씽크온웹</span><span>support@manuscriptlink.com</span></footer>
+</body></html>
