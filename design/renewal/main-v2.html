@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>씽크온웹 메인 시안 v2</title>
+<meta name="claude:search" content="씽크온웹 홈페이지 리뉴얼 메인 화면 시안이에요. 파란 첫 화면에서 한 학회의 홈페이지, 논문 투고, 학술대회, 회원관리 화면이 탭으로 바뀌고, 아래로 도입 사례, 따로와 한꺼번에 비교, 요금, 함께하는 학회 이름이 흐르는 띠가 이어져요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--blue:#2747F0;--deep:#1A33C7;--night:#0A1240;--ink:#0B1430;--soft:#4A5472;--mute:#7A839E;--line:#E2E6F0;--mist:#F3F5FB;--pale:#C9D3FF;--sans:"Pretendard Variable",Pretendard,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 17px/1.7 var(--sans);color:var(--ink);word-break:keep-all;background:#fff;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+:focus-visible{outline:3px solid #8FA4FF;outline-offset:3px}
+
+/* header */
+.top{background:var(--blue);color:#fff}
+header{display:flex;align-items:center;gap:36px;height:80px}
+header img{height:26px}
+header nav{display:flex;gap:30px;font-size:15.5px;margin-left:auto;opacity:.9}
+header .cta{height:44px;padding:0 22px;display:inline-flex;align-items:center;background:#fff;color:var(--blue);font-weight:700;border-radius:999px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:56px 0 96px}
+h1{font-size:76px;line-height:1.14;font-weight:800;letter-spacing:-.05em;margin:0}
+.lead{font-size:20px;line-height:1.75;color:#DCE3FF;margin:30px 0 38px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{height:58px;padding:0 30px;display:inline-flex;align-items:center;border-radius:999px;font-weight:700;font-size:17px;border:0}
+.btn.w{background:#fff;color:var(--blue)}.btn.o{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:none}
+.btn.b{background:var(--blue);color:#fff}
+
+/* one window, four screens */
+.win{background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(5,12,60,.6);overflow:hidden;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#EEF1F8}
+.bar i{width:10px;height:10px;border-radius:50%;background:#CDD3E2}
+.url{margin-left:12px;flex:1;background:#fff;border-radius:8px;font-size:12.5px;color:var(--mute);padding:5px 12px}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}
+.tabs button{flex:1;border:0;background:none;padding:14px 6px 12px;font-size:14.5px;font-weight:600;color:var(--mute);position:relative}
+.tabs button[aria-selected=true]{color:var(--blue)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:3px;background:var(--blue);border-radius:3px}
+.tabs button span{position:absolute;left:14%;bottom:-1px;height:3px;background:#C7D0F7;border-radius:3px;width:0}
+.soc{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+.soc b{width:26px;height:26px;border-radius:7px;background:var(--ink);display:inline-block}
+.soc small{margin-left:auto;font-weight:500;font-size:12.5px;color:var(--mute)}
+.screens{position:relative;height:330px}
+.scr{position:absolute;inset:0;padding:20px 22px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.ban{height:120px;border-radius:12px;background:linear-gradient(120deg,#1E2A6B,#2747F0);color:#fff;padding:20px 22px;display:flex;flex-direction:column;justify-content:flex-end}
+.ban b{font-size:20px;letter-spacing:-.02em}.ban small{opacity:.8;font-size:13px}
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.rows li{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.rows li em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--mist);color:var(--soft);white-space:nowrap}
+.rows li em.b{background:#E7EBFF;color:var(--blue)}
+.rows li span:last-child{margin-left:auto;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp div{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--soft)}
+.kp b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.cap{font-size:13px;color:#B9C4FF;margin:14px 4px 0}
+
+/* section heads */
+section{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+h2{font-size:52px;line-height:1.22;font-weight:800;letter-spacing:-.045em;margin:0}
+.sh p{margin:14px 0 0;color:var(--soft);font-size:18px}
+.more{font-weight:700;color:var(--blue);font-size:16px;border-bottom:2px solid var(--blue);padding-bottom:2px;white-space:nowrap}
+
+/* cases */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.case{display:flex;flex-direction:column;gap:14px;transition:opacity .3s}
+.case.hide{display:none}
+.case.big{grid-column:span 2;grid-row:span 2}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--mist);aspect-ratio:16/10;position:relative;transition:transform .35s,box-shadow .35s}
+.case:hover .shot{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,20,48,.45)}
+.case.big .shot{aspect-ratio:auto;flex:1;min-height:420px}
+.shot .sbar{height:28px;background:#E6EAF3;display:flex;align-items:center;gap:6px;padding:0 12px}.shot .sbar i{width:8px;height:8px;border-radius:50%;background:#C9CFDE}
+.shot .ph{position:absolute;inset:28px 0 0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13.5px;background:linear-gradient(160deg,#F6F8FD,#E9EDF8)}
+.shot .ph b{display:block;font-size:17px;color:var(--soft)}
+.case h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.case.big h3{font-size:30px}
+.svc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.svc span{font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:#E9EDFF;color:var(--blue)}
+.case p{margin:6px 0 0;color:var(--soft);font-size:15.5px}
+
+/* apart vs together */
+.vs{background:var(--night);color:#fff}
+.vs h2{color:#fff}.vs .sh p{color:#A7B2E0}
+.switch{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:5px}
+.switch button{height:48px;padding:0 26px;border:0;border-radius:999px;background:none;color:#C6CEF2;font-weight:700;font-size:16px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--night)}
+.vsg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.stage{position:relative;height:440px}
+.pc{position:absolute;width:250px;height:170px;border-radius:14px;padding:16px 18px;transition:all .8s cubic-bezier(.6,0,.2,1);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.pc b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.pc small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.pc i{position:absolute;left:18px;right:18px;bottom:18px;height:56px;border-radius:8px;background:currentColor;opacity:.12}
+.apart .p1{left:0;top:10px;transform:rotate(-6deg);background:#F6E7D8;color:#5A3A1A}
+.apart .p2{left:290px;top:0;transform:rotate(4deg);background:#E0F2E9;color:#1F5A3B}
+.apart .p3{left:40px;top:240px;transform:rotate(3deg);background:#F2E4F4;color:#5B2A63}
+.apart .p4{left:320px;top:230px;transform:rotate(-4deg);background:#E8EBF2;color:#2E3650}
+.together .pc{background:#fff;color:var(--ink);left:170px;transform:none;width:300px}
+.together .pc small,.together .pc .v{opacity:0}
+.together .p1{top:20px}.together .p2{top:66px}.together .p3{top:112px}.together .p4{top:158px}
+.p5{left:170px;width:300px;top:204px;opacity:0;transform:translateY(30px);background:var(--blue);color:#fff;height:190px}
+.together .p5{opacity:1;transform:none;background:var(--blue);color:#fff;box-shadow:0 30px 50px -20px rgba(39,71,240,.7)}
+.together .p5 small,.together .p5 .v{opacity:.9}
+.apart .p5{pointer-events:none}
+.pc .v{display:block;font-size:12px;font-weight:700;margin-top:10px;opacity:.85}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:20px 0;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:120px 1fr;gap:16px;font-size:17px}
+.list li b{color:#8FA4FF;font-size:15px}
+.list li span{transition:opacity .4s}
+.list .t{display:none}.together+.list .a,.vsg.on .list .a{display:none}.vsg.on .list .t{display:inline}
+
+/* price */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pr{border-radius:20px;padding:34px 32px 36px;background:var(--mist);display:flex;flex-direction:column;gap:6px}
+.pr.k{background:var(--blue);color:#fff}
+.pr small{font-size:15px;font-weight:600;color:var(--soft)}.pr.k small{color:#DCE3FF}
+.pr b{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.pr p{margin:8px 0 0;font-size:15.5px;color:var(--soft)}.pr.k p{color:#DCE3FF}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+
+/* clients */
+.cl{background:var(--mist);overflow:hidden}
+.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:48px}
+.feat div{background:#fff;border-radius:16px;height:110px;display:grid;place-items:center;font-size:20px;font-weight:800;letter-spacing:-.03em;text-align:center;padding:0 12px}
+.flow{display:flex;flex-direction:column;gap:14px;margin:0 -48px}
+.lane{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:mv var(--d) linear infinite}
+.lane.r .track{animation-direction:reverse}
+.lane:hover .track{animation-play-state:paused}
+.track span{white-space:nowrap;height:54px;padding:0 24px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;font-weight:600;font-size:16px;color:var(--soft)}
+.track span.k{font-weight:800;color:var(--ink)}
+@keyframes mv{to{transform:translateX(-50%)}}
+.all{text-align:center;margin-top:44px}
+.all button{height:54px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:16px}
+.full{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;list-style:none;padding:0;margin:0;overflow:hidden;max-height:0;transition:max-height .6s ease}
+.full.open{max-height:1400px;margin-top:40px}
+.full li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+
+/* cta */
+.end{background:var(--blue);color:#fff;padding:110px 0}
+.end .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.end h2{color:#fff;font-size:60px}
+.end .tel{display:block;font-size:28px;font-weight:800;margin-top:18px;text-align:right}
+footer{background:var(--night);color:#8C97C4;font-size:14px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.track{animation:none;flex-wrap:wrap;width:auto}.lane{mask-image:none;-webkit-mask-image:none}}
+@media(max-width:1000px){.hero,.vsg{grid-template-columns:1fr}h1{font-size:52px}h2{font-size:38px}header nav{display:none}.cases,.price{grid-template-columns:1fr}.case.big{grid-column:auto;grid-row:auto}.feat{grid-template-columns:repeat(2,1fr)}.full{grid-template-columns:repeat(2,1fr)}.stage{transform:scale(.7);transform-origin:0 0;height:320px}.wrap{padding:0 20px}.flow{margin:0 -20px}}
+</style></head><body>
+
+<div class="top"><div class="wrap">
+  <header><img src="thinkonweb-horizontal-white.svg" alt="씽크온웹"><nav><a href="#">회사소개</a><a href="#">MANUSCRIPT LINK</a><a href="#">디지털 라이브러리</a><a href="#">홈페이지·시스템 구축</a><a href="#cases">도입 사례</a><a href="#price">요금 안내</a><a href="#">고객지원</a></nav><a class="cta" href="#">도입 문의</a></header>
+  <div class="hero">
+    <div>
+      <h1>따로 맡기지<br>마세요.<br>한곳에서<br>한꺼번에.</h1>
+      <p class="lead">학회 홈페이지, 논문 투고, 학술대회, 회원관리까지. 씽크온웹이 만들고, 하나의 시스템에서 함께 운영해요.</p>
+      <div class="btns"><a class="btn w" href="#cases">도입 사례 보기</a><a class="btn o" href="#price">요금 보기</a></div>
+    </div>
+    <div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span class="url">www.○○society.or.kr</span></div>
+        <div class="soc"><b></b>한국○○학회<small>로그인 한 번으로 모두 이용</small></div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true">학회 홈페이지<span></span></button>
+          <button role="tab" aria-selected="false">논문 투고<span></span></button>
+          <button role="tab" aria-selected="false">학술대회<span></span></button>
+          <button role="tab" aria-selected="false">회원관리<span></span></button>
+        </div>
+        <div class="screens" id="screens">
+          <div class="scr on">
+            <div class="ban"><small>한국○○학회</small><b>학회 소개와 소식을 한곳에</b></div>
+            <ul class="rows"><li><em class="b">공지</em>2027년도 정기총회 안내<span>12.18</span></li><li><em>행사</em>동계학술대회 사전 등록 시작<span>12.12</span></li><li><em>논문지</em>제38권 제4호 발간<span>12.01</span></li></ul>
+          </div>
+          <div class="scr">
+            <div class="kp"><div><b>12</b>새 투고</div><div><b>31</b>심사 중</div><div><b>5</b>판정 대기</div></div>
+            <ul class="rows"><li><em class="b">투고</em>딥러닝 기반 ○○ 분석 연구<span>오늘</span></li><li><em>심사</em>○○ 측정 방법 비교<span>심사위원 3명</span></li><li><em>수정</em>○○ 공정 최적화<span>수정본 접수</span></li></ul>
+          </div>
+          <div class="scr">
+            <div class="ban" style="background:linear-gradient(120deg,#0A1240,#3651F2)"><small>2027.02.05 ~ 02.07</small><b>2027 동계학술대회</b></div>
+            <ul class="rows"><li><em class="b">등록</em>사전 등록 접수 중<span>~01.20</span></li><li><em>논문</em>발표 논문 제출<span>~01.10</span></li><li><em>프로그램</em>세션 일정 공개<span>01.25</span></li></ul>
+          </div>
+          <div class="scr">
+            <div class="kp"><div><b>1,284</b>정회원</div><div><b>96%</b>연회비 납부</div><div><b>18</b>가입 승인 대기</div></div>
+            <ul class="rows"><li><em class="b">가입</em>신규 회원 가입 신청<span>오늘</span></li><li><em>회비</em>연회비 납부 확인<span>어제</span></li><li><em>자격</em>종신회원 전환<span>12.15</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="cap">예시 화면이에요. 한 학회가 같은 디자인, 같은 계정으로 네 가지를 함께 써요.</p>
+    </div>
+  </div>
+</div></div>
+
+<section id="cases"><div class="wrap">
+  <div class="sh"><div><h2>이 학회들이<br>이렇게 쓰고 있어요</h2><p>한 학회가 여러 서비스를 함께 쓰는 모습을 보세요.</p></div>
+    <div class="chips" id="chips"><button aria-pressed="true" data-f="all">전체</button><button aria-pressed="false" data-f="soc">학회</button><button aria-pressed="false" data-f="conf">학술대회</button><button aria-pressed="false" data-f="jnl">논문지</button></div></div>
+  <div class="cases" id="cases-list">
+    <a class="case big" data-k="soc jnl conf" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>대한화학회</b>실제 화면 캡처 자리</span></div></div>
+      <div><h3>대한화학회</h3><div class="svc"><span>학회 홈페이지</span><span>논문 투고</span><span>학술대회</span></div><p>학회 홈페이지와 대한화학회지 논문 투고, 학술대회까지 한곳에서 운영해요.</p></div></a>
+    <a class="case" data-k="conf" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>한국통신학회</b>캡처 자리</span></div></div>
+      <div><h3>한국통신학회</h3><div class="svc"><span>학술대회</span><span>국문·영문</span></div><p>하계, 추계, 동계 학술대회를 회차마다 열어요.</p></div></a>
+    <a class="case" data-k="soc" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>한국정보처리학회</b>캡처 자리</span></div></div>
+      <div><h3>한국정보처리학회</h3><div class="svc"><span>학회 홈페이지</span></div></div></a>
+    <a class="case" data-k="soc" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>한국정보보호학회</b>캡처 자리</span></div></div>
+      <div><h3>한국정보보호학회</h3><div class="svc"><span>학회 홈페이지</span></div></div></a>
+    <a class="case" data-k="conf" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>ICTC 2026</b>캡처 자리</span></div></div>
+      <div><h3>ICTC 2026</h3><div class="svc"><span>국제학술대회</span></div></div></a>
+    <a class="case" data-k="soc" href="#"><div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="ph"><span><b>한국인터넷정보학회</b>캡처 자리</span></div></div>
+      <div><h3>한국인터넷정보학회</h3><div class="svc"><span>학회 홈페이지</span></div></div></a>
+  </div>
+  <div style="margin-top:44px;text-align:center"><a class="more" href="#">사례 전체 보기</a></div>
+</div></section>
+
+<section class="vs"><div class="wrap">
+  <div class="sh"><div><h2>따로 맡길 때와<br>한꺼번에 맡길 때</h2><p>버튼을 눌러 비교해 보세요.</p></div>
+    <div class="switch" id="sw"><button aria-pressed="true" data-v="apart">따로</button><button aria-pressed="false" data-v="together">한꺼번에</button></div></div>
+  <div class="vsg" id="vsg">
+    <div class="stage apart" id="stage">
+      <div class="pc p1"><b>홈페이지</b><small>A 제작 업체</small><span class="v">관리자 계정 1</span><i></i></div>
+      <div class="pc p2"><b>논문 투고</b><small>B 시스템</small><span class="v">관리자 계정 2</span><i></i></div>
+      <div class="pc p3"><b>학술대회 등록</b><small>C 서비스</small><span class="v">관리자 계정 3</span><i></i></div>
+      <div class="pc p4"><b>서버 관리</b><small>D 호스팅</small><span class="v">관리자 계정 4</span><i></i></div>
+      <div class="pc p5"><b>씽크온웹 한 곳에서</b><small style="opacity:.85">MANUSCRIPT LINK로 함께 운영</small><span class="v">관리자 계정 하나, 문의처 한 곳</span><i></i></div>
+    </div>
+    <ul class="list">
+      <li><b>문의할 곳</b><span class="a">문제가 생기면 업체마다 따로 연락해요</span><span class="t">씽크온웹 한 곳에 물어보면 돼요</span></li>
+      <li><b>회원 정보</b><span class="a">시스템마다 회원 정보를 다시 넣어요</span><span class="t">한 번 가입하면 투고, 등록, 회비까지 이어져요</span></li>
+      <li><b>디자인</b><span class="a">사이트마다 모양이 제각각이에요</span><span class="t">학회 홈페이지와 학술대회, 투고 화면이 한 모습이에요</span></li>
+      <li><b>운영</b><span class="a">보안, 백업을 누가 맡는지 흐려져요</span><span class="t">같은 팀이 만들고 AWS에서 직접 운영해요</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="sh"><div><h2>부담은 줄이고</h2><p>처음 만들 때도, 매년 운영할 때도요.</p></div><a class="more" href="#">요금 자세히 보기</a></div>
+  <div class="price">
+    <div class="pr"><small>학회·학술대회·논문지 홈페이지</small><b>000만 원부터</b><p>기능과 콘텐츠 양에 따라 달라져요. 제작은 2~3개월.</p></div>
+    <div class="pr k"><small>오픈 후 첫 1년</small><b>유지비 0원</b><p>2년째부터 연 유지비가 들어요.</p></div>
+    <div class="pr"><small>학술대회 다음 회차</small><b>내용만 바꿔서</b><p>디자인은 그대로 두고 일정, CFP, 프로그램만 바꿔 열어요. 처음보다 비용이 줄어요.</p></div>
+  </div>
+  <p class="note">금액은 회사 확인 후 채울 자리예요.</p>
+</div></section>
+
+<section class="cl"><div class="wrap">
+  <div class="sh"><div><h2>함께하는 곳</h2><p>학회, 학술대회, 대학과 기관이 씽크온웹과 함께해요.</p></div></div>
+  <div class="feat" id="feat"></div>
+  <div class="flow" id="flow"></div>
+  <div class="all"><button id="allbtn" aria-expanded="false" aria-controls="full">함께하는 곳 모두 보기</button></div>
+  <ul class="full" id="full"></ul>
+</div></section>
+
+<div class="end"><div class="wrap">
+  <h2>우리 학회도<br>한꺼번에 될까요?</h2>
+  <div><a class="btn w" href="#">도입 문의하기</a><span class="tel">044-589-3589</span></div>
+</div></div>
+<footer><div class="wrap"><span>(주)씽크온웹</span><span>support@manuscriptlink.com</span></div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero tabs */
+const tabs=[...document.querySelectorAll('#tabs button')],scr=[...document.querySelectorAll('#screens .scr')];let cur=0,timer;
+const show=i=>{cur=i;tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));scr.forEach((s,k)=>s.classList.toggle('on',k===i))};
+const loop=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>show((cur+1)%4),3200)};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);loop()}));loop();
+/* case filter */
+const chips=[...document.querySelectorAll('#chips button')];
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;
+ document.querySelectorAll('#cases-list .case').forEach(a=>a.classList.toggle('hide',f!=='all'&&!a.dataset.k.split(' ').includes(f)))}));
+/* apart / together */
+const sw=[...document.querySelectorAll('#sw button')],stage=document.getElementById('stage'),vsg=document.getElementById('vsg');
+const setV=v=>{sw.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));stage.className='stage '+v;vsg.classList.toggle('on',v==='together')};
+sw.forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));
+let auto=true;sw.forEach(b=>b.addEventListener('click',()=>auto=false));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>auto&&setV('together'),1400)}},{threshold:.5}).observe(stage);
+/* clients */
+const FEAT=["대한화학회","한국통신학회","한국정보보호학회","한국정보처리학회","한국전자파학회"];
+const NAMES=["한국인터넷정보학회", "ICTC", "한국기술교육대학교 다담", "IT21", "AICA", "AIComps", "AI Frontiers Summit", "Asia-PQC Forum", "APRU", "APSERI", "AsiaHaptics", "BIML", "eGRID", "ICISC", "ICMIC", "ICOIN", "ICONI", "AI, ICT Convergence Korea", "ICUFN", "INTCOM", "ISPACS", "ISPSA", "JCCI", "Korea AI Conference", "KOREATECH 졸업연구작품전시회", "QD", "SCSS", "SMA", "TACT", "TaF Capstone Project Showcase", "WISA", "ASK", "ACK", "CISC-W", "AI Network Forum", "ATRC", "한국기술교육대학교 BK21", "한국청정기술학회", "Digital Twin Researcher Forum", "한국섬유공학회", "한국정보기술학술단체총연합회", "인천디자인협회", "한국차세대컴퓨팅학회", "KITS FORUM", "한국디지털컨버전스학회", "한국안전학회", "한국최적설계학회", "한국정보과학회 정보통신소사이어티", "솔버스", "수산발전기금", "VASSCAA-13", "화학올림피아드", "RSAPAM", "KOREAEC", "AIBA", "IJITIP", "ICAS", "KOSMA", "SFTI", "KSAEM", "위성통신포럼", "HINT", "KIPEE", "CNSF", "KSFEA", "AOE"];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('feat').innerHTML=FEAT.map(n=>`<div>${esc(n)}</div>`).join('');
+const lanes=[[0,'',62],[1,'r',48],[2,'',74]];
+document.getElementById('flow').innerHTML=lanes.map(([k,dir,d])=>{const part=NAMES.filter((_,i)=>i%3===k);const items=part.map(n=>`<span class="${/학회|대학교/.test(n)?'k':''}">${esc(n)}</span>`).join('');
+ return `<div class="lane ${dir}" aria-hidden="true"><div class="track" style="--d:${d}s">${items}${items}</div></div>`}).join('');
+document.getElementById('full').innerHTML=[...FEAT,...NAMES].map(n=>`<li>${esc(n)}</li>`).join('');
+const ab=document.getElementById('allbtn'),full=document.getElementById('full');
+ab.addEventListener('click',()=>{const o=full.classList.toggle('open');ab.setAttribute('aria-expanded',o);ab.textContent=o?'접기':'함께하는 곳 모두 보기'});
+}
+</script>
+</body></html>
