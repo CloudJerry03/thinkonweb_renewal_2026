@@ -157,8 +157,8 @@ html.no-intro .intro{display:none}
 .it{position:absolute;left:50%;top:50%;width:184px;height:52px;margin:-26px 0 0 -92px;border-radius:999px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;display:grid;place-items:center;opacity:0;transition:background-color .35s,color .25s}
 .it.w{background:#fff;color:transparent}
 .iml{position:absolute;left:50%;top:50%;width:min(520px,80vw);height:auto;transform:translate(-50%,-50%);overflow:visible}
-.iml>path{opacity:0;transition:opacity .5s}
-.iml.word>path{opacity:1}
+.iml :is(path,rect,circle):not(.rb):not(.dt){opacity:0;transition:opacity .5s}
+.iml.word :is(path,rect,circle):not(.rb):not(.dt){opacity:1}
 .iml .rb,.iml .dt{opacity:0;transform-box:fill-box;transform-origin:center}
 .icap{position:absolute;left:0;right:0;top:calc(50% + 100px);text-align:center;color:#AEB8E6;font-size:18px;opacity:0;transition:opacity .4s}
 .icap.on{opacity:1}
