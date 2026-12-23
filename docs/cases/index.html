@@ -11,22 +11,20 @@ aws: true
 .case-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:48px}
 .case-grid li[hidden]{display:none}
 .case-grid a,.case-grid .nolink{display:block;text-decoration:none}
-.thumb{aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--mist);position:relative}
+.thumb{aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--mist);position:relative;transition:transform .35s,box-shadow .35s}
+.case-grid a:hover .thumb{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,20,48,.45)}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .case-grid a:hover .thumb img{transform:scale(1.03)}
 .thumb .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;background:repeating-linear-gradient(-45deg,#F4F7FD 0 14px,#EDF2FB 14px 28px);color:var(--muted);font-size:14px}
 .thumb .ph b{display:block;color:var(--ink);font-size:16px}
-.case-grid h3{font-size:19px;margin-top:16px}
+.case-grid h3{font-size:21px;margin-top:16px}
 .case-grid p{color:var(--muted);font-size:14px;margin-top:2px}
 .case-grid .ex{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px}
 .empty{margin-top:48px;color:var(--muted)}
 .more-row{text-align:center;margin-top:56px}
 .more-row .btn{display:inline-flex}
 .cnt-n{font-size:.85em;opacity:.6;margin-left:4px}
-.clients-all{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin-top:36px}
-.clients-all li{background:#fff;border-radius:18px;min-height:96px;display:grid;place-items:center;text-align:center;padding:16px;font-weight:700;font-size:17px}
-.clients-all li.more{background:var(--ink);color:#fff}
-@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clients-all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.case-grid{grid-template-columns:1fr}}
 </style>
 <section class="sec">
@@ -53,7 +51,7 @@ aws: true
       {%- for c in site.data.cases %}
       {%- assign img = c.image %}{% unless img %}{% assign pj = '/assets/cases/' | append: c.id | append: '.jpg' %}{% assign pp = '/assets/cases/' | append: c.id | append: '.png' %}{% for f in site.static_files %}{% if f.path == pj or f.path == pp %}{% assign img = f.name %}{% endif %}{% endfor %}{% endunless %}
       <li data-s="{{ c.service }}" data-k="{{ c.kind }}" hidden>
-        {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{% else %}<div class="nolink">{% endif %}
+        {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener" data-cursor="VIEW">{% else %}<div class="nolink">{% endif %}
           <div class="thumb">{% if img %}<img src="{{ '/assets/cases/' | append: img | relative_url }}" alt="{{ c.name }} {{ c.title }} 화면" loading="lazy">{% else %}<div class="ph"><b>{{ c.name }}</b>캡쳐 이미지 준비 중</div>{% endif %}</div>
           <h3>{{ c.name }}{% if c.example %}<span class="ex">예시</span>{% endif %}</h3>
           <p>{{ c.kind }} / {{ c.title }}</p>
@@ -65,15 +63,7 @@ aws: true
     <p class="empty" id="empty" hidden>이 조건에 맞는 사례는 아직 없어요.</p>
   </div>
 </section>
-<section class="sec tint">
-  <div class="wrap">
-    <h2>함께하는 곳</h2>
-    <ul class="clients-all">
-      {%- for c in site.data.clients.featured %}<li>{{ c }}</li>{% endfor %}
-      <li class="more">외 <span>{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}</span>곳</li>
-    </ul>
-  </div>
-</section>
+{% include clients.html %}
 <script>
 (()=>{const PAGE=12;const st={s:'all',k:'all'};let shown=PAGE;const q=new URLSearchParams(location.search);
 if(q.get('s'))st.s=q.get('s');if(q.get('k'))st.k=q.get('k');

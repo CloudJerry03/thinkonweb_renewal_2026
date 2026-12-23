@@ -1,0 +1,2 @@
+{%- assign awslogo = nil %}{% for f in site.static_files %}{% if f.path == '/assets/img/powered-by-aws.svg' or f.path == '/assets/img/powered-by-aws.png' %}{% assign awslogo = f.path %}{% endif %}{% endfor %}
+{%- if awslogo %}<img class="aws-logo" src="{{ awslogo | relative_url }}" alt="Powered by AWS">{% else %}<span class="aws-logo-ph">AWS 로고 자리</span>{% endif %}

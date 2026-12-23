@@ -60,3 +60,20 @@ lede: 목록에 보이는 한 줄 요약
 ## 6. AWS 로고
 
 AWS에서 받은 공식 로고 파일을 `docs/assets/img/powered-by-aws.svg` (또는 `.png`) 이름으로 넣으면, 모든 페이지의 AWS 띠에 있는 "AWS 로고 자리"가 그 로고로 바뀌어요.
+
+## 7. 메인 화면 대표 사례 (`docs/_data/showcase.yml`)
+
+메인 화면 "이 학회들이 이렇게 쓰고 있어요"에 크게 나오는 사례예요. 첫 번째 항목이 큰 칸이니, 여러 서비스를 함께 쓰는 학회를 맨 위에 두세요.
+
+```yaml
+- name: 대한화학회
+  services: [학회 홈페이지, 논문 투고, 학술대회]   # 파란 꼬리표로 나와요
+  kinds: [soc, jnl, conf]                          # 거르기 버튼: soc 학회, conf 학술대회, jnl 논문지
+  text: 한 줄 설명 (없어도 돼요)
+  url: https://kchem.org/
+  image: kchem.png                                 # docs/assets/cases/ 에 올린 캡처 파일 이름
+```
+
+캡처 파일이 없으면 "화면 캡처 준비 중" 자리표시가 나와요. 가로 1600px 이상 PNG를 권해요.
+
+"함께하는 곳"의 흘러가는 이름 띠는 `cases.yml`의 이름을 자동으로 모아서 보여줘요. 위쪽 큰 칸 5곳은 `clients.yml`의 `featured`예요.

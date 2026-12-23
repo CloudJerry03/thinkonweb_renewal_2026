@@ -1,9 +1,9 @@
 <section class="contact">
   <div class="wrap">
-    <h2>필요한 것부터 상담해 드려요{% if include.dot %}<i class="slot" data-dot style="width:.2em;height:.2em;margin-left:.06em"></i>{% endif %}</h2>
-    <div class="row">
-      <a class="btn btn-primary" href="{{ '/support/' | relative_url }}">도입 상담 신청</a>
-      <a class="btn btn-ghost" href="tel:0445893589">044-589-3589</a>
+    <h2>{{ include.title | default: "우리 학회도<br>한꺼번에 될까요?" }}</h2>
+    <div class="r">
+      <a class="btn btn-light" href="{{ '/support/' | relative_url }}">도입 문의하기</a>
+      <a class="tel" href="tel:0445893589">044-589-3589</a>
     </div>
   </div>
 </section>

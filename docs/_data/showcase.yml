@@ -1,0 +1,36 @@
+# 메인 화면 "이 학회들이 이렇게 쓰고 있어요"에 크게 보여줄 사례.
+# 첫 번째가 큰 칸이에요. 여러 서비스를 함께 쓰는 학회를 첫 번째에 두세요.
+# image: docs/assets/cases/ 에 올린 파일 이름 (없으면 자리표시가 나와요)
+# kinds: soc(학회) / conf(학술대회) / jnl(논문지) — 거르기 버튼에 쓰여요
+- name: 대한화학회
+  services: [학회 홈페이지, 논문 투고, 학술대회]
+  kinds: [soc, jnl, conf]
+  text: 학회 홈페이지와 대한화학회지 논문 투고, 학술대회까지 한곳에서 운영해요.
+  url: https://kchem.org/
+  image: kchem.png
+- name: 한국통신학회
+  services: [학술대회, 국문·영문]
+  kinds: [conf]
+  text: 하계, 추계, 동계 학술대회를 회차마다 열어요.
+  url: https://public.thinkonweb.com/sites/2026f
+  image: kcs-2026f.png
+- name: 한국정보처리학회
+  services: [학회 홈페이지]
+  kinds: [soc]
+  url: https://kips.or.kr/
+  image: kips.png
+- name: 한국정보보호학회
+  services: [학회 홈페이지]
+  kinds: [soc]
+  url: https://kiisc.or.kr/
+  image: kiisc.png
+- name: ICTC 2026
+  services: [국제학술대회]
+  kinds: [conf]
+  url: https://public.thinkonweb.com/sites/ictc2026
+  image: ictc2026.png
+- name: 한국인터넷정보학회
+  services: [학회 홈페이지]
+  kinds: [soc]
+  url: https://ksii.or.kr/
+  image: ksii.png

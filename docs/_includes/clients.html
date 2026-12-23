@@ -1,0 +1,32 @@
+{%- comment -%} 함께하는 곳: 숫자, 주요 학회, 흘러가는 이름 띠, 모두 보기. 이름은 _data/cases.yml 에서 가져와요. {%- endcomment -%}
+<section class="cl">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>함께하는 곳</h2><p>학회, 학술대회, 대학과 기관이 씽크온웹과 함께해요.</p></div></div>
+    <ul class="cl-num">
+      <li class="cust"><b>{% if site.data.clients.total == 0 %}000{% else %}{{ site.data.clients.total }}{% endif %}<small>곳</small></b><span>고객</span></li>
+      {%- for b in site.data.clients.breakdown %}
+      <li><b>{% if b.n == 0 %}000{% else %}{{ b.n }}{% endif %}</b><span>{{ b.label }}</span></li>
+      {%- endfor %}
+    </ul>
+    <ul class="cl-feat">{% for c in site.data.clients.featured %}<li>{{ c }}</li>{% endfor %}</ul>
+  </div>
+  <div class="cl-flow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="cl-all"><button class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="cl-full">함께하는 곳 모두 보기</button></p>
+    <ul class="cl-full" id="cl-full"></ul>
+  </div>
+  <script type="application/json" class="cl-data">{{ site.data.cases | map: "name" | jsonify }}</script>
+  <script type="application/json" class="cl-feat-data">{{ site.data.clients.featured | jsonify }}</script>
+</section>
+<script>
+(()=>{const box=document.currentScript.previousElementSibling;if(!box||box.dataset.ready)return;box.dataset.ready=1;
+const raw=JSON.parse(box.querySelector('.cl-data').textContent),feat=JSON.parse(box.querySelector('.cl-feat-data').textContent);
+const names=[];raw.forEach(n=>{if(/\(영문\)|프로시딩/.test(n)||/^대한화학회(지| )/.test(n))return;n=n.replace(/\s*\b20\d\d\b/g,'').replace(/\s+/g,' ').trim();if(!feat.includes(n)&&!names.includes(n))names.push(n)});
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lanes=[[0,'',64],[1,'r',50],[2,'',76]];
+box.querySelector('.cl-flow').innerHTML=lanes.map(([k,dir,d])=>{const items=names.filter((_,i)=>i%3===k).map(n=>`<span${/학회|대학교/.test(n)?' class="k"':''}>${esc(n)}</span>`).join('');return `<div class="lane ${dir}"><div class="track" style="--d:${d}s">${items}${items}</div></div>`}).join('');
+const full=box.querySelector('.cl-full'),btn=box.querySelector('.cl-all button');
+full.innerHTML=[...feat,...names].map(n=>`<li>${esc(n)}</li>`).join('');
+btn.addEventListener('click',()=>{const o=full.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'접기':'함께하는 곳 모두 보기'});
+})();
+</script>

@@ -1,22 +1,8 @@
 <section class="aws-band" aria-label="클라우드 운영">
   <div class="wrap aws-in">
-    {%- assign awslogo = nil %}{% for f in site.static_files %}{% if f.path == '/assets/img/powered-by-aws.svg' or f.path == '/assets/img/powered-by-aws.png' %}{% assign awslogo = f.path %}{% endif %}{% endfor %}
-    {%- if awslogo %}<img class="aws-logo" src="{{ awslogo | relative_url }}" alt="Powered by AWS">{% else %}<span class="aws-logo-ph">AWS 로고 자리</span>{% endif %}
+    {% include aws-logo.html %}
     <p><strong>씽크온웹의 시스템은 모두 AWS 클라우드에서 운영해요</strong><span>논문, 회원 정보, 홈페이지가 학회 사무실이 아닌 데이터센터에 있어요</span></p>
     <button class="btn btn-light" data-aws-open>왜 안전한가요?</button>
   </div>
 </section>
-<dialog class="sheet" id="aws-dialog" aria-labelledby="aws-title">
-  <div class="sheet-in">
-    <button class="x" data-aws-close aria-label="닫기"></button>
-    <h2 id="aws-title">AWS 클라우드, 학회에 왜 좋을까</h2>
-    <p class="sheet-lede">학회 담당자분들이 자주 물어보는 네 가지예요.</p>
-    <dl class="worry">
-      <div><dt>투고 마감일, 접속이 몰리면 멈추지 않을까?</dt><dd>접속이 몰리는 기간에는 서버 용량을 늘려서 대응해요</dd></div>
-      <div><dt>서버 고장으로 논문·회원 정보가 사라지면?</dt><dd>데이터를 정기적으로 백업해서 복구할 수 있게 해 둬요</dd></div>
-      <div><dt>해킹이나 개인정보 유출이 걱정된다면?</dt><dd>AWS 보안 인프라 위에서, 접근 권한이 있는 담당자만 서버에 들어가요</dd></div>
-      <div><dt>사무실 정전이나 화재가 나면?</dt><dd>서버가 사무실이 아닌 AWS 데이터센터에 있어서 영향이 없어요</dd></div>
-    </dl>
-    <a class="btn btn-primary" href="{{ '/company/cloud/' | relative_url }}">씽크온웹의 클라우드 운영 자세히 보기</a>
-  </div>
-</dialog>
+{% include aws-dialog.html %}
