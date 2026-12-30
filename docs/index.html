@@ -28,28 +28,28 @@ html.no-intro .intro{display:none}
 .iskip{position:absolute;right:24px;bottom:24px;color:#AEB8E6;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid #2A3570}
 .iskip:hover{color:#fff}
 
-/* ---------- 첫 섹션: 흩어진 일들이 하나로 ---------- */
-.hero{position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid var(--line);background:#fff}
-.hero .field{position:absolute;inset:0}
-.chip8{position:absolute;left:0;top:0;height:56px;padding:0 24px 0 20px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);box-shadow:0 18px 36px -22px rgba(11,20,48,.35);font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;opacity:0;will-change:transform,opacity}
-.chip8 i{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
-.core{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);opacity:0}
-.ripple{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--blue);opacity:0}
+/* ---------- 첫 섹션: 파란 바탕에 흰 네모 8개 → 하나로 합쳐져 펼쳐지며 흰 바탕 ---------- */
+.hero{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--blue);transition:background-color 0s}
+.hero.white{background:#fff;border-bottom:1px solid var(--line)}
+.grid8{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,calc(100% - 2*var(--pad)));display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
+.grid8 li{aspect-ratio:1.5/1;border-radius:18px;background:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-size:clamp(15px,1.6vw,21px);font-weight:800;letter-spacing:-.03em;color:var(--ink);opacity:0;will-change:transform,opacity;box-shadow:0 24px 40px -24px rgba(5,12,60,.55)}
+.grid8 li span{transition:opacity .25s}
+.grid8.merge li span{opacity:0}
+.sheet{position:absolute;left:50%;top:50%;border-radius:18px;background:#fff;opacity:0;pointer-events:none}
 .say{position:relative;z-index:2;text-align:center;padding:40px var(--pad)}
-.say .l{display:block;font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1.2;opacity:0;transform:translateY(24px)}
-.say .brand-w{display:inline-flex;align-items:baseline;margin-top:14px;font:800 clamp(52px,10.5vw,150px)/1 var(--en);letter-spacing:-.04em;opacity:0;transform:scale(.6)}
-.say .brand-w em{font-style:normal;color:var(--blue)}
-.say .stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--blue);margin-left:.06em;opacity:0}
-.say .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:44px;opacity:0;transform:translateY(16px)}
+.say h1{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,36px)}
+.say .l{font-size:clamp(28px,4.2vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1.25;opacity:0;transform:translateY(20px)}
+.say .logo-w{width:min(640px,80vw);height:auto;opacity:0;transform:scale(.85)}
+.say .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:48px;opacity:0;transform:translateY(16px)}
 .say.on .l,.say.on .row{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.say.on .l2{transition-delay:.15s}.say.on .row{transition-delay:.9s}
-.say.on .brand-w{opacity:1;transform:none;transition:opacity .5s .35s,transform .8s .35s cubic-bezier(.2,1.3,.4,1)}
-.say.on .stop{opacity:1;transition:opacity .2s 1s}
-.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:#7A839E;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .6s 1.4s}
+.say.on .row{transition-delay:1s}
+.say.on .logo-w{opacity:1;transform:none;transition:opacity .6s .35s,transform .9s .35s cubic-bezier(.2,1.25,.4,1)}
+.say:not(.on){visibility:hidden}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:#7A839E;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .6s 1.5s}
 .say.on~.hint{opacity:1}
 .hint i{width:1.5px;height:28px;background:linear-gradient(var(--blue),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-html.rm .say .l,html.rm .say .brand-w,html.rm .say .row,html.rm .say .stop,html.rm .hint{opacity:1;transform:none}
+@media(max-width:700px){.grid8{grid-template-columns:repeat(2,1fr);gap:12px;width:min(420px,calc(100% - 2*var(--pad)))}.grid8 li{aspect-ratio:2/1}}
 
 /* ---------- cases ---------- */
 .cases-sec{padding:clamp(90px,10vw,130px) 0}
@@ -120,7 +120,6 @@ html.rm .say .l,html.rm .say .brand-w,html.rm .say .row,html.rm .say .stop,html.
   .stage{height:440px;transform:scale(.72);transform-origin:0 0;margin-bottom:-123px}
 }
 @media(max-width:560px){
-  .chip8{height:44px;font-size:14.5px;padding:0 16px 0 14px}
   .stage{transform:scale(.6);margin-bottom:-176px}
   .vs-list li{grid-template-columns:1fr;gap:4px}
 }
@@ -135,11 +134,10 @@ html.rm .say .l,html.rm .say .brand-w,html.rm .say .row,html.rm .say .stop,html.
 
 <main id="main">
 <section class="hero" id="hero" aria-labelledby="hero-t">
-  <div class="field" id="field" aria-hidden="true"></div>
-  <span class="ripple" id="ripple" aria-hidden="true"></span>
-  <span class="core" id="core" aria-hidden="true"></span>
+  <ul class="grid8" id="grid8" aria-hidden="true"><li><span>학회 홈페이지</span></li><li><span>회비 납부 관리</span></li><li><span>학술대회 안내</span></li><li><span>학술대회 등록</span></li><li><span>초록 등록</span></li><li><span>논문 투고</span></li><li><span>학술지 홈페이지</span></li><li><span>JATS XML</span></li></ul>
+  <span class="sheet" id="sheet" aria-hidden="true"></span>
   <div class="say" id="say">
-    <h1 id="hero-t"><span class="l l1">모든 것을 한 번에</span><span class="l l2">가능한 곳</span><span class="brand-w">THINK<em>ON</em>WEB<i class="stop"></i></span></h1>
+    <h1 id="hero-t"><span class="l">모든 것을 한 번에 가능한 곳</span><img class="logo-w" src="{{ '/assets/img/thinkonweb-horizontal-color.svg' | relative_url }}" alt="thinkonweb"></h1>
     <div class="row"><a class="btn btn-primary" href="#cases">도입 사례 보기</a><a class="btn btn-ghost" href="{{ '/pricing/' | relative_url }}">요금 보기</a></div>
   </div>
   <p class="hint" aria-hidden="true">아래로<i></i></p>
@@ -232,38 +230,28 @@ go(b1,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,delay:1350
 lts.forEach((l,i)=>go(l,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:340,delay:1500+i*45,easing:'cubic-bezier(.2,1.3,.4,1)'}));
 at(2700,done);
 })();
-/* 첫 섹션: 여러 일이 여기저기 나오다가 → 한데 모이고 → 점으로 줄었다가 → 퍼지며 하나로 */
-(()=>{const hero=document.getElementById('hero'),field=document.getElementById('field'),core=document.getElementById('core'),rip=document.getElementById('ripple'),say=document.getElementById('say');
-const L=['학회 홈페이지','회비 납부 관리','학술대회 안내','학술대회 등록','초록 등록','논문 투고','학술지 홈페이지','JATS XML'];
-if(RM){say.classList.add('on');return}
-const chips=L.map(t=>{const c=document.createElement('span');c.className='chip8';c.innerHTML='<i></i>'+t;field.append(c);return c});
-const spots=[[.16,.2],[.5,.12],[.82,.2],[.1,.5],[.9,.5],[.18,.8],[.5,.86],[.82,.8],[.32,.33],[.68,.33],[.3,.67],[.7,.67]];
+/* 첫 섹션: 흰 네모가 4×2 자리에 랜덤 순서로 나와 머물고 → 가운데로 합쳐져 → 펼쳐지며 흰 바탕 */
+(()=>{const hero=document.getElementById('hero'),g=document.getElementById('grid8'),sheet=document.getElementById('sheet'),say=document.getElementById('say');
+const tiles=[...g.children];
+const finish=()=>{g.style.display='none';sheet.style.display='none';hero.classList.add('white');say.classList.add('on')};
+if(RM)return finish();
 const go=(e,k,o)=>e.animate(k,Object.assign({fill:'forwards'},o));
-const pos=(c,[x,y])=>{const W=hero.clientWidth,Hh=hero.clientHeight;return [x*W-c.offsetWidth/2,y*Hh-c.offsetHeight/2]};
-const shuffle=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
 const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
-const cur=new Map();
-const show=(c,spot,dur)=>{const [x,y]=pos(c,spot);const r=(Math.random()*10-5).toFixed(1);cur.set(c,[x,y,r]);
-  go(c,[{opacity:0,transform:`translate(${x}px,${y+18}px) rotate(${r}deg) scale(.85)`},{opacity:1,transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(1)`}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'});
-  if(dur)at(dur,()=>go(c,[{opacity:1,transform:`translate(${x}px,${y}px) rotate(${r}deg)`},{opacity:0,transform:`translate(${x}px,${y-12}px) rotate(${r}deg) scale(.9)`}],{duration:320}))};
+const order=tiles.map((t,i)=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 function run(){
-  T.forEach(clearTimeout);T.length=0;say.classList.remove('on');
-  /* 1. 랜덤하게 나왔다 사라져요 */
-  let t=0;for(let k=0;k<10;k++){const s2=shuffle(spots.slice()),cs=shuffle(chips.slice());const c=cs[0];at(t,()=>show(c,s2[0],900+Math.random()*400));t+=200+Math.random()*120}
-  /* 2. 모두 제자리에 나타나요 */
-  const final=shuffle(spots.slice(0,8).concat([]));
-  at(2500,()=>chips.forEach((c,i)=>at(i*70,()=>show(c,final[i]))));
-  /* 3. 가운데로 모여 하나가 돼요 */
-  at(3700,()=>chips.forEach((c,i)=>{const [x,y,r]=cur.get(c);const cx=hero.clientWidth/2-c.offsetWidth/2,cy=hero.clientHeight/2-c.offsetHeight/2;
-    go(c,[{transform:`translate(${x}px,${y}px) rotate(${r}deg)`,opacity:1},{transform:`translate(${cx}px,${cy}px) rotate(0)`,opacity:1}],{duration:650,delay:i*35,easing:'cubic-bezier(.7,0,.3,1)'})}));
-  /* 4. 점으로 완전히 줄어요 */
-  at(4550,()=>{chips.forEach(c=>{const cx=hero.clientWidth/2-c.offsetWidth/2,cy=hero.clientHeight/2-c.offsetHeight/2;
-      go(c,[{transform:`translate(${cx}px,${cy}px) scale(1)`,opacity:1},{transform:`translate(${cx}px,${cy}px) scale(.04,.3)`,opacity:0}],{duration:380,easing:'cubic-bezier(.6,0,.4,1)'})});
-    go(core,[{opacity:0,transform:'scale(3)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.6,0,.4,1)'})});
-  /* 5. 퍼지면서 하나로, 가운데에 */
-  at(5100,()=>{go(core,[{transform:'scale(1)'},{transform:'scale(.6)',offset:.3},{transform:'scale(2.2)',opacity:1},{transform:'scale(0)',opacity:0}],{duration:700,easing:'cubic-bezier(.3,0,.3,1)'});
-    rip.animate([{opacity:.9,transform:'scale(.4)'},{opacity:0,transform:'scale(40)'}],{duration:1300,easing:'cubic-bezier(.1,.6,.3,1)'});
-    at(260,()=>say.classList.add('on'))});
+  order.forEach((t,i)=>at(i*150,()=>go(t,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.04)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1,.5,1)'})));
+  const t0=order.length*150+900;
+  /* 가운데로 합쳐져요 */
+  at(t0,()=>{g.classList.add('merge');const hr=hero.getBoundingClientRect(),cx=hr.left+hr.width/2,cy=hr.top+hr.height/2;
+    const r0=tiles[0].getBoundingClientRect(),S=Math.min(r0.width,r0.height);
+    tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+      go(t,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${S/r.width},${S/r.height})`}],{duration:700,delay:120+i*25,easing:'cubic-bezier(.7,0,.25,1)'})});
+    sheet.style.width=sheet.style.height=S+'px';sheet.style.margin=`${-S/2}px 0 0 ${-S/2}px`;
+    /* 하나가 되어 살짝 줄었다가 화면 가득 펼쳐져요 */
+    at(1000,()=>{g.style.visibility='hidden';const k=Math.hypot(hr.width,hr.height)/S*1.05;
+      go(sheet,[{opacity:1,transform:'scale(1) rotate(0)',borderRadius:'18px'},{opacity:1,transform:'scale(.7) rotate(-8deg)',borderRadius:'14px',offset:.25},{opacity:1,transform:`scale(${k}) rotate(0)`,borderRadius:'0px'}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
+      at(900,finish)});
+  });
 }
 introP.then(()=>setTimeout(run,250));
 })();
