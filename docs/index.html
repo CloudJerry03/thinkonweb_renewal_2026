@@ -35,6 +35,9 @@ html.no-intro .intro{display:none}
 .grid8 li{aspect-ratio:1.5/1;border-radius:18px;background:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-size:clamp(15px,1.6vw,21px);font-weight:800;letter-spacing:-.03em;color:var(--ink);opacity:0;will-change:transform,opacity;box-shadow:0 24px 40px -24px rgba(5,12,60,.55)}
 .grid8 li span{transition:opacity .25s}
 .grid8.merge li span{opacity:0}
+.goo{position:absolute;inset:0}
+.goo.on{filter:url(#clay)}
+.goo.on .grid8 li{box-shadow:none}
 .sheet{position:absolute;left:50%;top:50%;border-radius:18px;background:#fff;opacity:0;pointer-events:none}
 .say{position:relative;z-index:2;text-align:center;padding:40px var(--pad)}
 .say h1{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,36px)}
@@ -134,8 +137,11 @@ html.no-intro .intro{display:none}
 
 <main id="main">
 <section class="hero" id="hero" aria-labelledby="hero-t">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="clay" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 36 -16"/></filter></svg>
+  <div class="goo" id="goo">
   <ul class="grid8" id="grid8" aria-hidden="true"><li><span>학회 홈페이지</span></li><li><span>회비 납부 관리</span></li><li><span>학술대회 안내</span></li><li><span>학술대회 등록</span></li><li><span>초록 등록</span></li><li><span>논문 투고</span></li><li><span>학술지 홈페이지</span></li><li><span>JATS XML</span></li></ul>
   <span class="sheet" id="sheet" aria-hidden="true"></span>
+  </div>
   <div class="say" id="say">
     <h1 id="hero-t"><span class="l">모든 것을 한 번에 가능한 곳</span><img class="logo-w" src="{{ '/assets/img/thinkonweb-horizontal-color.svg' | relative_url }}" alt="thinkonweb"></h1>
     <div class="row"><a class="btn btn-primary" href="#cases">도입 사례 보기</a><a class="btn btn-ghost" href="{{ '/pricing/' | relative_url }}">요금 보기</a></div>
@@ -241,16 +247,24 @@ const order=tiles.map((t,i)=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(v=>v[
 function run(){
   order.forEach((t,i)=>at(i*150,()=>go(t,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.04)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1,.5,1)'})));
   const t0=order.length*150+900;
-  /* 가운데로 합쳐져요 */
-  at(t0,()=>{g.classList.add('merge');const hr=hero.getBoundingClientRect(),cx=hr.left+hr.width/2,cy=hr.top+hr.height/2;
-    const r0=tiles[0].getBoundingClientRect(),S=Math.min(r0.width,r0.height);
-    tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
-      go(t,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${S/r.width},${S/r.height})`}],{duration:700,delay:120+i*25,easing:'cubic-bezier(.7,0,.25,1)'})});
-    sheet.style.width=sheet.style.height=S+'px';sheet.style.margin=`${-S/2}px 0 0 ${-S/2}px`;
-    /* 하나가 되어 살짝 줄었다가 화면 가득 펼쳐져요 */
-    at(1000,()=>{g.style.visibility='hidden';const k=Math.hypot(hr.width,hr.height)/S*1.05;
-      go(sheet,[{opacity:1,transform:'scale(1) rotate(0)',borderRadius:'18px'},{opacity:1,transform:'scale(.7) rotate(-8deg)',borderRadius:'14px',offset:.25},{opacity:1,transform:`scale(${k}) rotate(0)`,borderRadius:'0px'}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
-      at(900,finish)});
+  /* 찰흙처럼: 서로 끌려가 붙고, 한 덩어리로 주물러진 뒤 펴져요 */
+  const goo=document.getElementById('goo');
+  at(t0,()=>{g.classList.add('merge');
+    at(220,()=>{goo.classList.add('on');const hr=hero.getBoundingClientRect(),cx=hr.left+hr.width/2,cy=hr.top+hr.height/2;
+      const r0=tiles[0].getBoundingClientRect(),S=Math.min(r0.width,r0.height)*1.25;
+      tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2),sc=S*.62/r.width;
+        go(t,[{transform:'none',borderRadius:'18px'},{transform:`translate(${dx*.18}px,${dy*.18}px) scale(1.04,.96)`,borderRadius:'28px',offset:.3},{transform:`translate(${dx}px,${dy}px) scale(${sc})`,borderRadius:'50%'}],{duration:1100,delay:Math.random()*160,easing:'cubic-bezier(.55,0,.25,1)'})});
+      sheet.style.width=sheet.style.height=S+'px';sheet.style.margin=`${-S/2}px 0 0 ${-S/2}px`;
+      at(950,()=>go(sheet,[{opacity:0,transform:'scale(.5)',borderRadius:'50%'},{opacity:1,transform:'scale(1)',borderRadius:'50%'}],{duration:300}));
+      /* 주물주물 */
+      at(1300,()=>{g.style.visibility='hidden';
+        const R=['50%','42% 58% 55% 45% / 55% 42% 58% 45%','58% 42% 40% 60% / 45% 60% 40% 55%','46% 54% 52% 48% / 50% 48% 52% 50%','30%'];
+        go(sheet,[{transform:'scale(1)',borderRadius:R[0]},{transform:'scale(1.22,.8)',borderRadius:R[1],offset:.3},{transform:'scale(.84,1.16)',borderRadius:R[2],offset:.6},{transform:'scale(1.05,.96)',borderRadius:R[3],offset:.82},{transform:'scale(1)',borderRadius:R[4]}],{duration:850,easing:'ease-in-out'});
+        /* 펴져요 */
+        at(850,()=>{const k=Math.hypot(hr.width,hr.height)/S*1.1;
+          go(sheet,[{transform:'scale(1)',borderRadius:'30%'},{transform:'scale(.9,1.08)',borderRadius:'36%',offset:.15},{transform:`scale(${k})`,borderRadius:'0%'}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)'});
+          at(300,()=>goo.classList.remove('on'));at(850,finish)})});
+    });
   });
 }
 introP.then(()=>setTimeout(run,250));
