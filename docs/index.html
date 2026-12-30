@@ -41,46 +41,16 @@ html.no-intro .intro{display:none}
 .grid8.merge li>*{opacity:0}
 .sheet{position:absolute;left:50%;top:50%;border-radius:18px;background:#fff;opacity:0;pointer-events:none}
 .say{position:relative;z-index:2;width:100%;padding:clamp(40px,5vw,64px) 0 clamp(64px,7vw,96px)}
-.say>.wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center}
-.say h1{font-size:clamp(40px,5.2vw,72px);line-height:1.15;letter-spacing:-.055em}
-.say .logo-w{display:block;width:min(400px,72vw);height:auto;margin-top:clamp(18px,2vw,26px)}
-.say .lede{font-size:clamp(17px,1.4vw,19px);margin:28px 0 34px;max-width:28em}
-.say .row{display:flex;gap:12px;flex-wrap:wrap}
-.say .fx{opacity:0;transform:translateY(22px)}
-.say.on .fx{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.say.on .fx:nth-child(2){transition-delay:.25s}.say.on .fx:nth-child(3){transition-delay:.45s}.say.on .fx:nth-child(4){transition-delay:.6s}
-.say .side{opacity:0;transform:translateY(30px) scale(.97)}
-.say.on .side{opacity:1;transform:none;transition:opacity .8s .5s,transform 1s .5s cubic-bezier(.2,.9,.2,1)}
+.say>.wrap{text-align:center}
+.say h1{font-size:clamp(40px,5.8vw,80px);line-height:1.15;letter-spacing:-.055em}
+.say .logo-w{display:block;width:min(460px,76vw);height:auto;margin:clamp(20px,2.4vw,32px) auto 0}
+.say .lede{font-size:clamp(17px,1.4vw,19px);margin:32px auto 36px;max-width:30em}
+.say .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.say .fx{opacity:0;transform:translateY(14px)}
+.say.on .fx{opacity:1;transform:none;transition:opacity .3s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.say.on .fx:nth-child(2){transition-delay:.15s}.say.on .fx:nth-child(3){transition-delay:.3s}.say.on .fx:nth-child(4){transition-delay:.4s}
 .say:not(.on){visibility:hidden}
-.win{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 50px 90px -40px rgba(20,40,140,.45);overflow:hidden}
-.win .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#EEF1F8}
-.win .bar i{width:10px;height:10px;border-radius:50%;background:#CDD3E2}
-.win .url{margin-left:12px;flex:1;background:#fff;border-radius:8px;font-size:12.5px;color:#7A839E;padding:5px 12px;overflow:hidden;white-space:nowrap}
-.soc{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
-.soc b{width:26px;height:26px;border-radius:7px;background:var(--ink)}
-.soc small{margin-left:auto;font-weight:500;font-size:12.5px;color:#7A839E}
-.wtabs{display:flex;border-bottom:1px solid var(--line)}
-.wtabs button{flex:1;padding:14px 6px 12px;font-size:14.5px;font-weight:700;color:#7A839E;position:relative}
-.wtabs button[aria-selected=true]{color:var(--blue)}
-.wtabs button[aria-selected=true]::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:3px;background:var(--blue);border-radius:3px}
-.scrs{position:relative;height:330px}
-.scr{position:absolute;inset:0;padding:20px 22px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
-.scr.on{opacity:1;transform:none;pointer-events:auto}
-.ban{height:120px;border-radius:12px;background:linear-gradient(120deg,#1E2A6B,#2747F0);color:#fff;padding:20px 22px;display:flex;flex-direction:column;justify-content:flex-end}
-.ban b{font-size:20px;letter-spacing:-.02em}.ban small{opacity:.8;font-size:13px}
-.ban.c{background:linear-gradient(120deg,#0A1240,#3651F2)}
-.wrows{list-style:none;margin-top:14px}
-.wrows li{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.wrows em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--mist);color:var(--muted);white-space:nowrap}
-.wrows em.b{background:#E7EBFF;color:var(--blue)}
-.wrows span{margin-left:auto;color:#7A839E;font-size:12.5px;white-space:nowrap}
-.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kp div{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--muted)}
-.kp b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
-.cap{font-size:13px;color:#7A839E;margin:14px 4px 0}
-@media(max-width:1000px){.say>.wrap{grid-template-columns:1fr}}
 @media(max-width:700px){.grid8{grid-template-columns:repeat(2,1fr);gap:12px;width:min(420px,calc(100% - 2*var(--pad)))}.grid8 li{aspect-ratio:1.7/1;gap:8px}}
-@media(max-width:560px){.scrs{height:300px}.wtabs button{font-size:13px}.soc small{display:none}}
 
 /* ---------- cases ---------- */
 .cases-sec{padding:clamp(90px,10vw,130px) 0}
@@ -179,26 +149,6 @@ html.no-intro .intro{display:none}
       <p class="lede fx">학회 홈페이지부터 회비 납부, 학술대회, 논문 투고, 학술지까지. 따로 맡기지 않고 씽크온웹 한 곳에서 함께 운영해요.</p>
       <div class="row fx"><a class="btn btn-primary" href="#cases">도입 사례 보기</a><a class="btn btn-ghost" href="{{ '/pricing/' | relative_url }}">요금 보기</a></div>
     </div>
-    <div class="side">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span class="url">www.○○society.or.kr</span></div>
-        <div class="soc"><b></b>한국○○학회<small>한 학회, 네 가지 서비스</small></div>
-        <div class="wtabs" role="tablist" aria-label="예시 화면" id="wtabs">
-          <button role="tab" aria-selected="true">학회 홈페이지</button><button role="tab" aria-selected="false">논문 투고</button><button role="tab" aria-selected="false">학술대회</button><button role="tab" aria-selected="false">회원관리</button>
-        </div>
-        <div class="scrs" id="scrs">
-          <div class="scr on" role="tabpanel"><div class="ban"><small>한국○○학회</small><b>학회 소개와 소식을 한곳에</b></div>
-            <ul class="wrows"><li><em class="b">공지</em>정기총회 안내<span>12.18</span></li><li><em>행사</em>동계학술대회 사전 등록 시작<span>12.12</span></li><li><em>논문지</em>최신 호 발간<span>12.01</span></li></ul></div>
-          <div class="scr" role="tabpanel"><div class="kp"><div><b>12</b>새 투고</div><div><b>31</b>심사 중</div><div><b>5</b>판정 대기</div></div>
-            <ul class="wrows"><li><em class="b">투고</em>새 논문 접수<span>오늘</span></li><li><em>심사</em>심사위원 배정 완료<span>3명</span></li><li><em>수정</em>수정본 접수<span>어제</span></li></ul></div>
-          <div class="scr" role="tabpanel"><div class="ban c"><small>2027.02.05 ~ 02.07</small><b>동계학술대회</b></div>
-            <ul class="wrows"><li><em class="b">등록</em>사전 등록 접수 중<span>~01.20</span></li><li><em>논문</em>발표 논문 제출<span>~01.10</span></li><li><em>프로그램</em>세션 일정 공개<span>01.25</span></li></ul></div>
-          <div class="scr" role="tabpanel"><div class="kp"><div><b>1,284</b>정회원</div><div><b>96%</b>연회비 납부</div><div><b>18</b>가입 승인 대기</div></div>
-            <ul class="wrows"><li><em class="b">가입</em>신규 회원 가입 신청<span>오늘</span></li><li><em>회비</em>연회비 납부 확인<span>어제</span></li><li><em>자격</em>회원 등급 변경<span>12.15</span></li></ul></div>
-        </div>
-      </div>
-      <p class="cap">예시 화면이에요. 한 학회가 같은 디자인으로 네 가지를 함께 써요.</p>
-    </div>
   </div>
   </div>
 </section>
@@ -291,13 +241,9 @@ lts.forEach((l,i)=>go(l,[{opacity:0,transform:'translateY(40px)'},{opacity:1,tra
 at(2700,done);
 })();
 /* 첫 섹션: 흰 화면 → 파랑이 차오르고 → 흰 네모가 하나씩 나와 머물고 → 찰흙처럼 뭉쳐 → 펼쳐지며 흰 바탕 */
-const tabs=[...document.querySelectorAll('#wtabs button')],scr=[...document.querySelectorAll('#scrs .scr')];let cur=0,timer;
-const show=i=>{cur=i;tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));scr.forEach((s,k)=>s.classList.toggle('on',k===i))};
-const loop=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>show((cur+1)%4),3200)};
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);loop()}));
 (()=>{const hero=document.getElementById('hero'),bf=document.getElementById('bluefill'),goo=document.getElementById('goo'),g=document.getElementById('grid8'),sheet=document.getElementById('sheet'),say=document.getElementById('say');
 const tiles=[...g.children];
-const finish=()=>{goo.style.display='none';bf.style.display='none';say.classList.add('on');loop()};
+const finish=()=>{goo.style.display='none';bf.style.display='none';say.classList.add('on')};
 if(RM)return finish();
 const go=(e,k,o)=>e.animate(k,Object.assign({fill:'forwards'},o));
 const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
@@ -305,7 +251,7 @@ const order=tiles.map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 const STEP=380,HOLD=2000;
 function run(){
   go(bf,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
-  order.forEach((t,i)=>at(800+i*STEP,()=>go(t,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.04)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:460,easing:'cubic-bezier(.3,1,.5,1)'})));
+  order.forEach((t,i)=>at(800+i*STEP,()=>go(t,[{opacity:1,transform:'scale(0)'},{opacity:1,transform:'scale(1.07)',offset:.6},{opacity:1,transform:'scale(.98)',offset:.82},{opacity:1,transform:'scale(1)'}],{duration:440,easing:'cubic-bezier(.3,.9,.4,1)'})));
   const t0=800+order.length*STEP+HOLD;
   at(t0,()=>{g.classList.add('merge');
     at(260,()=>{goo.classList.add('on');const hr=hero.getBoundingClientRect(),gr=goo.getBoundingClientRect(),cx=gr.left+gr.width/2,cy=gr.top+gr.height/2;
