@@ -29,13 +29,13 @@ html.snap main>section>.wrap{width:100%}
 .sheet{position:absolute;left:50%;top:50%;border-radius:18px;background:#fff;opacity:0;pointer-events:none}
 .say{position:relative;z-index:2;width:100%;padding:clamp(40px,5vw,64px) 0 clamp(64px,7vw,96px)}
 .say>.wrap{text-align:left}
-.say h1{font-size:clamp(40px,5.4vw,76px);font-weight:700;line-height:1.22;letter-spacing:-.035em;max-width:9em}
+.say h1{font-size:clamp(40px,5.4vw,76px);font-weight:700;color:#2A3247;line-height:1.22;letter-spacing:-.035em;max-width:9em}
 .say h1 .pd{color:#3FA8FF}
 .say .lede{font-size:clamp(17px,1.4vw,19px);margin:30px 0 36px;max-width:28em}
 .say .row{display:flex;gap:12px;flex-wrap:wrap}
-.mark{position:absolute;z-index:1;left:58%;top:50%;width:max(560px,52vw);height:auto;transform:translateY(-38%);pointer-events:none;overflow:visible}
+.mark{position:absolute;z-index:1;left:54%;top:50%;width:max(640px,60vw);height:auto;opacity:.14;transform:translateY(-42%);pointer-events:none;overflow:visible}
 .mark>*{opacity:0}
-@media(max-width:900px){.mark{left:auto;right:-12%;top:auto;bottom:2%;width:44vw;transform:none}}
+@media(max-width:900px){.mark{left:auto;right:-20%;top:auto;bottom:2%;width:62vw;transform:none}}
 .say .fx{opacity:0;transform:translateY(14px)}
 .say.on .fx{opacity:1;transform:none;transition:opacity .3s,transform .55s cubic-bezier(.2,.8,.2,1)}
 .say.on .fx:nth-child(2){transition-delay:.12s}.say.on .fx:nth-child(3){transition-delay:.24s}
