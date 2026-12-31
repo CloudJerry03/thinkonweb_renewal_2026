@@ -31,14 +31,14 @@ h3{font-size:21px}
 .btn-light:hover{background:var(--blue);color:#fff}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.scrolled{border-color:var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
-.brand{order:1;display:flex;align-items:center;height:68px}
-.brand img{height:26px;width:auto}
+.brand{order:1;display:flex;align-items:center;height:76px}
+.brand img{height:34px;width:auto}
 .nav-cta{order:2;margin-left:auto}
 .burger{order:3}
-.nav nav{order:4;flex:0 0 100%;border-top:1px solid var(--line)}
+.nav nav{order:4;flex:0 0 100%}
 .menu{display:flex;gap:0;list-style:none;font-size:15px;font-weight:600}
 .menu>li{position:relative;flex:1 1 0}
 .menu>li>a{position:relative;display:flex;align-items:center;justify-content:center;height:56px;padding:0 12px;text-decoration:none;color:#3A4560}
@@ -65,7 +65,7 @@ header.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
   .nav{gap:0 12px}
   .burger{display:block}
   .nav-cta{margin-left:auto}
-  .nav nav{position:fixed;top:68px;left:0;right:0;height:calc(100vh - 68px);height:calc(100dvh - 68px);background:#fff;overflow:auto;padding:12px var(--pad) 40px;display:none;margin:0;border-top:0}
+  .nav nav{position:fixed;top:76px;left:0;right:0;height:calc(100vh - 76px);height:calc(100dvh - 76px);background:#fff;overflow:auto;padding:12px var(--pad) 40px;display:none;margin:0;border-top:0}
   header.open nav{display:block}
   .menu{flex-direction:column;gap:0;margin:0;font-size:18px}
   .menu>li{border-bottom:1px solid var(--line);flex:none}
