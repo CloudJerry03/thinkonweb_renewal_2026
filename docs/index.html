@@ -4,7 +4,6 @@ title: 씽크온웹 | 학회 운영 통합 시스템
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>try{if(sessionStorage.getItem('tow-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
 {% include head.html %}
 <title>{{ page.title }}</title>
 <meta name="description" content="학회 홈페이지, 논문 투고, 학술대회, 회원관리를 따로 맡기지 않고 한곳에서 함께 운영해요. 씽크온웹이 만들고 MANUSCRIPT LINK에서 운영해요.">
@@ -15,18 +14,6 @@ html.snap main>section{scroll-snap-align:start}
 html.snap main>section:not(.contact){min-height:calc(100vh - var(--hh,0px));min-height:calc(100svh - var(--hh,0px))}
 html.snap main>section.cases-sec,html.snap main>section.vs,html.snap main>section.price-sec{display:flex;flex-direction:column;justify-content:center}
 html.snap main>section>.wrap{width:100%}
-
-/* ---------- intro: 두르르르 굴러와 thinkonweb ---------- */
-.intro{position:fixed;inset:0;z-index:200;background:var(--night);overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1)}
-.intro.out{transform:translateY(-100%)}
-html.no-intro .intro{display:none}
-.ilogo{position:absolute;left:50%;top:50%;width:min(560px,78vw);height:auto;transform:translate(-50%,-50%);overflow:visible}
-.ilogo .b1,.ilogo .b2,.ilogo .dt,.ilogo .lt{transform-box:fill-box}
-.ilogo .b1,.ilogo .b2{transform-origin:0 50%;transform:scaleX(0)}
-.ilogo .dt{transform-origin:50% 50%;opacity:0}
-.ilogo .lt{opacity:0}
-.iskip{position:absolute;right:24px;bottom:24px;color:#AEB8E6;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid #2A3570}
-.iskip:hover{color:#fff}
 
 /* ---------- 첫 섹션: 흰 화면 → 파랑이 차오르고 → 흰 네모 8개 → 찰흙처럼 뭉쳐 펼쳐지며 흰 바탕 ---------- */
 .hero{position:relative;overflow:hidden;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line)}
@@ -127,10 +114,6 @@ html.no-intro .intro{display:none}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
-  {% include intro-tow.svg %}
-  <button class="iskip" id="iskip" type="button">건너뛰기</button>
-</div>
 {% include header.html %}
 
 <main id="main">
@@ -222,24 +205,6 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H=document.documentElement,hd=document.querySelector('header');
 const setH=()=>H.style.setProperty('--hh',hd.offsetHeight+'px');setH();addEventListener('resize',setH);
 if(!RM)H.classList.add('snap');
-/* intro: 마침표가 두르르르 굴러오며 줄을 펼치고, 글자가 따라 나와요 */
-let introDone;const introP=new Promise(r=>introDone=r);
-(()=>{const el=document.getElementById('intro');if(!el)return introDone();if(H.classList.contains('no-intro')){el.remove();return introDone()}
-document.body.classList.add('lock');
-const lg=document.getElementById('ilogo'),b1=lg.querySelector('.b1'),b2=lg.querySelector('.b2'),dt=lg.querySelector('.dt'),lts=[...lg.querySelectorAll('.lt')];
-const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
-const done=()=>{T.forEach(clearTimeout);el.classList.add('out');document.body.classList.remove('lock');try{sessionStorage.setItem('tow-intro','1')}catch(e){}introDone();setTimeout(()=>el.remove(),800)};
-document.getElementById('iskip').addEventListener('click',done);
-const go=(e,k,o)=>e.animate(k,Object.assign({fill:'forwards'},o));
-/* 게이지: 마침표가 아래 줄을 밀며 채우고, 다 차면 위 줄과 글자가 나와요 */
-const G=[0,.18,.26,.5,.58,.86,1],Off=[0,.2,.32,.5,.66,.82,1];
-go(b2,G.map((v,i)=>({transform:`scaleX(${Math.max(v,.001)})`,offset:Off[i]})),{duration:1300,easing:'cubic-bezier(.4,0,.3,1)'});
-go(dt,G.map((v,i)=>({opacity:1,transform:`translateX(${(v-1)*132}px)`,offset:Off[i]})),{duration:1300,easing:'cubic-bezier(.4,0,.3,1)'});
-at(1300,()=>go(dt,[{transform:'scale(1)'},{transform:'scale(1.3,.78)'},{transform:'scale(.92,1.08)'},{transform:'scale(1)'}],{duration:360}));
-go(b1,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,delay:1350,easing:'cubic-bezier(.3,.7,.3,1)'});
-lts.forEach((l,i)=>go(l,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:340,delay:1500+i*45,easing:'cubic-bezier(.2,1.3,.4,1)'}));
-at(2700,done);
-})();
 /* 첫 섹션: 흰 화면 → 파랑이 차오르고 → 흰 네모가 하나씩 나와 머물고 → 찰흙처럼 뭉쳐 → 펼쳐지며 흰 바탕 */
 (()=>{const hero=document.getElementById('hero'),bf=document.getElementById('bluefill'),goo=document.getElementById('goo'),g=document.getElementById('grid8'),sheet=document.getElementById('sheet'),say=document.getElementById('say');
 const tiles=[...g.children];
@@ -248,7 +213,7 @@ if(RM)return finish();
 const go=(e,k,o)=>e.animate(k,Object.assign({fill:'forwards'},o));
 const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
 const order=tiles.map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
-const STEP=380,HOLD=2000;
+const STEP=380,HOLD=600;
 function run(){
   go(bf,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
   order.forEach((t,i)=>at(800+i*STEP,()=>go(t,[{opacity:1,transform:'scale(0)'},{opacity:1,transform:'scale(1.07)',offset:.6},{opacity:1,transform:'scale(.98)',offset:.82},{opacity:1,transform:'scale(1)'}],{duration:440,easing:'cubic-bezier(.3,.9,.4,1)'})));
@@ -269,7 +234,7 @@ function run(){
     });
   });
 }
-introP.then(()=>setTimeout(run,200));
+setTimeout(run,300);
 })();
 /* 사례 거르기 */
 const cf=[...document.querySelectorAll('#cf button')];
