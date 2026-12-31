@@ -22,3 +22,13 @@
     <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
+<script>
+/* 위 줄(로고·도입 문의)을 아래 메뉴 줄 글자 끝에 맞춰요 */
+(()=>{const hd=document.getElementById('top'),nav=hd.querySelector('.nav'),items=hd.querySelectorAll('.menu>li>a');if(!items.length)return;
+const fit=()=>{if(innerWidth<=960){hd.style.removeProperty('--al');hd.style.removeProperty('--ar');return}
+  const n=nav.getBoundingClientRect(),pl=parseFloat(getComputedStyle(nav).paddingLeft)||0,pr=parseFloat(getComputedStyle(nav).paddingRight)||0;
+  const f=items[0].firstElementChild.getBoundingClientRect(),l=items[items.length-1].firstElementChild.getBoundingClientRect();
+  const im=hd.querySelector('.brand img'),pad=im?im.getBoundingClientRect().width*328/7844:0;
+  hd.style.setProperty('--al',Math.max(0,f.left-n.left-pl-pad)+'px');hd.style.setProperty('--ar',Math.max(0,n.right-pr-l.right)+'px')};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+</script>
