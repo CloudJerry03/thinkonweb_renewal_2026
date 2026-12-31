@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#E9ECF3;font-family:'Pretendard Variable';color:#0B1430;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.c{background:#fff;border-radius:12px;overflow:hidden;position:relative;height:520px;padding:70px 56px}
+.tag{position:absolute;left:16px;top:14px;font:700 14px 'Pretendard Variable';color:#2747F0;background:#EEF1FF;padding:5px 12px;border-radius:999px}
+h1{font-size:62px;line-height:1.16;position:relative;z-index:2}
+h1 i{font-style:normal;color:#3FA8FF}
+p{font-size:17px;line-height:1.65;color:#4A5472;margin:26px 0 30px;max-width:25em;position:relative;z-index:2}
+.b{display:flex;gap:10px;position:relative;z-index:2}.b span{height:50px;padding:0 24px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:15px;border:1.5px solid #0B1430}.b span:first-child{background:#2747F0;border-color:#2747F0;color:#fff}
+svg{position:absolute;left:60%;top:50%;width:440px;transform:translateY(-30%)}
+.A h1{font-weight:800;letter-spacing:-.055em}
+.B h1{font-weight:700;letter-spacing:-.035em;line-height:1.22}
+.C h1,.C p,.C .b{font-family:'Wanted Sans Variable'}.C h1{font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.D h1,.D p,.D .b{font-family:'SUIT Variable'}.D h1{font-weight:800;letter-spacing:-.04em;line-height:1.2}
+</style></head><body>
+<script>
+const S='<svg viewBox="36 68 184 120"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="36" y1="188" x2="220" y2="68"><stop offset="0" stop-color="#2747F0"/><stop offset="1" stop-color="#3FA8FF"/></linearGradient></defs><rect fill="url(#g)" x="36" y="68" width="184" height="52" rx="26"/><rect fill="url(#g)" x="36" y="136" width="116" height="52" rx="26"/><circle fill="#4DB6FF" cx="194" cy="162" r="26"/></svg>';
+const V=[
+['A','A · 지금 (Pretendard 굵게, 자간 좁게)','모든 것을<br>한 번에<br>가능한 곳<i>.</i>','학회 홈페이지부터 회비 납부, 학술대회, 논문 투고, 학술지까지. 따로 맡기지 않고 씽크온웹 한 곳에서 함께 운영해요.'],
+['B','B · Pretendard, 덜 굵게 + 새 문구','흩어진 학회 일을<br>하나로 모았어요<i>.</i>','홈페이지, 회비, 학술대회, 논문 투고, 학술지까지. 업체마다 따로 맡기던 일을 씽크온웹 한 곳에서 같은 시스템으로 운영해요.'],
+['C','C · Wanted Sans + 새 문구','학회 운영,<br>이제 한곳에서<i>.</i>','홈페이지, 회비, 학술대회, 논문 투고, 학술지까지. 업체마다 따로 맡기던 일을 씽크온웹 한 곳에서 같은 시스템으로 운영해요.'],
+['D','D · SUIT + 새 문구','따로 맡기던 일을<br>한 번에 맡기세요<i>.</i>','홈페이지, 회비, 학술대회, 논문 투고, 학술지까지. 씽크온웹이 만들고, 같은 시스템에서 함께 운영해요.']];
+document.body.innerHTML=V.map(([k,t,h,p])=>`<div class="c ${k}"><span class="tag">${t}</span><h1>${h}</h1><p>${p}</p><div class="b"><span>도입 사례 보기</span><span>요금 보기</span></div>${S}</div>`).join('');
+</script></body></html>
